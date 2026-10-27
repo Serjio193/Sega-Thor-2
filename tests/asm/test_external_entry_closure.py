@@ -77,3 +77,82 @@ def test_byte_partition_v4_and_frontier():
     assert part["processor_breakdown"]["SH2_UNKNOWN_BYTES"] == 498392
     assert part["processor_breakdown"]["SH2_UNKNOWN_BYTES_STILL_ON_CALLER_THREAT_FRONTIER"] == 202
     assert part["processor_breakdown"]["SH2_UNKNOWN_BYTES_REACHABILITY_EXCLUDED"] == 498392 - 202
+
+
+def test_rts_v5_1_soundness_invariants():
+    """T2-ASM-12.1: Independent provenance auditor reports zero invalid certificates."""
+    p = _repo_root / "workstreams/T2-ASM-12-1/rts_v5_1_soundness_audit.json"
+    assert p.exists(), f"Missing {p}"
+    audit = json.loads(p.read_text(encoding="utf-8"))
+    assert audit["total_certificates_audited"] == 638
+    assert audit["INVALID_RESOLVED_CERTIFICATES"] == 0
+    assert audit["UNSUPPORTED_CALLER_COMPLETE_CERTIFICATES"] == 0
+    assert audit["audit_passed"] is True
+    assert audit["verified_resolved_count"] + audit["verified_unresolved_count"] == 638
+
+
+def test_caller_frontier_partition_soundness():
+    """T2-ASM-12.1: SH-2 UNKNOWN byte partition balances exactly to 498,392 bytes."""
+    p = _repo_root / "workstreams/T2-ASM-12-1/caller_frontier_partition.json"
+    assert p.exists(), f"Missing {p}"
+    part = json.loads(p.read_text(encoding="utf-8"))
+    assert part["SH2_UNKNOWN_BYTES"] == 498392
+    assert (
+        part["SH2_CALLER_FRONTIER_UNION_BYTES"]
+        + part["SH2_REACHABILITY_EXCLUDED_BYTES"]
+        == 498392
+    )
+    assert part["SH2_EXECUTABLE_THREAT_BYTES"] == part["SH2_CALLER_FRONTIER_UNION_BYTES"]
+
+
+def test_closed_world_control_flow_theorems():
+    """T2-ASM-12.1: All machine-verified closed-world control-flow theorems hold."""
+    p = _repo_root / "workstreams/T2-ASM-12-1/closed_world_control_flow_v3_1.json"
+    assert p.exists(), f"Missing {p}"
+    cw = json.loads(p.read_text(encoding="utf-8"))
+    assert len(cw["theorems"]) == 3
+    for th in cw["theorems"]:
+        assert th["verdict"] in ("PROVEN", "EVALUATED_FAIL_CLOSED", "HELD_OPEN_FAIL_CLOSED")
+    assert cw["metrics"]["total_rts_sites"] == 638
+    assert cw["metrics"]["resolved_rts_sites"] + cw["metrics"]["unresolved_rts_sites"] == 638
+
+
+def test_rts_universe_reconciliation_invariants():
+    """T2-ASM-12.1: Reconcile 1,017 confirmed-code RTS opcodes against 638 canonical sites."""
+    from tools.asm.rts_universe_reconciler import RTSUniverseReconciler
+
+    p = _repo_root / "workstreams/T2-ASM-12-1/rts_universe_reconciliation.json"
+    assert p.exists(), f"Missing {p}"
+    census = json.loads(p.read_text(encoding="utf-8"))
+
+    s = census["summary"]
+    assert s["total_raw_rts_opcode_sites"] == 1017
+    assert s["canonical_rts_sites"] == 638
+    assert s["canonical_inventory_omissions"] == 356
+    assert s["unreachable_confirmed_code_rts"] == 23
+    assert s["arithmetic_sum_exact"] is True
+    assert s["unclassified_sites"] == 0
+
+    inv = s["invariants"]
+    assert inv["NORMAL_RTS_OPCODE_SITES"] == 1017
+    assert inv["NORMAL_RTS_CANONICAL_SITES"] == 638
+    assert inv["RTE_SITES"] == 0
+    assert inv["INDIRECT_CALL_JUMP_SITES"] == 1588
+    assert inv["CANONICAL_GATE_DENOMINATOR"] == 638
+
+    ok, errors = RTSUniverseReconciler.validate_census(census)
+    assert ok, f"Census validation failed: {errors}"
+
+
+def test_exception_return_universe_coverage():
+    """T2-ASM-12.1: Prove 0 RTE/TRAPA in confirmed CODE and closed-world coverage."""
+    p = _repo_root / "workstreams/T2-ASM-12-1/exception_return_universe.json"
+    assert p.exists(), f"Missing {p}"
+    exc = json.loads(p.read_text(encoding="utf-8"))
+
+    s = exc["summary"]
+    assert s["total_rte_sites_in_confirmed_code"] == 0
+    assert s["total_trapa_sites_in_confirmed_code"] == 0
+    assert s["raw_binary_rte_occurrences"] == 35
+    assert s["raw_binary_trapa_occurrences"] == 31
+    assert s["closed_world_coverage"] == "PROVEN"

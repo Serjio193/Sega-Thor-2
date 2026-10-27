@@ -1,0 +1,3698 @@
+{
+  "version": "2.0",
+  "total_literal_sources_audited": 99,
+  "total_open_consumer_paths": 0,
+  "is_all_sources_consumer_complete": true,
+  "provenance_records": [
+    {
+      "source_pc": "0x002E48C0",
+      "module": "TH2.LOW",
+      "target_val": "0x06004F00",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x002E4868",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x002E4870",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x002E4870",
+              "target_val": "0x06004F00"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x002E5528",
+      "module": "TH2.LOW",
+      "target_val": "0x0600444E",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x002E5444",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x002E5446",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x002E5446",
+              "target_val": "0x0600444E"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x002E7634",
+      "module": "TH2.LOW",
+      "target_val": "0x0606DD04",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x002E7564",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x002E7568",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x002E7568",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x002E7608",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x002E760E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x002E760E",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x002E7B50",
+      "module": "TH2.LOW",
+      "target_val": "0x0600442E",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x002E7AC6",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x002E7AC8",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x002E7AC8",
+              "target_val": "0x0600442E"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x002E9D60",
+      "module": "TH2.LOW",
+      "target_val": "0x06014CA2",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_TAILCALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x002E9CD8",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x002E9CDC",
+              "termination_reason": "JMP_TAILCALL_SINK",
+              "call_site": "0x002E9CDC",
+              "target_val": "0x06014CA2"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060059B0",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 5,
+      "total_consumer_paths": 5,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06005868",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0600586E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0600586E",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x060058B6",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060058B8",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060058B8",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x060058C4",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060058D2",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060058D2",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x060058E0",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060058EC",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060058EC",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x060058FE",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06005906",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06005906",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0600A458",
+      "module": "0TH2.BIN",
+      "target_val": "0x06078B42",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0600A33A",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0600A33C",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0600A33C",
+              "target_val": "0x06078B42"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0600A39E",
+          "target_reg": "R11",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0600A3A0",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0600A3A0",
+              "target_val": "0x06078B42"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0600E5E0",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600406C",
+      "loaders_count": 1,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_NO_CALL_USE",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0600E45C",
+          "target_reg": "R9",
+          "total_paths": 2,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0600EA68",
+              "termination_reason": "DEAD_CLOBBERED",
+              "call_site": null,
+              "target_val": "0x0600406C"
+            },
+            {
+              "path_id": 1,
+              "exit_pc": "0x0600E4B4",
+              "termination_reason": "DEAD_CLOBBERED",
+              "call_site": null,
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0600E9C8",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0600E9A2",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0600E9A4",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0600E9A4",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0600F498",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600B204",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0600F450",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0600F45E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0600F45E",
+              "target_val": "0x0600B204"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06017DD8",
+      "module": "0TH2.BIN",
+      "target_val": "0x060171B4",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06017D68",
+          "target_reg": "R1",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06017D6A",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06017D6A",
+              "target_val": "0x060171B4"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06017DDC",
+      "module": "0TH2.BIN",
+      "target_val": "0x0601715E",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06017D72",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06017D74",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06017D74",
+              "target_val": "0x0601715E"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06019658",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600406C",
+      "loaders_count": 1,
+      "total_consumer_paths": 4,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06019526",
+          "target_reg": "R13",
+          "total_paths": 4,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0601964E",
+              "termination_reason": "DEAD_CLOBBERED",
+              "call_site": null,
+              "target_val": "0x0600406C"
+            },
+            {
+              "path_id": 1,
+              "exit_pc": "0x06019566",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06019566",
+              "target_val": "0x0600406C"
+            },
+            {
+              "path_id": 2,
+              "exit_pc": "0x06019586",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06019586",
+              "target_val": "0x0600406C"
+            },
+            {
+              "path_id": 3,
+              "exit_pc": "0x060195C2",
+              "termination_reason": "DEAD_CLOBBERED",
+              "call_site": null,
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060197E0",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600406C",
+      "loaders_count": 1,
+      "total_consumer_paths": 4,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x060196B0",
+          "target_reg": "R14",
+          "total_paths": 4,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0601980A",
+              "termination_reason": "FUNCTION_EXIT_RTS",
+              "call_site": null,
+              "target_val": "0x0600406C"
+            },
+            {
+              "path_id": 1,
+              "exit_pc": "0x060196F0",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060196F0",
+              "target_val": "0x0600406C"
+            },
+            {
+              "path_id": 2,
+              "exit_pc": "0x06019710",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06019710",
+              "target_val": "0x0600406C"
+            },
+            {
+              "path_id": 3,
+              "exit_pc": "0x06019748",
+              "termination_reason": "DEAD_CLOBBERED",
+              "call_site": null,
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0601BF94",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600DEDC",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0601BF64",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0601BF66",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0601BF66",
+              "target_val": "0x0600DEDC"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0601C834",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 4,
+      "total_consumer_paths": 4,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0601C784",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0601C7B6",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0601C7B6",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0601C7BE",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0601C7C4",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0601C7C4",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0601C7DC",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0601C7E2",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0601C7E2",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0601C7FC",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0601C802",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0601C802",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0601CAC0",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600406C",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0601C990",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0601C9AE",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0601C9AE",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0601C9B4",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0601C9BE",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0601C9BE",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060211B8",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600B204",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x060210C0",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060210CC",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060210CC",
+              "target_val": "0x0600B204"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06022D2C",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600DEDC",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_TAILCALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06022D18",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06022D1A",
+              "termination_reason": "JMP_TAILCALL_SINK",
+              "call_site": "0x06022D1A",
+              "target_val": "0x0600DEDC"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060237D0",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600DEDC",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06023780",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06023786",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06023786",
+              "target_val": "0x0600DEDC"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06026CD8",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600B204",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06026C30",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06026C36",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06026C36",
+              "target_val": "0x0600B204"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06027240",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600B204",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06027124",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0602712C",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0602712C",
+              "target_val": "0x0600B204"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060290B8",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600DEDC",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06029064",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06029066",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06029066",
+              "target_val": "0x0600DEDC"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0602D44C",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600406C",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0602D330",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0602D336",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0602D336",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0602D33C",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0602D342",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0602D342",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0602D504",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600406C",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0602D47C",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0602D480",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0602D480",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0602E7A8",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600DEDC",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0602E760",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0602E762",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0602E762",
+              "target_val": "0x0600DEDC"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0602F1A4",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600DEDC",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_TAILCALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0602F182",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0602F184",
+              "termination_reason": "JMP_TAILCALL_SINK",
+              "call_site": "0x0602F184",
+              "target_val": "0x0600DEDC"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060300E8",
+      "module": "0TH2.BIN",
+      "target_val": "0x06005CB6",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06030042",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06030044",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06030044",
+              "target_val": "0x06005CB6"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06030FFC",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600406C",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06030FB4",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06030FB6",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06030FB6",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x06030FC8",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06030FCA",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06030FCA",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06032D98",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600406C",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06032D24",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06032D2E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06032D2E",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x06032D34",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06032D3E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06032D3E",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06032D9C",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600DEDC",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06032D44",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06032D4A",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06032D4A",
+              "target_val": "0x0600DEDC"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06033164",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DF28",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06033040",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0603304A",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0603304A",
+              "target_val": "0x0606DF28"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0603B014",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DF28",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0603AEFA",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0603AEFC",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0603AEFC",
+              "target_val": "0x0606DF28"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0603D9FC",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600406C",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0603D9AA",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0603D9AC",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0603D9AC",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0603DE9C",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600406C",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0603DDB4",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0603DDB6",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0603DDB6",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06041758",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600406C",
+      "loaders_count": 1,
+      "total_consumer_paths": 3,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x060416B4",
+          "target_reg": "R12",
+          "total_paths": 3,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060416DE",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060416DE",
+              "target_val": "0x0600406C"
+            },
+            {
+              "path_id": 1,
+              "exit_pc": "0x060416FA",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060416FA",
+              "target_val": "0x0600406C"
+            },
+            {
+              "path_id": 2,
+              "exit_pc": "0x06041712",
+              "termination_reason": "DEAD_CLOBBERED",
+              "call_site": null,
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060477E8",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 4,
+      "total_consumer_paths": 4,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x060476F0",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060476FC",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060476FC",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x06047704",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604770A",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604770A",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x06047724",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604772C",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604772C",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x06047734",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604773A",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604773A",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06049798",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06049714",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604971E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604971E",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0604A7F4",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0604A6F0",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604A6FE",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604A6FE",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0604AB18",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0604AAB4",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604AAC8",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604AAC8",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0604AADC",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604AAE4",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604AAE4",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0604B764",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0604B718",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604B71C",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604B71C",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0604B72C",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604B736",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604B736",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0604BC6C",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 3,
+      "total_consumer_paths": 3,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0604BB58",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604BB5C",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604BB5C",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0604BB6C",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604BB76",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604BB76",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0604BC38",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604BC50",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604BC50",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0604BD9C",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0604BC88",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604BC92",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604BC92",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0604E1B8",
+      "module": "0TH2.BIN",
+      "target_val": "0x0601715E",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0604E07C",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604E082",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604E082",
+              "target_val": "0x0601715E"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0604E458",
+      "module": "0TH2.BIN",
+      "target_val": "0x0601715E",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0604E2E0",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604E2E8",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604E2E8",
+              "target_val": "0x0601715E"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0604E460",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600406C",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0604E378",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604E382",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604E382",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0604E388",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604E392",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604E392",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0604EBB4",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600406C",
+      "loaders_count": 3,
+      "total_consumer_paths": 3,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0604E842",
+          "target_reg": "R14",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604E854",
+              "termination_reason": "DEAD_CLOBBERED",
+              "call_site": null,
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0604EB08",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604EB16",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604EB16",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0604EB1C",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0604EB24",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0604EB24",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06055144",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DF28",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0605504C",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0605504E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0605504E",
+              "target_val": "0x0606DF28"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06056BA8",
+      "module": "0TH2.BIN",
+      "target_val": "0x06014BDC",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06056B46",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06056B48",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06056B48",
+              "target_val": "0x06014BDC"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060574A8",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 5,
+      "total_consumer_paths": 5,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06057398",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0605739E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0605739E",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x060573CC",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060573D2",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060573D2",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x06057400",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06057406",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06057406",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x06057434",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0605743A",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0605743A",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x06057470",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06057476",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06057476",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0605A05C",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600406C",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06059F20",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06059F36",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06059F36",
+              "target_val": "0x0600406C"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0605EA54",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0605E948",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0605E952",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0605E952",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0605F288",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0605F1D0",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0605F1EE",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0605F1EE",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0605FE34",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0605FD04",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0605FD0E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0605FD0E",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06060464",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 4,
+      "total_consumer_paths": 4,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06060330",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0606033A",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0606033A",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x06060364",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0606036C",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0606036C",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x06060394",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0606039E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0606039E",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x060603C8",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060603D0",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060603D0",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06063724",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DF28",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06063604",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0606360A",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0606360A",
+              "target_val": "0x0606DF28"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06063728",
+      "module": "0TH2.BIN",
+      "target_val": "0x0600DEDC",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06063640",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06063642",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06063642",
+              "target_val": "0x0600DEDC"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0606541C",
+      "module": "0TH2.BIN",
+      "target_val": "0x060078F4",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06065366",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06065368",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06065368",
+              "target_val": "0x060078F4"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0606CA84",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0606C970",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0606C97A",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0606C97A",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0606D6DC",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0606D664",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0606D666",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0606D666",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0606D670",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0606D67C",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0606D67C",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0606FEE0",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606E008",
+      "loaders_count": 4,
+      "total_consumer_paths": 4,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0606FE50",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0606FE5C",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0606FE5C",
+              "target_val": "0x0606E008"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0606FE6C",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0606FE76",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0606FE76",
+              "target_val": "0x0606E008"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0606FE86",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0606FE90",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0606FE90",
+              "target_val": "0x0606E008"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0606FEA8",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0606FEAA",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0606FEAA",
+              "target_val": "0x0606E008"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06071478",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0607141C",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06071420",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06071420",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06071538",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DDB8",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06071486",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0607148A",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0607148A",
+              "target_val": "0x0606DDB8"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06071548",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DE60",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x060714C0",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060714C4",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060714C4",
+              "target_val": "0x0606DE60"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06071638",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DE60",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0607155A",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0607155E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0607155E",
+              "target_val": "0x0606DE60"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06071720",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06071670",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06071674",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06071674",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0607172C",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DDB8",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x060716B6",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060716BA",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060716BA",
+              "target_val": "0x0606DDB8"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06071730",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DE60",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x060716F0",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060716F4",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060716F4",
+              "target_val": "0x0606DE60"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060717F0",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DE60",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0607178C",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06071790",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06071790",
+              "target_val": "0x0606DE60"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060717F4",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DDB8",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x060717C8",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060717CA",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060717CA",
+              "target_val": "0x0606DDB8"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060718D8",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DDB8",
+      "loaders_count": 3,
+      "total_consumer_paths": 3,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06071812",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06071816",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06071816",
+              "target_val": "0x0606DDB8"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0607181C",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06071826",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06071826",
+              "target_val": "0x0606DDB8"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x06071846",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0607184A",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0607184A",
+              "target_val": "0x0606DDB8"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060719BC",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DDB8",
+      "loaders_count": 6,
+      "total_consumer_paths": 6,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x060718EC",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060718EE",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060718EE",
+              "target_val": "0x0606DDB8"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x060718F4",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060718FE",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060718FE",
+              "target_val": "0x0606DDB8"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0607191E",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06071922",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06071922",
+              "target_val": "0x0606DDB8"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0607194A",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0607194E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0607194E",
+              "target_val": "0x0606DDB8"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x06071954",
+          "target_reg": "R2",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0607195E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0607195E",
+              "target_val": "0x0606DDB8"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0607197E",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06071982",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06071982",
+              "target_val": "0x0606DDB8"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06071FB0",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06071F72",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06071F7A",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06071F7A",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0607222C",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x060721FC",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06072204",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06072204",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06072CAC",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606EE8C",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06072C1A",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06072C1C",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06072C1C",
+              "target_val": "0x0606EE8C"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06077434",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606EC54",
+      "loaders_count": 7,
+      "total_consumer_paths": 7,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0607734C",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0607734E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0607734E",
+              "target_val": "0x0606EC54"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0607736E",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06077370",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06077370",
+              "target_val": "0x0606EC54"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x06077390",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06077392",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06077392",
+              "target_val": "0x0606EC54"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x060773B2",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060773B4",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060773B4",
+              "target_val": "0x0606EC54"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x060773D2",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060773D4",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060773D4",
+              "target_val": "0x0606EC54"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x060773F2",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060773F4",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060773F4",
+              "target_val": "0x0606EC54"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x06077412",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06077414",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06077414",
+              "target_val": "0x0606EC54"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06078628",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DDB8",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0607861A",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0607861C",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0607861C",
+              "target_val": "0x0606DDB8"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060795A4",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DD04",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06079560",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06079566",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06079566",
+              "target_val": "0x0606DD04"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0607B7A4",
+      "module": "0TH2.BIN",
+      "target_val": "0x06075618",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_TAILCALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0607B750",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0607B752",
+              "termination_reason": "JMP_TAILCALL_SINK",
+              "call_site": "0x0607B752",
+              "target_val": "0x06075618"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0607B786",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0607B788",
+              "termination_reason": "JMP_TAILCALL_SINK",
+              "call_site": "0x0607B788",
+              "target_val": "0x06075618"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0607B824",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DE60",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0607B7C2",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0607B7C4",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0607B7C4",
+              "target_val": "0x0606DE60"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0607B8C4",
+      "module": "0TH2.BIN",
+      "target_val": "0x0606DE60",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0607B85A",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0607B85C",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0607B85C",
+              "target_val": "0x0606DE60"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0607D13C",
+      "module": "0TH2.BIN",
+      "target_val": "0x0607FAA0",
+      "loaders_count": 1,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0607D0DA",
+          "target_reg": "R14",
+          "total_paths": 2,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0607D0F8",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0607D0F8",
+              "target_val": "0x0607FAA0"
+            },
+            {
+              "path_id": 1,
+              "exit_pc": "0x0607D134",
+              "termination_reason": "FUNCTION_EXIT_RTS",
+              "call_site": null,
+              "target_val": "0x0607FAA0"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0607D144",
+      "module": "0TH2.BIN",
+      "target_val": "0x0607FC66",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0607D0E0",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0607D0E2",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0607D0E2",
+              "target_val": "0x0607FC66"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06080E30",
+      "module": "0TH2.BIN",
+      "target_val": "0x06081898",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06080DC2",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06080DC4",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06080DC4",
+              "target_val": "0x06081898"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06080E88",
+      "module": "0TH2.BIN",
+      "target_val": "0x06081898",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06080E48",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06080E4A",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06080E4A",
+              "target_val": "0x06081898"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06080E8C",
+      "module": "0TH2.BIN",
+      "target_val": "0x060818AE",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06080E78",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06080E7A",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06080E7A",
+              "target_val": "0x060818AE"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06080EF0",
+      "module": "0TH2.BIN",
+      "target_val": "0x06081898",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06080E9C",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06080E9E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06080E9E",
+              "target_val": "0x06081898"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060810D0",
+      "module": "0TH2.BIN",
+      "target_val": "0x06081898",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0608103E",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06081040",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06081040",
+              "target_val": "0x06081898"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x06081082",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06081084",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06081084",
+              "target_val": "0x06081898"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060810D4",
+      "module": "0TH2.BIN",
+      "target_val": "0x060818AE",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06081066",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06081068",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06081068",
+              "target_val": "0x060818AE"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x060810BE",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060810C0",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060810C0",
+              "target_val": "0x060818AE"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060811F8",
+      "module": "0TH2.BIN",
+      "target_val": "0x06081898",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06081186",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06081188",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06081188",
+              "target_val": "0x06081898"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x060811C2",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060811C4",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060811C4",
+              "target_val": "0x06081898"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060811FC",
+      "module": "0TH2.BIN",
+      "target_val": "0x060818AE",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x060811AA",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060811AC",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060811AC",
+              "target_val": "0x060818AE"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x060811E6",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060811E8",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060811E8",
+              "target_val": "0x060818AE"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060812A8",
+      "module": "0TH2.BIN",
+      "target_val": "0x06081898",
+      "loaders_count": 2,
+      "total_consumer_paths": 2,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0608120C",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0608120E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0608120E",
+              "target_val": "0x06081898"
+            }
+          ],
+          "is_safe": true
+        },
+        {
+          "loader_pc": "0x0608126C",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0608126E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0608126E",
+              "target_val": "0x06081898"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06081418",
+      "module": "0TH2.BIN",
+      "target_val": "0x06081898",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x060813E4",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060813E6",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060813E6",
+              "target_val": "0x06081898"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0608154C",
+      "module": "0TH2.BIN",
+      "target_val": "0x06081898",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06081520",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06081522",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06081522",
+              "target_val": "0x06081898"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06081550",
+      "module": "0TH2.BIN",
+      "target_val": "0x060818AE",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0608153C",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0608153E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0608153E",
+              "target_val": "0x060818AE"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0608159C",
+      "module": "0TH2.BIN",
+      "target_val": "0x06081898",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x06081560",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06081562",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06081562",
+              "target_val": "0x06081898"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x060815A0",
+      "module": "0TH2.BIN",
+      "target_val": "0x060818AE",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0608158C",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x0608158E",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x0608158E",
+              "target_val": "0x060818AE"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x06081608",
+      "module": "0TH2.BIN",
+      "target_val": "0x06081898",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x060815B0",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x060815B2",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x060815B2",
+              "target_val": "0x06081898"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    },
+    {
+      "source_pc": "0x0608178C",
+      "module": "0TH2.BIN",
+      "target_val": "0x06081898",
+      "loaders_count": 1,
+      "total_consumer_paths": 1,
+      "open_consumer_paths": 0,
+      "primary_classification": "DATA_LITERAL_REACHES_AUDITED_INDIRECT_CALL",
+      "is_consumer_complete": true,
+      "loaders": [
+        {
+          "loader_pc": "0x0608174E",
+          "target_reg": "R3",
+          "total_paths": 1,
+          "open_paths": 0,
+          "terminations": [
+            {
+              "path_id": 0,
+              "exit_pc": "0x06081750",
+              "termination_reason": "JSR_CALL_SINK",
+              "call_site": "0x06081750",
+              "target_val": "0x06081898"
+            }
+          ],
+          "is_safe": true
+        }
+      ]
+    }
+  ]
+}

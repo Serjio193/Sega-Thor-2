@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "total_root_exception_entries": 6,
+  "entries": [
+    {
+      "entry_id": "MASTER_SH2_RESET_VECTOR",
+      "kind": "POWER_ON_RESET",
+      "vector_offset": "0x00000000",
+      "target_pc": "0x06004000",
+      "module": "0TH2.BIN",
+      "generation": 0,
+      "description": "Sega Saturn Master SH-2 boot entry point loaded from disc IP by BIOS.",
+      "status": "CONFIRMED_ROOT_ENTRY"
+    },
+    {
+      "entry_id": "TH2_LOW_LOAD_ENTRY",
+      "kind": "MODULE_INITIALIZATION_ROOT",
+      "vector_offset": "N/A",
+      "target_pc": "0x002E9910",
+      "module": "TH2.LOW",
+      "generation": 0,
+      "description": "TH2.LOW low work RAM entry loaded and dispatched from 0TH2.BIN at 0x0600A0F8.",
+      "status": "CONFIRMED_MODULE_ENTRY"
+    },
+    {
+      "entry_id": "SET07_OVERLAY_ENTRY",
+      "kind": "OVERLAY_STAGE_ENTRY",
+      "vector_offset": "N/A",
+      "target_pc": "0x060D8000",
+      "module": "SET07.BIN",
+      "generation": 7,
+      "description": "SET07 stage overlay entry point.",
+      "status": "CONFIRMED_OVERLAY_ENTRY"
+    },
+    {
+      "entry_id": "SLAVE_SH2_RESET",
+      "kind": "SLAVE_CPU_ENTRY",
+      "vector_offset": "0x00000000",
+      "target_pc": "0x00000000",
+      "module": "HARDWARE_BIOS",
+      "generation": 0,
+      "description": "Slave SH-2 CPU held in reset/idle (PC=0, SR=0xF0) during single-CPU recovery.",
+      "status": "SLAVE_HELD_IDLE"
+    },
+    {
+      "entry_id": "VBLANK_IN_INTERRUPT",
+      "kind": "SCU_HARDWARE_INTERRUPT",
+      "vector_offset": "0x00000040",
+      "target_pc": "0x06004280",
+      "module": "0TH2.BIN",
+      "generation": 0,
+      "description": "VBlank-IN interrupt vector registered in Master SH-2 VBR table.",
+      "status": "CONFIRMED_INTERRUPT_HANDLER"
+    },
+    {
+      "entry_id": "VBLANK_OUT_INTERRUPT",
+      "kind": "SCU_HARDWARE_INTERRUPT",
+      "vector_offset": "0x00000041",
+      "target_pc": "0x06004280",
+      "module": "0TH2.BIN",
+      "generation": 0,
+      "description": "VBlank-OUT interrupt vector registered in Master SH-2 VBR table.",
+      "status": "CONFIRMED_INTERRUPT_HANDLER"
+    }
+  ]
+}

@@ -1,0 +1,609 @@
+{
+  "version": "3.0",
+  "upstream_site": "0x0602F5C8",
+  "upstream_function": "sub_0602F312",
+  "upstream_callers": [],
+  "total_incomplete_tailcall_functions": 60,
+  "incomplete_tailcall_functions": [
+    {
+      "function": "sub_002E5534",
+      "entry_pc": "0x002E5534",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_002E73FC",
+      "entry_pc": "0x002E73FC",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_002E890C",
+      "entry_pc": "0x002E890C",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_002EA0FC",
+      "entry_pc": "0x002EA0FC",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_002EA75C",
+      "entry_pc": "0x002EA75C",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_002EA80C",
+      "entry_pc": "0x002EA80C",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_002EC180",
+      "entry_pc": "0x002EC180",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_002ECA36",
+      "entry_pc": "0x002ECA36",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_002F764A",
+      "entry_pc": "0x002F764A",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0600406C",
+      "entry_pc": "0x0600406C",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_06004076",
+      "entry_pc": "0x06004076",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_06004E34",
+      "entry_pc": "0x06004E34",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_06009F44",
+      "entry_pc": "0x06009F44",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0600A0AC",
+      "entry_pc": "0x0600A0AC",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0600A0F8",
+      "entry_pc": "0x0600A0F8",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0600A2EE",
+      "entry_pc": "0x0600A2EE",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0600A384",
+      "entry_pc": "0x0600A384",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0600B1E6",
+      "entry_pc": "0x0600B1E6",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0600DEDC",
+      "entry_pc": "0x0600DEDC",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0600E380",
+      "entry_pc": "0x0600E380",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_06013924",
+      "entry_pc": "0x06013924",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_060146A0",
+      "entry_pc": "0x060146A0",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_06014D08",
+      "entry_pc": "0x06014D08",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_06018158",
+      "entry_pc": "0x06018158",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_06019344",
+      "entry_pc": "0x06019344",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0601B1E8",
+      "entry_pc": "0x0601B1E8",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0601B348",
+      "entry_pc": "0x0601B348",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0601B394",
+      "entry_pc": "0x0601B394",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0601B44C",
+      "entry_pc": "0x0601B44C",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0601B488",
+      "entry_pc": "0x0601B488",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0601B5C6",
+      "entry_pc": "0x0601B5C6",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0601B6EC",
+      "entry_pc": "0x0601B6EC",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0601BBE8",
+      "entry_pc": "0x0601BBE8",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0601BCE4",
+      "entry_pc": "0x0601BCE4",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0601BF08",
+      "entry_pc": "0x0601BF08",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0601BF98",
+      "entry_pc": "0x0601BF98",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0601CA9E",
+      "entry_pc": "0x0601CA9E",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0602B678",
+      "entry_pc": "0x0602B678",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0603560C",
+      "entry_pc": "0x0603560C",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0605954A",
+      "entry_pc": "0x0605954A",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_060611D6",
+      "entry_pc": "0x060611D6",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0606520C",
+      "entry_pc": "0x0606520C",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0606DD04",
+      "entry_pc": "0x0606DD04",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0606EC54",
+      "entry_pc": "0x0606EC54",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0606ECBC",
+      "entry_pc": "0x0606ECBC",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0606EE8C",
+      "entry_pc": "0x0606EE8C",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_060787A4",
+      "entry_pc": "0x060787A4",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0607B844",
+      "entry_pc": "0x0607B844",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0607D816",
+      "entry_pc": "0x0607D816",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0607EBD8",
+      "entry_pc": "0x0607EBD8",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0607FA6E",
+      "entry_pc": "0x0607FA6E",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_06080C94",
+      "entry_pc": "0x06080C94",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_06080D30",
+      "entry_pc": "0x06080D30",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_06080F38",
+      "entry_pc": "0x06080F38",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_06080F90",
+      "entry_pc": "0x06080F90",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_06081360",
+      "entry_pc": "0x06081360",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_060816F6",
+      "entry_pc": "0x060816F6",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_0608184C",
+      "entry_pc": "0x0608184C",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_06081898",
+      "entry_pc": "0x06081898",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    },
+    {
+      "function": "sub_060818AA",
+      "entry_pc": "0x060818AA",
+      "upstream_tailcall_site": "0x0602F5C8",
+      "upstream_function": "sub_0602F312",
+      "upstream_external_caller_count": 0,
+      "is_caller_domain_complete": false,
+      "status": "TAILCALL_DOMAIN_INCOMPLETE",
+      "blocking_reason": "Upstream tailcall at 0x0602F5C8 in sub_0602F312 has 0 external callers; PR inheritance indeterminate."
+    }
+  ]
+}

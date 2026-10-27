@@ -40,6 +40,7 @@ docs/
     RTS_V3_SOUNDNESS_AUDIT_T2_ASM_10_1.md comprehensive technical report for RTS V3 soundness audit and reconciliation
     SHARED_EPILOGUE_CLOSURE_T2_ASM_11.md  comprehensive technical report for context-sensitive shared epilogues & RTS V4
     EXTERNAL_ENTRY_THREAT_CLOSURE_T2_ASM_12.md comprehensive technical report for targeted UNKNOWN caller-threat elimination & external-entry closure
+    THREAT_PROOF_SOUNDNESS_T2_ASM_12_1.md comprehensive technical report for threat proof soundness repair and RTS universe reconciliation
 
 
 config/
@@ -187,6 +188,13 @@ tools/
     dual_channel_threat_prover.py dual-channel reachability exclusion and caller domains v5 engine
     rts_v5_certifier.py           master RTS v5 certifier and byte partition v4 emitter
     rts_v5_soundness_auditor.py   independent soundness auditor for RTS v5 certificates against contract
+    control_transfer_universe_v3.py confirmed code control-transfer universe, canonical entry graph v3, and root entries
+    unknown_ingress_and_value_prover.py per-interval 7-premise ingress and data-value flow prover across UNKNOWN intervals
+    cfg_data_provenance_v2.py     intra-procedural CFG reaching definitions engine for literal pool consumers
+    threat_frontier_and_tailcall_prover.py upstream tailcall domain tracer and caller threat frontier classifier
+    rts_v5_1_certifier.py         pure certify_site master RTS v5.1 certifier and promotion auditor
+    rts_v5_1_provenance_auditor.py independent provenance auditor enforcing zero invalid or unsupported certificates
+    rts_universe_reconciler.py    census reconciler for 1,017 RTS sites, 638 canonical inventory, and closed-world exception returns
   carver/
     interval_db.py                canonical central interval database & execution conflict engine
     provenance_dag.py             provenance DAG & graph expansion engine
@@ -276,6 +284,7 @@ tests/
     negative_controls_p10.py      8 adversarial negative controls (NC-BG..NC-BN) for RTS certificate soundness
     negative_controls_p11.py      8 adversarial negative controls (NC-BO..NC-BV) for shared epilogues & return targets
     negative_controls_p12.py      9 adversarial negative controls (NC-BW..NC-CE) for external-entry threat proof
+    negative_controls_p12_1.py    8 adversarial negative controls (NC-CF..NC-CM) for reachability exclusion and threat frontier soundness
     test_indirect_resolution.py   unit tests for constant propagation, jump tables, call graph, and accounting
     test_struct_callback_resolution.py unit tests for struct callbacks, object provenance, and accounting
     test_return_provenance.py     unit tests for PR return provenance, canonical denominator, and byte carving
@@ -510,6 +519,24 @@ workstreams/
     rts_v5_soundness_audit.json   independent soundness audit verifying 0 violations across all 638 sites
     executable_byte_partition_v4.json audited partition V4 (156,694 code, 68,980 data, 202 caller threat frontier)
     closed_world_control_flow_v3.json closed-world theorems V3 (Theorems 1 & 2 PROVEN, Theorem 3 fail-closed)
+  T2-ASM-12-1/
+    control_transfer_universe_v3.json confirmed code control-transfer universe (12,378 sites across confirmed CODE)
+    root_exception_entry_domains.json proven root and exception vector entry domains (6 entries)
+    canonical_entry_graph_v3.json canonical entry graph v3 (9,571 directed edges)
+    unknown_ingress_index.json    machine-checkable 7-premise ingress certificates for all 35,435 UNKNOWN intervals
+    data_target_provenance_v2.json CFG-aware literal pool consumer reaching definitions (0 open consumer paths)
+    unknown_value_flow_index.json data-value flow certificates across all UNKNOWN intervals (0 call sinks reached)
+    tailcall_domains_v3.json      upstream tailcall domain trace for sub_0602F312 (60 functions blocked fail-closed)
+    external_threat_frontier_v2.json bipartite caller threat frontier graph (103,970 frontier bytes across 155 intervals)
+    function_caller_domains_v5_1.json audited function caller domains v5.1 (350 complete, 104 blocked)
+    caller_frontier_partition.json exact SH-2 UNKNOWN partition (103,970 active threat frontier, 394,422 excluded)
+    t2_asm_12_promotion_audit.json audit of all 57 T2-ASM-12 promotions (41 valid, 16 revoked fail-closed)
+    rts_completeness_v5_1.json    master RTS v5.1 certificates (491 resolved, 147 honest unresolved)
+    rts_v5_1_soundness_audit.json independent provenance auditor verifying 0 invalid or unsupported certificates
+    closed_world_control_flow_v3_1.json closed-world theorems V3.1 (Theorems 1 & 2 PROVEN/EVALUATED, Theorem 3 fail-closed)
+    rts_universe_reconciliation.json exhaustive 1,017-site census reconciling canonical inventory and non-canonical omissions
+    exception_return_universe.json exception return universe proving 0 RTE/TRAPA in confirmed code and closed-world coverage
+
 
 
 asm/                              assembly reconstruction layout (ADR D-015)

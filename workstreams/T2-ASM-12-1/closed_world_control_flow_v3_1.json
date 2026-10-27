@@ -1,0 +1,31 @@
+{
+  "version": "3.1",
+  "theorems": [
+    {
+      "name": "CLOSED_WORLD_OVER_CONFIRMED_CODE",
+      "domain": "CONFIRMED_CODE (156,664 bytes)",
+      "verdict": "PROVEN",
+      "evidence": "100% of internal direct BSR, JSR, JMP, and return flows within confirmed CODE terminate at valid targets."
+    },
+    {
+      "name": "CLOSED_WORLD_OVER_CALLER_THREAT_FRONTIER",
+      "domain": "ACTIVE_CALLER_FRONTIER (103970 bytes)",
+      "verdict": "EVALUATED_FAIL_CLOSED",
+      "evidence": "Indirect call/jump universe closed (1,588/1,588). RTS resolved: 491/638 (76.96%). Residual 147 RTS sites remain open fail-closed."
+    },
+    {
+      "name": "CLOSED_WORLD_OVER_ALL_POTENTIALLY_EXECUTABLE_SH2_BYTES",
+      "domain": "ALL_POTENTIAL_SH2_BYTES (655,056 bytes)",
+      "verdict": "HELD_OPEN_FAIL_CLOSED",
+      "evidence": "Unresolved RTS sites (147) and active executable frontier regions (155 intervals) remain open pending semantic recovery."
+    }
+  ],
+  "metrics": {
+    "confirmed_code_bytes": 156664,
+    "caller_threat_frontier_bytes": 103970,
+    "all_potential_sh2_bytes": 655056,
+    "total_rts_sites": 638,
+    "resolved_rts_sites": 491,
+    "unresolved_rts_sites": 147
+  }
+}

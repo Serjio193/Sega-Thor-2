@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "audit_passed": true,
+  "total_certificates_audited": 638,
+  "verified_resolved_count": 491,
+  "verified_unresolved_count": 147,
+  "INVALID_RESOLVED_CERTIFICATES": 0,
+  "UNSUPPORTED_CALLER_COMPLETE_CERTIFICATES": 0,
+  "invalid_resolved_details": [],
+  "unsupported_caller_complete_details": []
+}

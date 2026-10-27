@@ -1,0 +1,1088 @@
+{
+  "version": "2.0",
+  "total_functions_evaluated": 454,
+  "total_cleared_functions": 350,
+  "total_blocked_functions": 104,
+  "cleared_functions": [
+    "sub_002E502C",
+    "sub_002E5554",
+    "sub_002E7740",
+    "sub_002E776C",
+    "sub_002E7E60",
+    "sub_002E8596",
+    "sub_002E85D0",
+    "sub_002E892A",
+    "sub_002E8970",
+    "sub_002E8A30",
+    "sub_002E8AF4",
+    "sub_002E8C02",
+    "sub_002E985C",
+    "sub_002E9910",
+    "sub_002E9C54",
+    "sub_002EA15C",
+    "sub_002EA1B4",
+    "sub_002EA39C",
+    "sub_002EA440",
+    "sub_002EAB5C",
+    "sub_06004086",
+    "sub_060040BA",
+    "sub_06004108",
+    "sub_060041C4",
+    "sub_060043C8",
+    "sub_0600442E",
+    "sub_0600444E",
+    "sub_0600447C",
+    "sub_06004506",
+    "sub_060045E8",
+    "sub_060046DC",
+    "sub_06004760",
+    "sub_060049B8",
+    "sub_06004AAE",
+    "sub_06004AD2",
+    "sub_06004AF0",
+    "sub_06004D66",
+    "sub_06004F00",
+    "sub_06004F3C",
+    "sub_06004F56",
+    "sub_06004FAE",
+    "sub_0600504C",
+    "sub_06005164",
+    "sub_060051B8",
+    "sub_060057FC",
+    "sub_060059DE",
+    "sub_0600695A",
+    "sub_06006CA8",
+    "sub_06006D50",
+    "sub_06006D96",
+    "sub_06006DBE",
+    "sub_06006F60",
+    "sub_06007030",
+    "sub_06007270",
+    "sub_060077AC",
+    "sub_06008278",
+    "sub_06008398",
+    "sub_06008498",
+    "sub_06008508",
+    "sub_06008574",
+    "sub_060085A8",
+    "sub_06008C06",
+    "sub_06008CF0",
+    "sub_06008D60",
+    "sub_06008DF6",
+    "sub_06008E78",
+    "sub_0600953A",
+    "sub_06009708",
+    "sub_06009ECE",
+    "sub_0600A0C8",
+    "sub_0600A17C",
+    "sub_0600A3FA",
+    "sub_0600A47C",
+    "sub_0600A6FC",
+    "sub_0600A962",
+    "sub_0600AE92",
+    "sub_0600B084",
+    "sub_0600B0E8",
+    "sub_0600B22C",
+    "sub_0600B668",
+    "sub_0600BCE0",
+    "sub_0600BD82",
+    "sub_0600C1FA",
+    "sub_0600C944",
+    "sub_0600E02C",
+    "sub_0600E0D0",
+    "sub_0600E158",
+    "sub_0600E1F8",
+    "sub_0600EE24",
+    "sub_0600F73E",
+    "sub_06010260",
+    "sub_060103C2",
+    "sub_06010496",
+    "sub_06010662",
+    "sub_06010A4E",
+    "sub_06010ACA",
+    "sub_06010AF8",
+    "sub_06010B14",
+    "sub_06011524",
+    "sub_0601187A",
+    "sub_06011AAE",
+    "sub_060120A2",
+    "sub_060120B8",
+    "sub_0601221A",
+    "sub_060129D8",
+    "sub_06012A56",
+    "sub_06012C82",
+    "sub_06012D52",
+    "sub_06012D90",
+    "sub_06012E20",
+    "sub_06012E48",
+    "sub_06012E92",
+    "sub_06012ED6",
+    "sub_06012F3A",
+    "sub_06012F70",
+    "sub_0601320E",
+    "sub_06014748",
+    "sub_060147D4",
+    "sub_06014810",
+    "sub_06014A34",
+    "sub_06014ABC",
+    "sub_06014CA2",
+    "sub_0601522C",
+    "sub_06015304",
+    "sub_060161DC",
+    "sub_06016258",
+    "sub_060164F2",
+    "sub_060166A2",
+    "sub_06016A52",
+    "sub_06016A7E",
+    "sub_06016AA0",
+    "sub_06016AD6",
+    "sub_06016B34",
+    "sub_06016B70",
+    "sub_06016CFA",
+    "sub_06016F2C",
+    "sub_06017010",
+    "sub_06017568",
+    "sub_060176DE",
+    "sub_06017A84",
+    "sub_06017AD8",
+    "sub_06017B52",
+    "sub_06017C8E",
+    "sub_06017CFC",
+    "sub_0601813A",
+    "sub_0603A03E",
+    "sub_0603A092",
+    "sub_0603A356",
+    "sub_0603A41A",
+    "sub_0603A4F2",
+    "sub_0603A516",
+    "sub_0603A7C2",
+    "sub_0603A7E2",
+    "sub_0603A996",
+    "sub_0606EDB8",
+    "sub_0606EE58",
+    "sub_0606EED0",
+    "sub_060712C6",
+    "sub_06071AE4",
+    "sub_06071E74",
+    "sub_060739A8",
+    "sub_06073A64",
+    "sub_06073B32",
+    "sub_06073C3C",
+    "sub_06073DF0",
+    "sub_06073E14",
+    "sub_06074348",
+    "sub_06074EB0",
+    "sub_06074ED8",
+    "sub_060750E4",
+    "sub_060750F8",
+    "sub_06075114",
+    "sub_06075498",
+    "sub_06075618",
+    "sub_06075634",
+    "sub_060757A4",
+    "sub_06075824",
+    "sub_06075AA4",
+    "sub_06075AF0",
+    "sub_06075B94",
+    "sub_06076114",
+    "sub_060766D8",
+    "sub_06076B02",
+    "sub_06076D2C",
+    "sub_06076E08",
+    "sub_06076E98",
+    "sub_06076F74",
+    "sub_06077534",
+    "sub_0607757C",
+    "sub_060775A6",
+    "sub_0607773A",
+    "sub_06077F1C",
+    "sub_06077F3C",
+    "sub_06077F42",
+    "sub_06077F5C",
+    "sub_06077F82",
+    "sub_06077FAC",
+    "sub_06078012",
+    "sub_060780F8",
+    "sub_0607812A",
+    "sub_06078158",
+    "sub_0607817C",
+    "sub_06078358",
+    "sub_0607855C",
+    "sub_0607862C",
+    "sub_060788D4",
+    "sub_06078AB0",
+    "sub_06078B18",
+    "sub_06078B42",
+    "sub_06078CE2",
+    "sub_06078E04",
+    "sub_06078E94",
+    "sub_06078EAC",
+    "sub_06078F50",
+    "sub_06078FB2",
+    "sub_06078FFA",
+    "sub_06079002",
+    "sub_0607907E",
+    "sub_060790BC",
+    "sub_060790F0",
+    "sub_06079128",
+    "sub_0607917C",
+    "sub_060791D0",
+    "sub_060792B4",
+    "sub_0607936E",
+    "sub_060793E4",
+    "sub_06079484",
+    "sub_0607958A",
+    "sub_060795C2",
+    "sub_0607961A",
+    "sub_06079654",
+    "sub_06079660",
+    "sub_06079738",
+    "sub_06079788",
+    "sub_06079AFA",
+    "sub_0607A5A8",
+    "sub_0607A65C",
+    "sub_0607AA6C",
+    "sub_0607B238",
+    "sub_0607B250",
+    "sub_0607B29C",
+    "sub_0607B2D2",
+    "sub_0607B31A",
+    "sub_0607B416",
+    "sub_0607B45A",
+    "sub_0607B474",
+    "sub_0607B490",
+    "sub_0607B4D6",
+    "sub_0607CBF0",
+    "sub_0607CC2C",
+    "sub_0607CC3A",
+    "sub_0607CC92",
+    "sub_0607CD70",
+    "sub_0607CDC8",
+    "sub_0607CE1C",
+    "sub_0607CEE8",
+    "sub_0607CF48",
+    "sub_0607CFA8",
+    "sub_0607D018",
+    "sub_0607D088",
+    "sub_0607D14C",
+    "sub_0607D1BA",
+    "sub_0607D260",
+    "sub_0607D288",
+    "sub_0607D35C",
+    "sub_0607D378",
+    "sub_0607D398",
+    "sub_0607D3DC",
+    "sub_0607D420",
+    "sub_0607D43C",
+    "sub_0607D4B4",
+    "sub_0607D7DA",
+    "sub_0607D8A0",
+    "sub_0607D8D6",
+    "sub_0607D8E2",
+    "sub_0607D8E6",
+    "sub_0607D93E",
+    "sub_0607D9E0",
+    "sub_0607DAD6",
+    "sub_0607DBD4",
+    "sub_0607DC4C",
+    "sub_0607DF28",
+    "sub_0607DF7A",
+    "sub_0607E05C",
+    "sub_0607E11C",
+    "sub_0607E12E",
+    "sub_0607E15C",
+    "sub_0607E178",
+    "sub_0607E190",
+    "sub_0607E234",
+    "sub_0607E326",
+    "sub_0607E35C",
+    "sub_0607E6B4",
+    "sub_0607E7D0",
+    "sub_0607E80E",
+    "sub_0607E894",
+    "sub_0607E9DC",
+    "sub_0607EAE0",
+    "sub_0607EBF0",
+    "sub_0607EC0C",
+    "sub_0607EE82",
+    "sub_0607EEBE",
+    "sub_0607EF18",
+    "sub_0607F16E",
+    "sub_0607F1D6",
+    "sub_0607F204",
+    "sub_0607F28C",
+    "sub_0607F2B2",
+    "sub_0607F33C",
+    "sub_0607F41A",
+    "sub_0607F47A",
+    "sub_0607F4E2",
+    "sub_0607F550",
+    "sub_0607F5A4",
+    "sub_0607F5EA",
+    "sub_0607F644",
+    "sub_0607F664",
+    "sub_0607F8A8",
+    "sub_0607FAA0",
+    "sub_0607FB92",
+    "sub_0607FC0A",
+    "sub_0607FC66",
+    "sub_0607FC6E",
+    "sub_0607FCA0",
+    "sub_0607FE38",
+    "sub_0607FEA4",
+    "sub_0607FFF4",
+    "sub_06080084",
+    "sub_060801AC",
+    "sub_060804BA",
+    "sub_06080654",
+    "sub_06080684",
+    "sub_060806FE",
+    "sub_06080738",
+    "sub_06080874",
+    "sub_060808A0",
+    "sub_06080900",
+    "sub_060809D0",
+    "sub_06080C38",
+    "sub_06080CE4",
+    "sub_06080D7C",
+    "sub_06080EF8",
+    "sub_06081328",
+    "sub_06081420",
+    "sub_0608145E",
+    "sub_060814DE",
+    "sub_06081614",
+    "sub_06081744",
+    "sub_06081930",
+    "sub_06081974"
+  ],
+  "blocked_functions": [
+    {
+      "function": "sub_002E73FC",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_002E9566",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_002E9752",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0600406C",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_06004E34",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_06005CB6",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_0600714E",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_060078F4",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_06007B9E",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0600812E",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_060091A6",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06009992",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06009D4E",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06009D7E",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0600A0B2",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0600A0F8",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_0600A252",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0600A7E6",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0600A916",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0600AE3A",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0600AFE6",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0600B204",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_0600B41E",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0600B65A",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0600BF76",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0600DEDC",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_0600DFE6",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0600FEDE",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06010094",
+      "reason": "EXECUTABLE_THREATS",
+      "threats": [
+        "CANDIDATE_BRANCH_IN_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_060100FA",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06010222",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06010386",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06010756",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_06010862",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06010BC2",
+      "reason": "EXECUTABLE_THREATS",
+      "threats": [
+        "CANDIDATE_BRANCH_IN_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_06010F8E",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06011D7A",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_06012682",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_0601276E",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0601285E",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_0601292E",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_06012A52",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_06012B7E",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_060136A6",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_060146A0",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_06014BDC",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_06015142",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_060153FA",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_060156C2",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0601604E",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_060169AE",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0601715E",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_060171B4",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_0601765A",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_060179A6",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0601EF8E",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0602F312",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06039B22",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06039C2A",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06039D1A",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06039E7A",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06039F2E",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06039F82",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0603A1BA",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0603A2BA",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0603A756",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0603AA0A",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0603AA8E",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0606520C",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_0606C0FA",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0606DD04",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_0606DDB8",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_0606DE60",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_0606DF28",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_0606E008",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_0606EC54",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_0606ECBC",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_0606EE8C",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_06074C06",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_060771BE",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0607749C",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_060780D2",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0607844C",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_060784BA",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06078690",
+      "reason": "EXECUTABLE_THREATS",
+      "threats": [
+        "CANDIDATE_BRANCH_IN_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_0607877E",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_060787A4",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_06079A86",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0607DACA",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0607DD54",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0607E0D4",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_0607E6FE",
+      "reason": "EXECUTABLE_THREATS",
+      "threats": [
+        "CANDIDATE_BRANCH_IN_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_0607FA6E",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_060802DC",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    },
+    {
+      "function": "sub_06080C94",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_06080D30",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_06080F38",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_06080F90",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_06081360",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_060816F6",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_0608184C",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_06081898",
+      "reason": "TAILCALL_THREATS",
+      "threats": [
+        "TAILCALL_FROM_UPSTREAM_0602F5C8"
+      ]
+    },
+    {
+      "function": "sub_060818AE",
+      "reason": "RETURN_NOT_IN_CODE",
+      "threats": [
+        "RETURN_PC_IN_DATA_OR_UNKNOWN"
+      ]
+    },
+    {
+      "function": "sub_060818FC",
+      "reason": "ZERO_CALLERS",
+      "threats": [
+        "NO_DISCOVERED_CALLERS"
+      ]
+    }
+  ]
+}

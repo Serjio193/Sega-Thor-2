@@ -419,6 +419,45 @@ Milestone T2-ASM-11 advanced the ASM-first proof track from the sound T2-ASM-10.
 - Closed-World Control-Flow Theorems V3: Theorems 1 & 2 PROVEN; Theorem 3 held open fail-closed.
 - Negative Controls Suite P12: Added NC-BW through NC-CE in `tests/asm/negative_controls_p12.py` (total **91 / 91 PASS**).
 
+## T2-ASM-12.1 — Reachability Exclusion Soundness Repair, Threat Frontier Re-Derivation, and RTS V5 Fail-Closed Reconciliation
+
+### 1. Soundness Audit & Ingress Theorem Repair
+- Repaired blanket reachability exclusion over 35,435 UNKNOWN intervals. Evaluated each interval individually across 7 explicit ingress premises (`tools/asm/unknown_ingress_and_value_prover.py`):
+  - 35,280 intervals proven to have zero executable ingress across all 7 premises (394,422 bytes reachability-excluded).
+  - 155 intervals retained on active caller threat frontier (103,970 bytes): 7 direct branch targets from confirmed code and 148 indirect jump table dispatch targets.
+- Implemented CFG-aware data target provenance engine (`tools/asm/cfg_data_provenance_v2.py`) using reaching definitions across all 99 literal pool sources:
+  - Proven 0 open consumer paths (`open_consumer_paths == 0`).
+  - Confirmed CODE memory reads from UNKNOWN intervals: exactly 1 UNKNOWN interval read (stack pointer R15 and data pointer R4 in `SET07.BIN`); zero UNKNOWN data values reach call sinks.
+
+### 2. Tailcall Domain Bounding & Upstream Dispatcher Proof
+- Audited tailcall dispatcher `sub_0602F312` at `0x0602F5C8`: proven to have 0 external callers (recursive self-BSR and shared entry branches only).
+- Discovered 60 downstream tailcall functions in domain census; retained them fail-closed in `function_caller_domains_v5_1.json` (350 complete, 104 blocked).
+- Revoked invalid promotion of `sub_060171B4`.
+
+### 3. Promotion Audit & RTS V5.1 Reconciliation
+- Re-audited all 57 T2-ASM-12 promotions: 41 confirmed valid, 16 revoked fail-closed.
+- Demoted 3 historical baseline certificates with callers in UNKNOWN intervals (`0TH2.BIN_0x06078554`, `0TH2.BIN_0x0607E0F6`, `0TH2.BIN_0x060804B6`).
+- Certified RTS Completeness V5.1:
+  - Total canonical RTS sites: 638
+  - Certified Resolved: **491 / 638 (76.96%)** (326 exact return, 165 finite set)
+  - Honest Unresolved: **147 / 638 (23.04%)** (46 external entry threats, 42 caller domain, 59 PR path)
+- Canonical RTS Universe Reconciliation (`tools/asm/rts_universe_reconciler.py`):
+  - Total raw RTS opcode halfwords in confirmed CODE: **1,017**
+  - Canonical 638 RTS sites: **638** (`CANONICAL_RTS`)
+  - Canonical inventory omissions: **356** (`CANONICAL_INVENTORY_OMISSION`)
+  - Unreachable confirmed-code RTS: **23** (`DEAD_CODE_FRAGMENT`)
+  - Arithmetic balance: $638 + 356 + 23 = \mathbf{1,017}$ (exact)
+- Exception Return Universe (`workstreams/T2-ASM-12-1/exception_return_universe.json`):
+  - RTE (`0x002B`) in confirmed CODE: **0**
+  - TRAPA (`0xC3xx`) in confirmed CODE: **0**
+  - Closed-world exception coverage: **PROVEN** (all interrupt handlers return via normal RTS/tailcall to BIOS)
+- Independent Soundness Audit (`tools/asm/rts_v5_1_provenance_auditor.py`):
+  - `INVALID_RESOLVED_CERTIFICATES == 0`
+  - `UNSUPPORTED_CALLER_COMPLETE_CERTIFICATES == 0`
+  - `audit_passed == True`
+- Closed-world control flow theorems V3.1: Theorem 1 PROVEN, Theorem 2 EVALUATED_FAIL_CLOSED, Theorem 3 HELD_OPEN_FAIL_CLOSED.
+- Negative Controls Suite P12.1: Added NC-CF through NC-CN in `tests/asm/negative_controls_p12_1.py` (total **100 / 100 PASS**).
+
 ## Record template
 
 For each new finding record:
