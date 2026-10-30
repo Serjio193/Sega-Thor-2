@@ -1,0 +1,50 @@
+{
+  "version": "4.0",
+  "milestone": "T2-ASM-12.2",
+  "theorems": [
+    {
+      "name": "CLOSED_WORLD_OVER_CONFIRMED_CODE",
+      "domain": "CONFIRMED_CODE (156,664 bytes)",
+      "verdict": "PROVEN",
+      "evidence": "100% of internal direct BSR, BRA, BT, BF, JSR, JMP, and active RTS return flows within confirmed CODE terminate at valid targets. 1,588/1,588 indirect calls/jumps are bounded. 23 dead RTS fragments proven strictly unexecutable under 6-premise proof."
+    },
+    {
+      "name": "CLOSED_WORLD_OVER_CALLER_THREAT_FRONTIER",
+      "domain": "ACTIVE_CALLER_FRONTIER (103,970 bytes)",
+      "verdict": "EVALUATED_FAIL_CLOSED",
+      "evidence": "Indirect call/jump universe closed (1,588/1,588). Active RTS universe expanded from 638 to 994 (+356 secondary epilogues). Certified resolved: 582/994 (58.55%). Residual 412 RTS sites remain open fail-closed (296 UNRESOLVED_CALLER_DOMAIN, 59 UNRESOLVED_PR_PATH, 57 UNRESOLVED_EXTERNAL_ENTRY)."
+    },
+    {
+      "name": "CLOSED_WORLD_OVER_ALL_POTENTIALLY_EXECUTABLE_SH2_BYTES",
+      "domain": "ALL_POTENTIAL_SH2_BYTES (655,056 bytes)",
+      "verdict": "HELD_OPEN_FAIL_CLOSED",
+      "evidence": "412 unresolved RTS sites and 155 active caller threat frontier intervals (103,970 bytes) remain open pending semantic recovery. 394,422 SH-2 UNKNOWN bytes remain certified reachability-excluded."
+    }
+  ],
+  "metrics": {
+    "total_control_transfer_sites": 12378,
+    "confirmed_code_bytes": 156664,
+    "caller_threat_frontier_bytes": 103970,
+    "reachability_excluded_unknown_bytes": 394422,
+    "all_potential_sh2_bytes": 655056,
+    "canonical_indirect_call_jump_sites": 1588,
+    "canonical_indirect_call_jump_resolved": 1588,
+    "canonical_indirect_call_jump_unresolved": 0,
+    "physical_rts_opcode_sites": 1017,
+    "dead_code_rts_fragments": 23,
+    "active_rts_sites": 994,
+    "resolved_rts_sites": 582,
+    "unresolved_rts_sites": 412,
+    "unresolved_breakdown": {
+      "UNRESOLVED_CALLER_DOMAIN": 296,
+      "UNRESOLVED_PR_PATH": 59,
+      "UNRESOLVED_EXTERNAL_ENTRY": 57
+    },
+    "canonical_indirect_universe_denominator": 2582,
+    "canonical_indirect_universe_resolved": 2170,
+    "canonical_indirect_universe_unresolved": 412,
+    "canonical_indirect_resolution_ratio": 0.8404337722695585,
+    "exception_return_rte_sites_in_confirmed_code": 0,
+    "exception_return_trapa_sites_in_confirmed_code": 0
+  }
+}

@@ -401,7 +401,7 @@ def main():
     run_all_p12_controls()
     run_all_p12_1_controls(repo_root)
     assert run_full_validation(repo_root) is True
-    print("All 100 negative controls (8 base + 8 P3 + 8 P4 + 8 P5 + 8 P6 + 10 P7 + 8 P8 + 8 P9 + 8 P10 + 8 P11 + 9 P12 + 9 P12.1 NC-CF..NC-CN) and gate validator tests passed 100%.")
+    print("All 102 negative controls (8 base + 8 P3 + 8 P4 + 8 P5 + 8 P6 + 10 P7 + 8 P8 + 8 P9 + 8 P10 + 8 P11 + 9 P12 + 11 P12.1 NC-CF..NC-CP) and gate validator tests passed 100%.")
 
 
 if __name__ == "__main__":

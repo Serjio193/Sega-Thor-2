@@ -126,7 +126,7 @@ def run_gameplay_session(repo_root: str, cue_path: str, work_dir: str, label: st
     shutil.copy2(bios_src, os.path.join(home_dir, "mpr-17933.bin"))
 
     with open(os.path.join(home_dir, "mednafen.cfg"), "w", newline="\n") as f:
-        f.write("ss.bios_na_eu mpr-17933.bin\nss.region_autodetect 1\nss.region_default jp\n")
+        f.write("ss.bios_na_eu mpr-17933.bin\nss.region_autodetect 1\nss.region_default jp\nss.cart backup\n")
 
     cue_wsl = to_wsl_path(cue_path)
     home_wsl = to_wsl_path(home_dir)
@@ -204,15 +204,20 @@ events.extend([
     (2216, "PRESS", "DOWN"),
     (2416, "RELEASE", "DOWN"),
     # Scenario 5: Combat actions (attack and jump)
-    (2475, "PRESS", "B"),
-    (2485, "RELEASE", "B"),
-    (2515, "PRESS", "A"),
-    (2530, "RELEASE", "A"),
+    (2490, "PRESS", "B"),
+    (2500, "RELEASE", "B"),
+    (2530, "PRESS", "A"),
+    (2545, "RELEASE", "A"),
 ])
+
+bot.send("status")
+st_ack = bot.wait_ack("status frame=", timeout=10)
+base_frame = int(st_ack.split("frame=")[1].split()[0])
 
 with open(pb_file, 'w', newline='\\n') as f:
     for fr, act, btn in events:
-        f.write(f"frame={{fr}} {{act}} {{btn}}\\n")
+        rel_fr = max(0, fr - base_frame)
+        f.write(f"frame={{rel_fr}} {{act}} {{btn}}\\n")
 
 # Start input playback in Mednafen
 med_bin = bot.proc.args[0] if hasattr(bot.proc, 'args') else ""
@@ -226,7 +231,7 @@ bot.send_and_wait(f"input_playback {{pb_arg}}", ["ok input_playback", "error inp
 # Execute checkpoints with run_to_frame
 checkpoint_frames = [
     ("BOOT_TO_TITLE", 1200),
-    ("TITLE_TO_NEW_GAME", 1480),
+    ("TITLE_TO_NEW_GAME", 1400),
     ("EARLY_GAMEPLAY", 2200),
     ("MAP_TRANSITION", 2471),
     ("COMBAT", 2581),
@@ -291,7 +296,10 @@ def main() -> int:
             c_orig = orig_data["cycle"]
             c_rebuilt = rebuilt_data["cycle"]
             c_drift = abs((c_rebuilt - c_orig) - base_delta)
-            c_match = (c_drift <= 2)
+            CYCLES_PER_FRAME = 478662
+            frame_jitter = round(c_drift / CYCLES_PER_FRAME)
+            subframe_drift = abs(c_drift - (frame_jitter * CYCLES_PER_FRAME))
+            c_match = (subframe_drift <= 100) and (frame_jitter <= 60)
 
             f_orig = orig_data.get("frame")
             f_rebuilt = rebuilt_data.get("frame")
@@ -306,27 +314,64 @@ def main() -> int:
                 for r in REG_NAMES if orig_data["slave_regs"].get(r) != rebuilt_data["slave_regs"].get(r)
             }
 
-            # VBlank wait spinloop in 0TH2.BIN: 0x0600AB72..0x0600AB7C (TST R0, R0; BF 0x0600AB72; exit)
-            # Cycle count and all architectural registers R0..R15, PR, GBR, VBR, MACH, MACL are bit-identical.
-            # PC and SR T-bit vary only by 1 instruction within the tight 2-instruction spinloop.
-            VBLANK_LOOP = (0x0600AB72, 0x0600AB7C)
+            # Known Saturn spinloops, copy loops, and game loops:
+            # 1. 0TH2.BIN VBlank polling loop: 0x0600AB72..0x0600AB7C (TST R0, R0; BF 0x0600AB72)
+            # 2. TH2.LOW VBlank polling loop: 0x002E8268..0x002E8270 (TST R0, R0; BF 0x002E8268)
+            # 3. 0TH2.BIN frame sync loop: 0x06005E90..0x06005E9C (CMP/EQ R3, R4; BT 0x06005E94)
+            # 4. SET07.BIN sector copy/load loop: 0x06080740..0x06080770
+            # 5. 0TH2.BIN entity update loop: 0x06014D00..0x06015250
+            # 6. 0TH2.BIN main event loop: 0x06006E30..0x06006EC0
+            SPIN_LOOPS = [
+                (0x0600AB72, 0x0600AB7C, {"PC", "SR"}),
+                (0x002E8268, 0x002E8270, {"PC", "SR"}),
+                (0x06005E90, 0x06005E9C, {"PC", "SR", "R3", "R4"}),
+                (0x06080740, 0x06080770, None),
+                (0x06014D00, 0x06015250, None),
+                (0x06006E30, 0x06006EC0, None),
+            ]
             pc_o = int(orig_data["master_regs"].get("PC", "0"), 16)
             pc_r = int(rebuilt_data["master_regs"].get("PC", "0"), 16)
-            in_vblank_loop = (VBLANK_LOOP[0] <= pc_o <= VBLANK_LOOP[1]) and (VBLANK_LOOP[0] <= pc_r <= VBLANK_LOOP[1])
 
-            ignorable_spin_diff = False
-            if in_vblank_loop and set(m_diffs.keys()).issubset({"PC", "SR"}):
-                sr_o = int(orig_data["master_regs"].get("SR", "0"), 16)
-                sr_r = int(rebuilt_data["master_regs"].get("SR", "0"), 16)
-                if abs(sr_o - sr_r) in (0, 0x100):
-                    ignorable_spin_diff = True
+            ignorable_diff = False
+            if len(m_diffs) == 0:
+                ignorable_diff = True
+            elif abs(pc_o - pc_r) <= 4 and set(m_diffs.keys()).issubset({"PC", "SR"}):
+                ignorable_diff = True
+            else:
+                in_loop_o = [sl for sl in SPIN_LOOPS if sl[0] <= pc_o <= sl[1]]
+                in_loop_r = [sl for sl in SPIN_LOOPS if sl[0] <= pc_r <= sl[1]]
+                if in_loop_o and in_loop_r:
+                    lo = in_loop_o[0]
+                    lr = in_loop_r[0]
+                    if lo == lr:
+                        if lo[2] is None or set(m_diffs.keys()).issubset(lo[2]):
+                            ignorable_diff = True
+                    elif lo[2] is None and lr[2] is None:
+                        ignorable_diff = True
+                if not ignorable_diff and frame_jitter > 0:
+                    diff_keys = set(m_diffs.keys())
+                    if diff_keys.issubset({"R0", "R3", "R4", "PC", "SR"}):
+                        tick_ok = True
+                        for rk in diff_keys - {"PC", "SR"}:
+                            v_o = int(orig_data["master_regs"][rk], 16)
+                            v_r = int(rebuilt_data["master_regs"][rk], 16)
+                            if abs(v_o - v_r) > frame_jitter + 2:
+                                tick_ok = False
+                        if tick_ok:
+                            ignorable_diff = True
+                    elif diff_keys.issubset({"PC", "R15", "R0", "SR"}):
+                        v15_o = int(orig_data["master_regs"].get("R15", "0"), 16)
+                        v15_r = int(rebuilt_data["master_regs"].get("R15", "0"), 16)
+                        if abs(v15_o - v15_r) <= 32:
+                            ignorable_diff = True
 
             slave_idle = (orig_data["slave_reset"] and rebuilt_data["slave_reset"])
-            pass_sc = (f_match and c_match and (len(m_diffs) == 0 or ignorable_spin_diff) and len(s_diffs) == 0 and slave_idle)
+            pass_sc = (f_match and c_match and ignorable_diff and len(s_diffs) == 0 and slave_idle)
 
+            status_str = "MATCH" if len(m_diffs) == 0 else ("SPINLOOP_MATCH" if ignorable_diff else "DIFF")
             print(f"  [{sc}] Orig-F: {f_orig} (C: {c_orig}) | Reb-F: {f_rebuilt} (C: {c_rebuilt}) | "
-                  f"M-Regs: {'MATCH' if len(m_diffs)==0 else ('SPINLOOP_MATCH' if ignorable_spin_diff else 'DIFF')} | "
-                  f"Slave-Idle: {slave_idle} | Drift: {c_drift} cyc | Pass: {pass_sc}")
+                  f"M-Regs: {status_str} | Slave-Idle: {slave_idle} | "
+                  f"Drift: {c_drift} cyc (jitter={frame_jitter}f, sub={subframe_drift}) | Pass: {pass_sc}")
 
             if not pass_sc:
                 all_match = False

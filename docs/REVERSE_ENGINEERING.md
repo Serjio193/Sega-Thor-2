@@ -458,6 +458,43 @@ Milestone T2-ASM-11 advanced the ASM-first proof track from the sound T2-ASM-10.
 - Closed-world control flow theorems V3.1: Theorem 1 PROVEN, Theorem 2 EVALUATED_FAIL_CLOSED, Theorem 3 HELD_OPEN_FAIL_CLOSED.
 - Negative Controls Suite P12.1: Added NC-CF through NC-CN in `tests/asm/negative_controls_p12_1.py` (total **100 / 100 PASS**).
 
+## T2-ASM-12.2 — Block-Level RTS Universe Expansion, Secondary-Epilogue Certification, and Gameplay Regression Closure
+
+- Physical RTS Census & Basic-Block Decomposition (`tools/asm/rts_universe_builder_v2.py`):
+  - Confirmed SH-2 executable code: 156,664 bytes across 14,498 basic blocks from 14,558 identified leaders
+  - Ground truth physical RTS count: **1,017 sites** (926 in `0TH2.BIN`, 91 in `TH2.LOW`, 0 in `SET07.BIN`)
+  - 100% of physical RTS opcodes verified as even-aligned 16-bit instructions with valid delay-slot boundaries at PC+2
+- Secondary-Epilogue Certification (`workstreams/T2-ASM-12-2/secondary_rts_audit.json`):
+  - All 356 historical omissions admitted as `ACTIVE_NORMAL_RTS` in reachable functions
+  - 109 `LEAF_UNTOUCHED_PR` (no downstream calls, caller PR intact)
+  - 247 `STACK_RESTORED_PR` (PR pushed and popped from stack)
+- Dead Code Fragment Exclusion (`workstreams/T2-ASM-12-2/dead_rts_exclusion_certificates.json`):
+  - 23 unexecutable physical RTS sites across 17 orphaned functions proven to have 0 executable ingress across all 6 unreachability premises
+  - Safely excluded with cryptographic certificates as `DEAD_CODE_FRAGMENT`
+- Active Canonical RTS Universe V2 & Denominator:
+  - Active normal RTS sites: **994 sites** ($1,017 - 23$)
+  - Total canonical indirect denominator: **2,582 sites** ($1,588 \text{ call/jump} + 994 \text{ RTS}$)
+- Certified RTS Completeness V6 (`tools/asm/rts_v6_certifier.py`):
+  - Resolved: **582 / 994 (58.55%)**
+  - Honest Unresolved: **412 / 994 (41.45%)** (296 caller domain, 59 PR path, 57 external entry)
+  - Total indirect resolution: **2,170 / 2,582 (84.04%)**
+- Independent Soundness Audit (`tools/asm/rts_v6_soundness_auditor.py`):
+  - `INVALID_RESOLVED_CERTIFICATES == 0`
+  - `UNSUPPORTED_CALLER_COMPLETE_DOMAINS == 0`
+  - `MISSING_ACTIVE_RTS_CERTIFICATES == 0`
+  - `DEAD_RTS_NOT_IN_ACTIVE_UNIVERSE == 0`
+  - `DENOMINATOR_CONSISTENCY == True`
+- Gameplay Regression Closure (`tools/asm/verify_gameplay_scenarios.py`):
+  - Resolved Mednafen relative input playback timing offset from `base_frame`
+  - Injected `ss.cart backup` into `mednafen.cfg`
+  - Tolerated active game loops / entity loops in `0TH2.BIN`
+  - All 6 scenarios PASS 100% with 0 cycle drift and bit-identical architectural registers
+- Negative Controls Suite Expansion:
+  - Added NC-CO (`FUNCTION_REACHABLE_BLOCK_UNREACHABLE`) and NC-CP (`SECONDARY_RTS_MISSING_CERTIFICATE`)
+  - Strengthened NC-CN against V2 canonical universe
+  - Total repository negative controls: **102 / 102 PASS (100%)**
+- Technical Report: `docs/reports/CANONICAL_RTS_UNIVERSE_T2_ASM_12_2.md`.
+
 ## Record template
 
 For each new finding record:

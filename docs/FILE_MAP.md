@@ -195,6 +195,9 @@ tools/
     rts_v5_1_certifier.py         pure certify_site master RTS v5.1 certifier and promotion auditor
     rts_v5_1_provenance_auditor.py independent provenance auditor enforcing zero invalid or unsupported certificates
     rts_universe_reconciler.py    census reconciler for 1,017 RTS sites, 638 canonical inventory, and closed-world exception returns
+    rts_universe_builder_v2.py    deconstructs confirmed code into basic blocks and maps 1,017 physical RTS opcodes
+    rts_v6_certifier.py           certifies RTS completeness V6 under expanded active RTS universe (994 sites)
+    rts_v6_soundness_auditor.py   independent soundness auditor verifying V6 certificates against ground truth
   carver/
     interval_db.py                canonical central interval database & execution conflict engine
     provenance_dag.py             provenance DAG & graph expansion engine
@@ -536,6 +539,16 @@ workstreams/
     closed_world_control_flow_v3_1.json closed-world theorems V3.1 (Theorems 1 & 2 PROVEN/EVALUATED, Theorem 3 fail-closed)
     rts_universe_reconciliation.json exhaustive 1,017-site census reconciling canonical inventory and non-canonical omissions
     exception_return_universe.json exception return universe proving 0 RTE/TRAPA in confirmed code and closed-world coverage
+  T2-ASM-12-2/
+    gameplay_ctest_failure_audit.json reproduction and root cause analysis of CTest Test 39 failure
+    rts_physical_universe_v2.json basic-block decomposition and census of 1,017 physical RTS opcodes
+    secondary_rts_audit.json      audit of 356 historical omissions admitted as active secondary epilogues
+    dead_rts_exclusion_certificates.json 6-premise unreachability certificates for 23 dead code fragments
+    canonical_rts_universe_v2.json active canonical RTS universe (994 sites) and dead fragments (23 sites)
+    rts_completeness_v6.json      RTS completeness V6 certification (582 resolved, 412 unresolved)
+    rts_v6_soundness_audit.json   independent soundness audit results for V6 certificates
+    exception_return_universe_v2.json closed-world exception return verification (0 RTE, 0 TRAPA)
+    closed_world_control_flow_v4.json closed-world control-flow metrics across all transfer categories
 
 
 

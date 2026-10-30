@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Thor 2 ASM Recovery Scorecard",
-  "timestamp": "2026-09-13T12:00:00Z",
-  "baseline_commit": "a64c397d464352810e47e30ddcbbb02c65bf752a",
-  "active_milestone": "ASM-First Recovery Track (docs/DEVELOPMENT_PLAN.md, ADR D-015, T2-ASM-CARVER-02 / T2-ASM-12.1)",
+  "timestamp": "2026-09-13T16:00:00Z",
+  "baseline_commit": "69dbbc859362967c483cf86db9e0071cd99a9f95",
+  "active_milestone": "ASM-First Recovery Track (docs/DEVELOPMENT_PLAN.md, ADR D-015, T2-ASM-CARVER-02 / T2-ASM-12.2)",
   "overall_status": "IN_PROGRESS",
-  "active_task": "T2-ASM-12.1",
-  "audit_note": "T2-ASM-12.1: Reachability Exclusion Soundness Repair, Threat Frontier Re-Derivation, and RTS V5 Fail-Closed Reconciliation. Corrective proof audit repairing reachability exclusion across 35,435 UNKNOWN intervals and data-value flow closure. Re-derived confirmed control-transfer universe (12,378 sites), canonical entry graph V3 (9,571 edges), and CFG-aware data target provenance (99 literal sources, 0 open paths). Re-audited all 57 T2-ASM-12 promotions: 41 confirmed sound, 16 revoked fail-closed. 3 historical baseline certificates demoted due to callers in UNKNOWN intervals. Certified RTS completeness V5.1: 491 / 638 resolved (76.96%), 147 honest unresolved (59 PR path, 42 caller domain, 46 external entry threats across 60 tailcall and 4 branch functions). Independent provenance auditor confirms INVALID_RESOLVED_CERTIFICATES == 0, UNSUPPORTED_CALLER_COMPLETE_CERTIFICATES == 0. Active caller threat frontier re-derived at 103,970 bytes (155 intervals); 394,422 bytes proven no executable ingress across all 7 premises. Indirect call/jump remain 1,588 / 1,588 (100.0%). Total canonical indirect resolution: 2,079 / 2,226 (93.40%), 147 unresolved (6.60%). ASM_90_GATE passes (100.00%). FULL_ASM_GAME_GATE honestly maintained at NOT_YET_REPROVEN pending 147 residual RTS sites and 103,970 active threat frontier bytes. 99 negative controls pass 100% (8 new P12.1 NC-CF..NC-CM). All 4 modules byte-exact, full disc SHA-256 exact.",
+  "active_task": "T2-ASM-12.2",
+  "audit_note": "T2-ASM-12.2: Block-Level RTS Universe Expansion, Secondary-Epilogue Certification, and Gameplay Regression Closure. Corrective control-flow audit expanding the canonical RTS universe from historical function-heuristic denominator (638) to instruction-grounded basic-block universe. Census of confirmed SH-2 code (156,664 bytes across 14,498 basic blocks from 14,558 leaders) identified 1,017 physical RTS opcodes (926 in 0TH2.BIN, 91 in TH2.LOW, 0 in SET07.BIN). Reconciled 356 historical omissions (all active secondary epilogues in reachable functions; 109 LEAF_UNTOUCHED_PR, 247 STACK_RESTORED_PR; admitted to canonical universe) and 23 unexecutable dead-code fragments (across 17 orphaned functions, 0 callers, 0 branch/jump/tailcall/root/fallthrough ingress; safely excluded with 6-premise certificates). Active Canonical RTS Universe V2 established at 994 sites; updated Canonical Indirect Denominator to 2,582 sites (1,588 call/jump + 994 RTS). Certified RTS completeness V6: 582 / 994 resolved (58.55%), 412 honest unresolved (296 caller domain, 59 PR path, 57 external entry). Overall canonical indirect resolution: 2,170 / 2,582 (84.04%), 412 unresolved (15.96%). Independent soundness auditor confirms 0 invalid certificates, 0 unsupported caller domains, 0 missing active certificates, and denominator consistency. 0 RTE and 0 TRAPA in confirmed code. Mednafen relative input timing and gameplay scenario test repaired (100% PASS with 0 drift). 102 negative controls pass 100% (NC-CF..NC-CP). All 4 modules byte-exact, full disc SHA-256 exact.",
   "tracks": {
     "ASM_DISCOVERY": "COMPLETE",
     "ASM_CODE_RECOVERY": "IN_PROGRESS",
@@ -27,7 +27,7 @@
     "FULL_ASM_GAME_GATE": {
       "status": "NOT_YET_REPROVEN",
       "requirement": "Zero unresolved control-flow unknowns, byte-exact module reassembly, canonical disc SHA-256 parity, and clean Mednafen zero-divergence gameplay",
-      "details": "All 4 modules byte-exact (0 differing bytes), full disc bit-identical, Mednafen zero divergence. Canonical indirect sites 2,226. Resolved: 2,079 / 2,226 (1,588 / 1,588 call/jump [100.0%], 491 / 638 RTS [76.96%]). Honest unresolved: 147 RTS (46 external threats in UNKNOWN, 59 PR path / shared epilogues, 42 open caller domains). 498,392 SH-2 UNKNOWN bytes remain (103,970 bytes on active caller threat frontier; 394,422 reachability excluded). Closed-world theorem over confirmed code is PROVEN; closed-world theorem over all SH-2 bytes is held open fail-closed."
+      "details": "All 4 modules byte-exact (0 differing bytes), full disc bit-identical, Mednafen zero divergence. Canonical indirect sites 2,582. Resolved: 2,170 / 2,582 (1,588 / 1,588 call/jump [100.0%], 582 / 994 RTS [58.55%]). Honest unresolved: 412 RTS (57 external threats in UNKNOWN, 59 PR path / shared epilogues, 296 open caller domains). 498,392 SH-2 UNKNOWN bytes remain (103,970 bytes on active caller threat frontier; 394,422 reachability excluded). Closed-world theorem over confirmed code is PROVEN; closed-world theorem over all SH-2 bytes is held open fail-closed."
     },
     "STANDALONE_NATIVE_GATE": {
       "status": "FROZEN_BY_ASM_FIRST_ARCHITECTURE",
@@ -54,11 +54,11 @@
     },
     "full_gameplay_verified": true,
     "full_gameplay_status": "FULL_GAMEPLAY_SUITE_VERIFIED_ZERO_DIVERGENCE",
-    "indirect_sites_historical_total": 2233,
-    "false_positive_sites_removed": 7,
-    "indirect_sites_total": 2226,
-    "indirect_sites_resolved": 2079,
-    "indirect_sites_unresolved": 147,
+    "indirect_sites_historical_total": 2612,
+    "false_positive_sites_removed": 30,
+    "indirect_sites_total": 2582,
+    "indirect_sites_resolved": 2170,
+    "indirect_sites_unresolved": 412,
     "silent_evidence_demotions": 0,
     "historical_baseline_confirmed_code_bytes": 95422,
     "historical_baseline_data_bytes": 57722,

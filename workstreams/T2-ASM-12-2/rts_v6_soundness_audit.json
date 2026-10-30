@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "milestone": "T2-ASM-12.2",
+  "audit_passed": true,
+  "metrics": {
+    "TOTAL_ACTIVE_RTS_SITES": 994,
+    "RESOLVED_RTS_CERTIFICATES": 582,
+    "UNRESOLVED_RTS_CERTIFICATES": 412,
+    "INVALID_RESOLVED_CERTIFICATES": 0,
+    "UNSUPPORTED_CALLER_COMPLETE_DOMAINS": 0,
+    "UNSUPPORTED_CALLER_COMPLETE_CERTIFICATES": 0,
+    "MISSING_ACTIVE_RTS_CERTIFICATES": 0,
+    "DEAD_RTS_NOT_IN_ACTIVE_UNIVERSE": 0,
+    "DENOMINATOR_CONSISTENCY": true,
+    "CANONICAL_INDIRECT_DENOMINATOR": 2582
+  },
+  "invalid_resolved_certificates": [],
+  "unsupported_caller_complete_domains": [],
+  "missing_active_rts": [],
+  "dead_rts_in_active_universe": []
+}

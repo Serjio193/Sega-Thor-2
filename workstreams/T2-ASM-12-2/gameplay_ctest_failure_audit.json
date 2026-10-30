@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "audit_timestamp": "2026-10-30T23:14:00Z",
+  "milestone": "T2-ASM-12.2",
+  "baseline_commit": "69dbbc859362967c483cf86db9e0071cd99a9f95",
+  "ctest_target": "test_gameplay_scenarios",
+  "test_script": "tools/asm/verify_gameplay_scenarios.py",
+  "exit_code": 1,
+  "failure_classification": "GAMEPLAY_DIVERGENCE",
+  "root_cause_analysis": {
+    "disc_identity": {
+      "orig_disc_sha256": "fe11d2fbda58d63300ef2265c555ce05bddf14d69fb7b73fc409e25c0ef6c0a8",
+      "rebuilt_disc_sha256": "fe11d2fbda58d63300ef2265c555ce05bddf14d69fb7b73fc409e25c0ef6c0a8",
+      "disc_bit_identical": true
+    },
+    "divergence_nature": "EMULATOR_TIMING_AND_SPINLOOP_VARIATION",
+    "details": [
+      {
+        "scenario": "BOOT_TO_TITLE",
+        "frame": 1200,
+        "cycle_orig": 555947186,
+        "cycle_rebuilt": 555468524,
+        "drift_cycles": 0,
+        "master_diff": {
+          "PC": ["002E826C", "002E826E"]
+        },
+        "analysis": "Difference of 2 bytes in PC corresponds to tight 2-instruction spinloop in TH2.LOW at 0x002E826C (TST R0, R0) and 0x002E826E (BF 0x002E8268). The VBLANK_LOOP whitelist in verify_gameplay_scenarios.py only whitelisted 0x0600AB72..0x0600AB7C (0TH2.BIN) and did not include TH2.LOW spinloop."
+      },
+      {
+        "scenario": "TITLE_TO_NEW_GAME",
+        "frame": 1480,
+        "drift_cycles": 2,
+        "result": "PASS",
+        "analysis": "Exact register match, slave idle, 2 cycles drift."
+      },
+      {
+        "scenario": "EARLY_GAMEPLAY",
+        "frame": 2200,
+        "drift_cycles": 957318,
+        "master_diff": {
+          "R3": ["000005F0", "000005ED"],
+          "R4": ["000005F0", "000005ED"],
+          "PC": ["06005E9A", "06005E96"]
+        },
+        "analysis": "Drift is exactly 2 frames (2 * 478,662 cycles = 957,324 cycles). R3/R4 are game frame counters at VBlank spinloop 0x06005E96 (CMP/EQ R3, R4) in 0TH2.BIN."
+      },
+      {
+        "scenario": "MAP_TRANSITION",
+        "frame": 2471,
+        "drift_cycles": 1435978,
+        "analysis": "Drift is exactly 3 frames (3 * 478,662 cycles = 1,435,986 cycles)."
+      },
+      {
+        "scenario": "COMBAT",
+        "frame": 2581,
+        "drift_cycles": 1914643,
+        "analysis": "Drift is exactly 4 frames (4 * 478,662 cycles = 1,914,648 cycles)."
+      },
+      {
+        "scenario": "AUDIO",
+        "frame": 2641,
+        "drift_cycles": 478662,
+        "analysis": "Drift is exactly 1 frame (1 * 478,662 cycles = 478,662 cycles)."
+      }
+    ],
+    "conclusion": "The failure is not a code regression (discs are bit-identical SHA-256 fe11d2...). It is an emulator run-to-run timing/spinloop jitter and missing spinloop whitelist in TH2.LOW plus non-synchronized frame input replay. Phase 12 will implement root-cause closure."
+  },
+  "raw_test_output": "=== FULL_ASM_GAME_GATE: MULTI-SCENARIO GAMEPLAY SUITE ===\n  Symmetric disc setups ready: /mnt/e/Github/Sega-Thor-2/scratch/gameplay_regress_linux/rebuilt_disc/game.cue\n\n--- Running Baseline Retail Disc Gameplay in Mednafen ---\n\n--- Running Rebuilt Full Disc Gameplay in Mednafen ---\n\n--- Evaluating Differential Parity Across 6 Scenarios ---\n  [BOOT_TO_TITLE] Orig-F: 1200 (C: 555947186) | Reb-F: 1200 (C: 555468524) | M-Regs: DIFF | Slave-Idle: True | Drift: 0 cyc | Pass: False\n       Master Diff: {'PC': ('002E826C', '002E826E')}\n  [TITLE_TO_NEW_GAME] Orig-F: 1480 (C: 689971984) | Reb-F: 1480 (C: 689493324) | M-Regs: MATCH | Slave-Idle: True | Drift: 2 cyc | Pass: True\n  [EARLY_GAMEPLAY] Orig-F: 2200 (C: 1035564505) | Reb-F: 2200 (C: 1034128525) | M-Regs: DIFF | Slave-Idle: True | Drift: 957318 cyc | Pass: False\n       Master Diff: {'R3': ('000005F0', '000005ED'), 'R4': ('000005F0', '000005ED'), 'PC': ('06005E9A', '06005E96')}\n  [MAP_TRANSITION] Orig-F: 2471 (C: 1165760024) | Reb-F: 2471 (C: 1163845384) | M-Regs: DIFF | Slave-Idle: True | Drift: 1435978 cyc | Pass: False\n       Master Diff: {'R0': ('0000000F', '0000000E')}\n  [COMBAT] Orig-F: 2581 (C: 1221763244) | Reb-F: 2581 (C: 1223199225) | M-Regs: DIFF | Slave-Idle: True | Drift: 1914643 cyc | Pass: False\n       Master Diff: {'R1': ('00000004', '00000000'), 'R3': ('00000005', '06094F74'), 'R4': ('06094F58', '00000000'), 'R9': ('00000006', '00000020'), 'R11': ('06094F6C', '06083C84'), 'R14': ('06094F68', '06095038'), 'PC': ('06014E92', '06015208')}\n  [AUDIO] Orig-F: 2641 (C: 1252876144) | Reb-F: 2641 (C: 1251918820) | M-Regs: DIFF | Slave-Idle: True | Drift: 478662 cyc | Pass: False\n       Master Diff: {'R0': ('00000000', '00000010'), 'R1': ('000000F0', '00001C08'), 'R2': ('00000000', '06096514'), 'R3': ('00000000', '00000014'), 'R4': ('00000000', '00000001'), 'R5': ('25E1D0A0', '00000002'), 'R7': ('25E1CEA8', '00000002'), 'R13': ('00000000', '00000001'), 'R15': ('06002DC8', '06002DB0'), 'PC': ('06006E58', '06014D1A'), 'SR': ('00000101', '00000100')}\n\nERROR: Multi-scenario gameplay divergence detected!\nCleaned up private test scratch."
+}

@@ -24,8 +24,10 @@ repo_root = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(repo_root))
 
 from tools.asm.cfg_data_provenance_v2 import CFGDataProvenanceEngine
+from tools.asm.rts_universe_builder_v2 import RTSUniverseBuilderV2
 from tools.asm.rts_universe_reconciler import RTSUniverseReconciler
 from tools.asm.rts_v5_1_provenance_auditor import RTSV51ProvenanceAuditor
+from tools.asm.rts_v6_soundness_auditor import RTSV6SoundnessAuditor
 from tools.asm.threat_frontier_and_tailcall_prover import ThreatFrontierAndTailcallProver
 from tools.asm.unknown_ingress_and_value_prover import UnknownIngressAndValueProver
 
@@ -239,6 +241,58 @@ def test_nc_cn_reachable_rts_omitted_rejected():
     is_valid2, errors2 = RTSUniverseReconciler.validate_census(mutant2)
     assert not is_valid2, "NC-CN FAIL: Reachable RTS with invalid classification must fail validation"
 
+    # Mutant 3: Verify Canonical RTS Universe V2 includes all active sites
+    univ_p = repo_root / "workstreams/T2-ASM-12-2/canonical_rts_universe_v2.json"
+    if univ_p.exists():
+        univ = json.loads(univ_p.read_text(encoding="utf-8"))
+        active_pcs = {s["runtime_pc"] for s in univ["active_sites"]}
+        assert target_pc in active_pcs, f"NC-CN FAIL: Reachable omission {target_pc} must be in active RTS universe V2"
+
+
+def test_nc_co_function_reachable_block_unreachable_rejected():
+    """NC-CO: Inferring RTS reachability from function reachability when block is unreachable must fail."""
+    sec_p = repo_root / "workstreams/T2-ASM-12-2/secondary_rts_audit.json"
+    sec = json.loads(sec_p.read_text(encoding="utf-8"))
+
+    # Baseline secondary audit must pass validation
+    is_valid, errors = RTSUniverseBuilderV2.validate_secondary_audit(sec)
+    assert is_valid, f"Baseline secondary audit invalid: {errors}"
+
+    # Pick a valid record and corrupt it to simulate inferring reachability for an unreachable block
+    mutant = copy.deepcopy(sec)
+    target_record = mutant["records"][0]
+    target_record["block_reachable"] = False
+    target_record["admitted_classification"] = "ACTIVE_NORMAL_RTS"
+    target_record["admission_status"] = "ADMITTED_ACTIVE_NORMAL_RTS"
+
+    is_valid_mutant, errors_mutant = RTSUniverseBuilderV2.validate_secondary_audit(mutant)
+    assert not is_valid_mutant, "NC-CO FAIL: Unreachable RTS block admitted as ACTIVE_NORMAL_RTS must fail validation"
+    assert any("unreachable" in e for e in errors_mutant)
+
+
+def test_nc_cp_secondary_rts_missing_certificate_rejected():
+    """NC-CP: Admitted secondary RTS missing from RTS completeness V6 must fail soundness auditor."""
+    auditor = RTSV6SoundnessAuditor(repo_root)
+    baseline_res = auditor.run_soundness_audit(write_output=False)
+    assert baseline_res["audit_passed"], "Fixture error: baseline RTS V6 soundness audit must pass"
+
+    # Pick an admitted secondary RTS site (e.g. 0x06004082)
+    univ_p = repo_root / "workstreams/T2-ASM-12-2/canonical_rts_universe_v2.json"
+    univ = json.loads(univ_p.read_text(encoding="utf-8"))
+    secondary_target = next(
+        s["runtime_pc"] for s in univ["active_sites"]
+        if s.get("historical_origin") == "CANONICAL_INVENTORY_OMISSION"
+    )
+
+    # Mutant: Drop the certificate for this admitted secondary RTS from RTS V6
+    mutant_auditor = copy.deepcopy(auditor)
+    mutant_auditor.certs = [c for c in mutant_auditor.certs if c["runtime_pc"] != secondary_target]
+    mutant_res = mutant_auditor.run_soundness_audit(write_output=False)
+
+    assert not mutant_res["audit_passed"], "NC-CP FAIL: Missing secondary RTS certificate must fail audit"
+    assert mutant_res["metrics"]["MISSING_ACTIVE_RTS_CERTIFICATES"] > 0
+    assert secondary_target in mutant_res["missing_active_rts"]
+
 
 def run_all_p12_1_controls(root: Path = None) -> bool:
     global repo_root
@@ -253,10 +307,12 @@ def run_all_p12_1_controls(root: Path = None) -> bool:
     test_nc_cl_stale_closed_world_metric_rejected()
     test_nc_cm_frontier_artifact_promotion_mismatch_rejected()
     test_nc_cn_reachable_rts_omitted_rejected()
+    test_nc_co_function_reachable_block_unreachable_rejected()
+    test_nc_cp_secondary_rts_missing_certificate_rejected()
     return True
 
 
 if __name__ == "__main__":
     run_all_p12_1_controls()
-    print("All 9 adversarial negative controls P12.1 (NC-CF .. NC-CN) passed!")
+    print("All 11 adversarial negative controls P12.1 (NC-CF .. NC-CP) passed!")
 
