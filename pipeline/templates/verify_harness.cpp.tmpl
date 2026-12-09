@@ -1,0 +1,88 @@
+// GENERATED-TEMPLATE: pipeline/templates/verify_harness.cpp.tmpl
+// Differential harness: reference SH-2 executor (step_sh2) vs translated block.
+// Placeholders filled by pipeline/tools/verify_block.py.
+#include <cstdint>
+#include <cstdio>
+#include <random>
+#include <vector>
+#include "thor/sh2/sh2_executor.hpp"
+#include "oracle_step_ext.hpp"
+
+using thor::sh2::ISh2Memory;
+using thor::sh2::Sh2CpuState;
+using thor::sh2::Sh2FlatMemory;
+using thor::sh2::MemoryAccessKind;
+using thor::sh2::MemoryLogEntry;
+
+namespace thor::generated {
+@@DECLS@@
+}
+
+struct Blk { uint32_t start; uint32_t end; int count;
+             void (*fn)(Sh2CpuState&, ISh2Memory&); };
+
+static const uint32_t kWinBase = @@WIN_BASE@@u;
+static const uint8_t kWin[] = { @@WIN_BYTES@@ };
+static const Blk kBlocks[] = { @@BLOCKS@@ };
+
+static void load(Sh2FlatMemory& m) {
+    for (size_t i = 0; i < sizeof(kWin); ++i) m.write8(kWinBase + (uint32_t)i, kWin[i]);
+    m.clear_log();
+}
+
+static std::vector<MemoryLogEntry> writes(const Sh2FlatMemory& m) {
+    std::vector<MemoryLogEntry> w;
+    for (const auto& e : m.log()) if (e.kind == MemoryAccessKind::WRITE) w.push_back(e);
+    return w;
+}
+
+static void dump_diff(const Sh2CpuState& a, const Sh2CpuState& b) {
+    for (int i = 0; i < 16; ++i)
+        if (a.r[i] != b.r[i]) std::printf(" r%d ref=%08X nat=%08X;", i, a.r[i], b.r[i]);
+    if (a.pc != b.pc) std::printf(" pc ref=%08X nat=%08X;", a.pc, b.pc);
+    if (a.pr != b.pr) std::printf(" pr ref=%08X nat=%08X;", a.pr, b.pr);
+    if (a.sr != b.sr) std::printf(" sr ref=%08X nat=%08X;", a.sr, b.sr);
+    if (a.gbr != b.gbr) std::printf(" gbr differs;");
+    if (a.mach != b.mach) std::printf(" mach ref=%08X nat=%08X;", a.mach, b.mach);
+    if (a.macl != b.macl) std::printf(" macl ref=%08X nat=%08X;", a.macl, b.macl);
+    if (a.delayed_pc != b.delayed_pc) std::printf(" delayed_pc differs;");
+}
+
+int main() {
+    std::mt19937 rng(0x7407u);
+    int worst = 0;
+    for (const auto& b : kBlocks) {
+        int status = 0;  // 0 pass, 1 mismatch, 3 oracle unsupported
+        for (int t = 0; t < @@TRIALS@@ && status == 0; ++t) {
+            Sh2CpuState s0{};
+            for (auto& r : s0.r) r = rng();
+            if (t % 4 == 1) s0.r[15] = 0x060FF000u;          // plausible stack
+            if (t % 4 == 2) for (auto& r : s0.r) r &= 0xFFu;  // small values
+            s0.pr = rng(); s0.gbr = rng(); s0.mach = rng(); s0.macl = rng();
+            s0.sr = (rng() & 0x3F2u) | (uint32_t)(t & 1);       // T alternates
+            s0.pc = b.start;
+            Sh2CpuState ref = s0, nat = s0;
+            Sh2FlatMemory mr, mn; load(mr); load(mn);
+            int steps = 0;
+            while ((steps < b.count || ref.has_delayed_branch()) && steps < b.count + 2) {
+                auto res = thor::pipeline_oracle::step_sh2_oracle(ref, mr);
+                if (res.status != thor::sh2::ExecutionResult::SUCCESS) { status = 3; break; }
+                ++steps;
+            }
+            if (status) break;
+            b.fn(nat, mn);
+            if (!(ref == nat) || writes(mr) != writes(mn)) {
+                std::printf("{\"block\":\"bb_%08X\",\"result\":\"MISMATCH\",\"trial\":%d,\"diff\":\"",
+                            b.start, t);
+                dump_diff(ref, nat);
+                if (writes(mr) != writes(mn)) std::printf(" memory-writes differ;");
+                std::printf("\"}\n");
+                status = 1;
+            }
+        }
+        if (status == 0) std::printf("{\"block\":\"bb_%08X\",\"result\":\"PASS\"}\n", b.start);
+        if (status == 3) std::printf("{\"block\":\"bb_%08X\",\"result\":\"ORACLE_UNSUPPORTED\"}\n", b.start);
+        if (status > worst) worst = status;
+    }
+    return worst;
+}

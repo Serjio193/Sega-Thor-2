@@ -1,0 +1,54 @@
+{
+  "version": "4.1",
+  "milestone": "T2-ASM-12.3",
+  "theorems": [
+    {
+      "name": "CLOSED_WORLD_OVER_CONFIRMED_CODE",
+      "domain": "CONFIRMED_CODE (156,664 SH-2 bytes + 30 M68K bytes = 156,694 bytes)",
+      "verdict": "PROVEN",
+      "evidence": "Intra-procedural CFG reachability proven across 14,498 basic blocks. 1,588/1,588 indirect calls/jumps bounded. 2 dead RTS fragments proven strictly unexecutable under 6-premise derived proof (0 constant premises). 86 unverified blocks fail-closed retained in conservative active denominator."
+    },
+    {
+      "name": "CLOSED_WORLD_OVER_CALLER_THREAT_FRONTIER",
+      "domain": "ACTIVE_CALLER_FRONTIER (103,970 bytes)",
+      "verdict": "EVALUATED_FAIL_CLOSED",
+      "evidence": "Conservative active RTS denominator: 1,015 sites (929 active normal + 86 unresolved reachability). Certified resolved: 507/1,015 (49.95%). Residual 508 RTS sites remain open fail-closed (406 UNRESOLVED_CALLER_DOMAIN, 16 UNRESOLVED_PR_PATH, 86 UNRESOLVED_REACHABILITY)."
+    },
+    {
+      "name": "CLOSED_WORLD_OVER_ALL_POTENTIALLY_EXECUTABLE_SH2_BYTES",
+      "domain": "ALL_POTENTIAL_SH2_BYTES (655,056 bytes)",
+      "verdict": "HELD_OPEN_FAIL_CLOSED",
+      "evidence": "508 unresolved RTS sites and 155 active caller threat frontier intervals (103,970 bytes) remain open pending semantic recovery. 394,422 SH-2 UNKNOWN bytes remain certified reachability-excluded."
+    }
+  ],
+  "metrics": {
+    "total_control_transfer_sites": 12378,
+    "confirmed_code_bytes": 156694,
+    "sh2_confirmed_code_bytes": 156664,
+    "m68k_confirmed_code_bytes": 30,
+    "caller_threat_frontier_bytes": 103970,
+    "reachability_excluded_unknown_bytes": 394422,
+    "all_potential_sh2_bytes": 655056,
+    "canonical_indirect_call_jump_sites": 1588,
+    "canonical_indirect_call_jump_resolved": 1588,
+    "canonical_indirect_call_jump_unresolved": 0,
+    "physical_rts_opcode_sites": 1017,
+    "proven_unreachable_dead_rts": 2,
+    "active_normal_rts": 929,
+    "unresolved_reachability_rts": 86,
+    "conservative_active_rts_denominator": 1015,
+    "resolved_rts_sites": 507,
+    "unresolved_rts_sites": 508,
+    "unresolved_breakdown": {
+      "UNRESOLVED_CALLER_DOMAIN": 406,
+      "UNRESOLVED_PR_PATH": 16,
+      "UNRESOLVED_REACHABILITY": 86
+    },
+    "canonical_indirect_universe_denominator": 2603,
+    "canonical_indirect_universe_resolved": 2095,
+    "canonical_indirect_universe_unresolved": 508,
+    "canonical_indirect_resolution_ratio": 0.8048405685747214,
+    "exception_return_rte_sites_in_confirmed_code": 0,
+    "exception_return_trapa_sites_in_confirmed_code": 0
+  }
+}

@@ -50,6 +50,7 @@ struct MemoryDependencyDescriptor {
     AddressSourceKind address_source = AddressSourceKind::STATIC_ADDRESS;
     std::optional<uint32_t> static_address = std::nullopt;
     std::optional<uint8_t> source_register = std::nullopt;
+    int32_t address_offset = 0;
     MemoryRegionClass region_class = MemoryRegionClass::RAM;
 
     bool operator==(const MemoryDependencyDescriptor& other) const = default;

@@ -24,6 +24,17 @@
 *.mc0
 *.mc1
 *.bkr
+*.bup
+saves/
+
+# Local conveyor runtime artifacts
+pipeline/artifacts/
+pipeline/queue/
+pipeline/temp/
+pipeline/locks/
+pipeline/heartbeats/
+pipeline/agents/
+pipeline/metrics/
 
 # Raw dumps and traces
 *.dmp

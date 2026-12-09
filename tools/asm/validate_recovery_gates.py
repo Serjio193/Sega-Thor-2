@@ -10,6 +10,7 @@ Performs 14 rigorous checks including:
   5. Purified executed PC union integrity (no presented PC, no PR register, gen==0).
   6. Non-circular unreachability & P3 resolution audit.
   7. Negative controls NC1..NC8, NC-A..NC-H, NC-I..NC-P compatibility.
+  8. Active RTS evidence pins, certificate structure, and scorecard accounting.
 """
 
 import copy
@@ -20,6 +21,11 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
+
+if __package__:
+    from .verify_active_rts_evidence import ActiveRTSEvidenceError, verify_active_rts_evidence
+else:
+    from verify_active_rts_evidence import ActiveRTSEvidenceError, verify_active_rts_evidence
 
 REAL_REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
@@ -392,12 +398,15 @@ def audit_l5_oracle_equivalence(test_guest_removal_path: Path, scorecard: dict) 
     return {"is_self_comparison_only": is_self_comparison, "true_l5_oracle_proven": not is_self_comparison}
 
 
-def run_full_validation(repo_root: Path, scorecard: Optional[dict] = None) -> bool:
+def run_full_validation(
+    repo_root: Path, scorecard: Optional[dict] = None, *, allow_legacy_rts_evidence: bool = False
+) -> bool:
     scorecard_path = repo_root / "workstreams" / "ASM_RECOVERY_SCORECARD.json"
     runtime_src = repo_root / "src" / "runtime" / "standalone_runtime.cpp"
     test_l5 = repo_root / "tests" / "runtime" / "test_guest_removal.cpp"
 
-    if scorecard is None:
+    explicit_scorecard = scorecard is not None
+    if not explicit_scorecard:
         scorecard = load_scorecard(scorecard_path)
 
     print("=== Thor 2 Gate Integrity Audit ===")
@@ -422,6 +431,20 @@ def run_full_validation(repo_root: Path, scorecard: Optional[dict] = None) -> bo
     print(f"OVERALL STATUS: {overall_status}")
     if overall_status == "COMPLETE" and (not full_asm["can_pass"] or d18["has_guest_fallback"]):
         raise GateIntegrityError("Scorecard claims overall_status COMPLETE while blocking gates are not satisfied!")
+
+    allow_legacy = allow_legacy_rts_evidence and explicit_scorecard and repo_root.resolve() != REAL_REPO_ROOT
+    try:
+        rts_evidence = verify_active_rts_evidence(repo_root, scorecard, allow_legacy=allow_legacy)
+    except ActiveRTSEvidenceError as exc:
+        raise GateIntegrityError(f"Active RTS evidence: {exc}") from exc
+    if rts_evidence["active"]:
+        print(
+            f"Active RTS evidence V{rts_evidence['certificate_version']}: "
+            f"{rts_evidence['resolved_rts_sites']}/{rts_evidence['active_rts_sites']} resolved, "
+            "structural and accounting checks passed"
+        )
+    else:
+        print("Active RTS evidence: not selected (explicit legacy fixture)")
 
     print("=== All Gate Assertions Verified Factually Honest ===")
     return True

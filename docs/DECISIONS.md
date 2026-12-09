@@ -160,6 +160,8 @@ Scope limitation: D8 capability is advanced to `BOUNDED_PROOF for bb_06004000 on
 
 ## D-015 — Freeze Broad C++ Translation and Establish ASM-First Recovery Strategy (FULL_ASM_GAME_GATE)
 
+> Historical decision. [D-021](#adr-d-021--direct-sh-2-aot-and-windows-first-verification) supersedes its ASM-first prerequisite.
+
 **Status:** ACCEPTED
 
 ### Context
@@ -339,6 +341,8 @@ This experiment proves toolchain feasibility and establishes the ASM round-trip 
 
 ## ADR D-019: Strict Return to ASM-First Architecture and Implementation of Evidence-Driven Recovery Carver
 
+> Historical decision. [D-021](#adr-d-021--direct-sh-2-aot-and-windows-first-verification) supersedes its ASM-first prerequisite.
+
 - **Status:** APPROVED (2026-09-11)
 - **Context:**
   The user explicitly confirmed the canonical ASM-first architecture: the entire game must be completely recovered in assembly before any broad C++ translation is permitted. While the previous scorecard reported 96.6% mnemonic coverage, this figure was calculated strictly over previously confirmed code (57,266 bytes), leaving 1,399,886 bytes as unexamined `UNKNOWN`. Unexamined code in the denominator meant the claimed 96.6% was unproven across the full binary substrate.
@@ -353,3 +357,59 @@ This experiment proves toolchain feasibility and establishes the ASM round-trip 
   - Denominator is factually audited and hardened against coverage inflation.
   - P1 execution gaps in UNKNOWN are reduced to 0.
   - Residual UNKNOWN ranges are cataloged into prioritized recovery campaigns in `workstreams/T2-ASM-CARVER/`.
+
+## ADR D-020: Authorization of Isolated Multi-Agent Conveyor Pipeline (`pipeline/`) for Progressive Semantic Recovery
+
+> Active artifact isolation and review remain in force. [D-021](#adr-d-021--direct-sh-2-aot-and-windows-first-verification) replaces the historical ASM-first prerequisite.
+
+- **Status:** APPROVED (2026-11-20)
+- **Context:**
+  ADR D-015 and ADR D-019 froze broad production C++ native translation in `src/` pending `FULL_ASM_GAME_GATE` terminal closure.
+  To accelerate semantic recovery without violating repository hygiene or polluting production trees, an automated multi-agent task conveyor was deployed under `pipeline/`.
+  In its pilot pass, multiple independent AI agents (`codex_01`, etc.) processed all 3,019 functions, successfully producing 330 verified AST/CFG artifacts in `pipeline/artifacts/decode/` with zero data pollution and 100% fail-closed rejection of unverified ranges.
+- **Decision:**
+  1. **Authorize `pipeline/` as Isolated Synthesis Track:** Authorize the execution of downstream conveyor stages (`DECOMPILE`, `TRANSLATE`, `TEST`, `VERIFY`, `REVIEW`) strictly within the isolated `pipeline/artifacts/` sandbox.
+  2. **Preserve Production Freeze in `src/`:** Production game binaries in `src/` remain guarded; no code from `pipeline/artifacts/translate/` is integrated into canonical game targets until passing local compilation, test verification, and formal review gates.
+  3. **Strict Quality Gates:** Every candidate function passing through `pipeline/` must satisfy:
+     - `DECOMPILE`: valid pseudo-C structure matching recovered AST without invented control flow;
+     - `TRANSLATE`: clean, warnings-free C++20 with HAL abstractions replacing Saturn MMIO;
+     - `TEST` / `VERIFY`: unit test compilation and zero-divergence shadow verification against authoritative interpreter state.
+- **Consequences:**
+  - Agents operating in `pipeline/` are formally authorized to claim and process `DECOMPILE` and `TRANSLATE` tasks.
+  - Workstream records and task queue metrics track progress independently of the core low-level ASM research frontier.
+  - A `GAMEPLAY` queue item may schedule isolated Mednafen reproducibility work. Its submission checks raw checkpoint evidence and does not set `FULL_ASM_GAME_GATE`.
+
+## ADR D-021 — Direct SH-2 AOT and Windows-first verification
+
+**Status:** ACCEPTED (2026-11-23, user direction).
+
+**Context.** The user chose direct AOT as the active route. The pinned Saturnkit experiment generated, built and ran C++ for a synthetic SH-2 module on Windows. Its 9,300 passing vectors are upstream evidence, so independent validation remains open.
+
+**Decision.**
+
+1. Make direct SH-2 to C++ AOT and a verified Windows target the active technical route. Move T2-ASM-12.3 to the historical record.
+2. Supersede the ASM-first sequencing and whole-game ASM prerequisite in D-015 and D-019, and the corresponding prerequisite referenced by D-016, D-018 and D-020. Keep their recorded evidence, provenance requirements and applicable verification controls.
+3. Keep D-020's isolation and review requirements for agent-produced artifacts. Production promotion requires bounded source identity, reproducible build and independent differential evidence for the claimed scope. Retain fail-closed handling and explicit fallback tracking.
+4. Evaluate Saturnkit on source-owned SH-2 fixtures first, with REA optional. Compare decoder and generated execution against an independent reference before promoting the method. Advance to bounded Windows runtime tests before planning console integration.
+5. Preserve historical ASM evidence and existing queue records for audit. New autonomous work follows the active task in `TASK.md`. The coordinator owns dispatch, verification and checkpoints. Routine Gemini execution uses direct, hidden PowerShell launches.
+
+**Evidence.** [Synthetic Saturnkit AOT pilot](../pipeline/artifacts/research/saturnkit_synthetic_aot_pilot/report.json). No whole-game or production-runtime pass was established.
+
+## ADR D-022 — SaturnKit Retirement and Transition to Standalone Native HLE Bridges
+
+**Status:** ACCEPTED (2026-12-08, user direction).
+
+**Context.** Direct SH-2 to C++20 mechanical AOT translation under ADR D-021 has completed:
+- `3,895` unique `0TH2`/`TH2.LOW`/`SET07` targets (`332/450` SET07 registered, all clean unique-PC `SET07` functions closed in P157 packet 62), and
+- `152/152` `SET00..SET06` core overlay functions (`SET06: 15`, `SET00: 21`, `SET01: 20`, `SET03: 23`, `SET02: 22`, `SET05: 19`, `SET04: 32`) qualified by loaded module CRC32 (`overlay_generation.hpp`, P158).
+
+All promoted game functions live in SaturnKit-independent C++20 headers under `include/thor/game/` (`<= 500` lines each). The remaining unpromoted entries (`56` MMIO/SR/DIVU/MAC.L unique-PC + `62` shared-PC in `SET07`, `434` `TH2.LOW` export thunks + `7` `0x060F8000` data headers in `SET00..SET06`, and remaining hardware/BIOS stubs in `0TH2`/`TH2.LOW`) are hardware/system boundaries suited for explicit native HLE bridges rather than further SaturnKit AOT expansion.
+
+**Decision.**
+
+1. **Retire SaturnKit from production and active AOT development:** No production target (`thor2_native`, `thor_game`, `thor_hw`, `thor_recomp`) or `include/thor/game/` header may include `sh2.h` or depend on `saturnkit.recomp` / `vendor/saturnkit/runtime/core.cpp`. No new SaturnKit AOT translation workstreams will be opened.
+2. **Freeze SaturnKit as an optional bounded regression oracle only:** Existing references in `tools/aot_windows_smoke/` remain solely as a frozen differential oracle/fallback harness for `route1..route11` parity verification until the standalone HLE bridges replace all remaining fallback calls.
+3. **Transition remaining MMIO/system stubs to native HLE bridges:** Unpromoted MMIO, `SR`, `DIVU`, `MAC.L`, `TH2.LOW` export-table thunks, and shared-PC stubs will be replaced progressively by explicit `thor::hw` / `thor::game` HLE bridges in the standalone native runtime (`thor2_native`), with fail-closed assertions on unhandled guest PCs.
+4. **Preserve all verification gates:** CTest suites (`test_p157_*`, `test_p158_*`, `test_standalone_runtime`), 120-frame smoke, `route7..route11` parity, Python unit tests, and the 500-line source policy remain mandatory during HLE migration.
+
+**Evidence.** P157 `62/62` CTest pass, P158 `9/9` CTest pass (`152/152` `SET00..SET06` core functions), `route7..route11` baseline/shadow/native parity (`0xB392D008`, `0x05251BF2`, `0xC1CDED54`, `0x894E3BBB`, `0x24BB695F`, `0xFE41BE4F`), and standalone CMake `thor2_native` / `test_standalone_runtime` verification.

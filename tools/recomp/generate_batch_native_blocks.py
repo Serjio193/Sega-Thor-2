@@ -88,7 +88,7 @@ def main():
         ch.write("    const char* sha256;\n")
         ch.write("    const char* module_name;\n")
         ch.write("};\n\n")
-        ch.write("extern const CandidateBlockEntry NATIVE_CANDIDATE_CATALOG[TOTAL_NATIVE_CANDIDATE_BLOCKS];\n\n")
+        ch.write("extern const CandidateBlockEntry NATIVE_CANDIDATE_CATALOG[TOTAL_NATIVE_CANDIDATE_BLOCKS > 0 ? TOTAL_NATIVE_CANDIDATE_BLOCKS : 1];\n\n")
         ch.write("} // namespace thor::generated\n")
 
     catalog_src = os.path.join(args.out_dir, "native_block_catalog.cpp")
@@ -96,9 +96,12 @@ def main():
         cs.write("// GENERATED FILE - DO NOT EDIT MANUALLY\n")
         cs.write('#include "native_block_catalog.hpp"\n\n')
         cs.write("namespace thor::generated {\n\n")
-        cs.write("const CandidateBlockEntry NATIVE_CANDIDATE_CATALOG[TOTAL_NATIVE_CANDIDATE_BLOCKS] = {\n")
-        for b in generated_blocks:
-            cs.write('    {"' + b['block_id'] + '", ' + b['runtime_start'] + ', ' + str(b['byte_length']) + ', ' + str(b['instruction_count']) + ', "' + b['sha256'] + '", "' + b['module'] + '"},\n')
+        cs.write("const CandidateBlockEntry NATIVE_CANDIDATE_CATALOG[TOTAL_NATIVE_CANDIDATE_BLOCKS > 0 ? TOTAL_NATIVE_CANDIDATE_BLOCKS : 1] = {\n")
+        if generated_blocks:
+            for b in generated_blocks:
+                cs.write('    {"' + b['block_id'] + '", ' + b['runtime_start'] + ', ' + str(b['byte_length']) + ', ' + str(b['instruction_count']) + ', "' + b['sha256'] + '", "' + b['module'] + '"},\n')
+        else:
+            cs.write("    {nullptr, 0u, 0u, 0u, nullptr, nullptr},\n")
         cs.write("};\n\n")
         cs.write("} // namespace thor::generated\n")
 

@@ -50,6 +50,9 @@ config/
                                   confirmed legal-safe substrate identity
 
 CMakeLists.txt                    portable C++20 build and test definition
+cmake/
+  ThorRuntimeSources.cmake        D17/D22 modular source list for `thor_runtime` library targets (`P29..P99`, 321 lines)
+  ThorRuntimeSources2.cmake       D22 modular source list extension for `thor_runtime` (`P100..P147`, 276 lines)
 
 include/
   thor/
@@ -68,6 +71,12 @@ include/
       shadow_checker.hpp          reusable shadow comparison framework declaration
       native_bridge.h             pure C ABI native dispatcher plugin interface
       native_dispatcher.hpp       reusable native dispatcher with shadow qualification
+      module_identity_registry.hpp active module generation registry for WRAM overlay tracking
+      module_registration.hpp      generation-scoped native block registration helper
+      native_stack_dispatch.hpp   bounded stack push/pop dispatch helpers for NativeDispatcher
+      wram_write_gate.hpp         bounded High WRAM stack-push shadow verification gate
+      wram_pop_gate.hpp           bounded High WRAM stack-pop (epilogue) shadow verification gate
+      wram_general_gate.hpp       bounded general WRAM & multi-block function shadow verification gate
       mutation_harness.hpp        reusable mutation fault-injection harness declaration
       block_timing.hpp            D10 timing, interrupt, and DMA boundary classification declaration
       function_boundary.hpp       D12 evidence-backed function boundary & call-graph declaration
@@ -84,9 +93,28 @@ include/
       vdp2.hpp                    D15 VDP2 background planes, rotation, and pixel arbitration declaration
       scsp_types.hpp              D15 SCSP sound command, driver status, and slot types
       scsp.hpp                    D15 SCSP sound engine, mailbox, and ring buffer declaration
+      ogg_stream.hpp              portable C++20 Ogg Vorbis streaming audio decoder declaration
+      vorbis_internal.hpp         internal Vorbis I codec tables, bitreader, and decode structures
+      wav_audio_bank.hpp          D21 portable WAV/streaming OGG audio bank & SDDRV mailbox bridge
+      gfs_host_fs.hpp             portable Saturn GFS HLE host-directory filesystem declaration
+      bup_host_storage.hpp        portable Saturn BUP HLE host save-file storage declaration
+      native_input.hpp            portable Saturn digital pad / SMPC OREG host input bridge
       native_system.hpp           D16 unified Saturn hardware subsystem coordinator declaration
     runtime/
-      standalone_runtime.hpp      D17 progressive standalone runtime and execution loop declaration
+      standalone_runtime.hpp      D17 progressive standalone runtime and execution loop declaration (147 lines)
+      standalone_frame_cadence.hpp D22 console-accurate VBlank-In/Out spin-wait detector and frame cadence (36 lines)
+      standalone_bb_dispatch.hpp D22 CRC32-qualified generated basic-block dispatcher for zero-fallback execution (28 lines)
+      standalone_pipe_agent.hpp D22 interactive `--pipe`, WRAM `READ`/`WARP`, and `SAVE_FILE` protocol (77 lines)
+      standalone_hle_bridge.hpp   D22 SaturnKit-free HLE dispatch, SCU DMA/BIOS state & vector seeding (142 lines)
+      standalone_scu_dma.hpp      D22 Saturn SCU DMA ch 0..2 & IMS MMIO declaration (29 lines)
+      standalone_guest_adapter.hpp D22 SaturnKit-free Sh2CpuState/ISh2Memory adapter for thor::game templates
+      standalone_0th2_batches_decls.hpp D22 Forward declarations for P29..P89 batch shards (282 lines)
+      standalone_0th2_p90_99_decls.hpp D22 Forward declarations for P90..P99 batch shards (38 lines)
+      standalone_0th2_p100_119_decls.hpp D22 Forward declarations for P100..P119 batch shards (83 lines)
+      standalone_0th2_p100_119_helpers.hpp D22 Shared helper prototypes for P100..P119 standalone dispatch (92 lines)
+      standalone_0th2_p120_147_decls.hpp D22 Forward declarations for P120..P147 batch shards (197 lines)
+      p147/*.inc                  D22 Transformed SaturnKit-free P147 guest body fragments (43 files, <=225 lines each)
+      standalone_set_overlay_dispatch.hpp D22 CRC32-qualified standalone dispatch for 0TH2, TH2.LOW, SET00..06 & SET07 (130 lines)
 
 
 src/
@@ -112,11 +140,99 @@ src/
     vdp1.cpp                      D15 VDP1 display list parsing, clipping, and coordinate transformation
     vdp2.cpp                      D15 VDP2 color decode, RBG0 rotation matrix, and pixel arbitration
     scsp.cpp                      D15 SCSP sound command queue processing, slot configuration, and mailbox
-    native_system.cpp             D16 unified Saturn hardware subsystem coordinator implementation
+    scsp_dsp.cpp                  D21 portable SCSP 128-step DSP processor (reverb/delay/effects)
+    m68k.cpp                      D21 portable M68K CPU core & bus/interrupt dispatch
+    m68k_ops.cpp                  D21 portable M68K instruction decoder/executor
+    native_system.cpp             D16 unified Saturn hardware subsystem MMIO, SCSP sddrv HLE & audio coordinator (409 lines)
+    native_system_render.cpp      D21 unified VDP1/VDP2 frame rasterizer & plane compositor
+    native_system_audio.cpp       D21 M68K/SCSP (optional) & WAV/OGG/CDDA audio mixer
+    ogg_stream.cpp                portable Ogg page/Vorbis stream parser & chunked PCM reader
+    vorbis_setup.cpp              Vorbis I ID/comment/setup header & codebook tree decoder
+    vorbis_floor_residue.cpp      Vorbis I floor0/floor1 curve & residue VQ decoder
+    vorbis_decode.cpp             Vorbis I packet decoder, FFT IMDCT & overlap-add synthesizer
+    wav_audio_bank.cpp            D21 portable WAV/streaming OGG mixer & SDDRV mailbox bridge
+    gfs_host_fs.cpp               portable Saturn GFS host-directory filesystem implementation
+    bup_host_storage.cpp          portable Saturn Backup RAM host storage implementation
+    native_input.cpp              portable Saturn digital pad SMPC OREG state builder
   resource/
     sprite_archive.cpp            D14 Ancient character/spirit sprite package decode & encode
   runtime/
-    standalone_runtime.cpp        D17 progressive standalone runtime and execution loop implementation
+    standalone_runtime.cpp        D17 progressive standalone runtime, IRQ/VBlank/SMPC cadence, and console frame loop (474 lines)
+    standalone_frame_cadence.cpp  D22 console-accurate VBlank-In/Out spin-wait detector and frame cadence runner (96 lines)
+    standalone_runtime_memory.cpp D22 StandaloneRuntime WRAM, hardware MMIO, SCU DMA, DIVU, and SMPC bus decoding (136 lines)
+    standalone_scu_dma.cpp        D22 Saturn SCU DMA ch 0..2, IMS MMIO, and VDP/VRAM/Sound RAM transfer engine (114 lines)
+    standalone_hle_bridge.cpp     D22 SaturnKit-free GFS (`GFS_Nw*` CRC, `SET07` `GFS_Init`), BUP (`BUP_NON`), SMPC (`SF`), BIOS table seeding, and TH2.LOW thunk HLE bridge (500 lines)
+    standalone_pipe_agent.cpp     D22 `--pipe` interactive stepping, pad overrides, warp, WRAM read, and checkpoint writer (357 lines)
+    standalone_set_overlay_dispatch.cpp D22 CRC32-qualified SET00..SET06 (152/152) thor::game dispatch router
+    standalone_set00_02_dispatch.cpp D22 SET00 (21), SET01 (20), and SET02 (22) overlay dispatch tables
+    standalone_set03_05_dispatch.cpp D22 SET03 (23), SET04 (32), and SET05 (19) overlay dispatch tables
+    standalone_set07_p159_dispatch.cpp D22 SET07 P159 (117/449) & sub-router for P149..P157 dispatch tables
+    standalone_set07_p149_p156_dispatch.cpp D22 SET07 P149..P156 (92/449) resident overlay dispatch table
+    standalone_set07_p157_a_dispatch.cpp D22 SET07 P157 part A (136/449) resident overlay dispatch table
+    standalone_set07_p157_b_dispatch.cpp D22 SET07 P157 part B (104/449) resident overlay dispatch table
+    standalone_0th2_core_dispatch.cpp D22 0TH2.BIN (102 semantic math/direct/item) thor_game standalone dispatch
+    standalone_0th2_actor_anim_dispatch.cpp D22 0TH2.BIN actor_anim_gfs_leaf (31) standalone dispatch
+    standalone_0th2_actor_cd_combat_dispatch.cpp D22 0TH2.BIN actor_cd, combat, and trail (54) standalone dispatch
+    standalone_0th2_actor_state_dispatch.cpp D22 0TH2.BIN actor, states, enemies, and physics (51) standalone dispatch
+    standalone_0th2_ext_misc_dispatch.cpp D22 0TH2.BIN ext, ext2, misc, and items (48) standalone dispatch
+    standalone_0th2_gfx_sector_dispatch.cpp D22 0TH2.BIN gfx, sector, and shifts (50) standalone dispatch
+    standalone_0th2_sbl_gfs_dispatch.cpp D22 sbl, sbl2, and gfs (0TH2 + TH2.LOW 50) standalone leaf dispatch & router
+    standalone_0th2_batches_dispatch.cpp D22 TH2.LOW P29..P31 dispatch (4) and `try_dispatch_standalone_0th2_batches()` router
+    standalone_0th2_p29_31_s1..s8_dispatch.cpp D22 Sharded 0TH2.BIN P29..P31 dispatch tables (148 functions across 8 <=379-line files)
+    standalone_0th2_p32_35_router.cpp D22 Sub-router delegating P32..P35 0TH2.BIN/TH2.LOW shards from `try_dispatch_standalone_0th2_batches()`
+    standalone_0th2_p32_35_s1..s16_dispatch.cpp D22 Sharded 0TH2.BIN P32..P35 call/tail/poll dispatch tables (207 functions across 16 <=392-line files)
+    standalone_0th2_p32_35_low1..low3_dispatch.cpp D22 Sharded TH2.LOW P32..P35 call/tail/poll dispatch tables (28 functions across 3 <=358-line files)
+    standalone_0th2_p36_39_router.cpp D22 Sub-router delegating P36..P39 0TH2.BIN/TH2.LOW shards from `try_dispatch_standalone_0th2_batches()`
+    standalone_0th2_p36_39_s1..s15_dispatch.cpp D22 Sharded 0TH2.BIN P36..P39 dispatch tables (220 functions across 15 <=396-line files)
+    standalone_0th2_p36_39_low1..low2_dispatch.cpp D22 Sharded TH2.LOW P36..P39 dispatch tables (19 functions across 2 <=376-line files)
+    standalone_0th2_p40_44_helpers_a.hpp D22 Shared P40..P42 callback/clamp dispatch helpers
+    standalone_0th2_p40_44_helpers_b.hpp D22 Shared P43..P44 callback/table dispatch helpers
+    standalone_0th2_p40_44_router.cpp D22 Sub-router delegating P40..P44 0TH2.BIN/TH2.LOW shards from `try_dispatch_standalone_0th2_batches()`
+    standalone_0th2_p40_44_s1..s6_dispatch.cpp D22 Sharded 0TH2.BIN P40..P44 dispatch tables (284 functions across 6 <=382-line files)
+    standalone_0th2_p40_44_low_dispatch.cpp D22 TH2.LOW P40..P44 dispatch table (3 functions, 69 lines)
+    standalone_0th2_p45_49_helpers.hpp D22 Shared multi-caller dispatch helpers for P45..P49
+    standalone_0th2_p45_49_router.cpp D22 Sub-router delegating P45..P49 0TH2.BIN/TH2.LOW shards from `try_dispatch_standalone_0th2_batches()`
+    standalone_0th2_p45_49_s1..s27_dispatch.cpp D22 Sharded 0TH2.BIN P45..P49 dispatch tables (271 functions across 27 <=392-line files)
+    standalone_0th2_p45_49_low_dispatch.cpp D22 TH2.LOW P45..P49 dispatch table (1 function `0x002E7918`, 69 lines)
+    standalone_0th2_p50_54_helpers.hpp D22 Shared multi-caller dispatch helpers for P50..P54 (138 lines)
+    standalone_0th2_p50_54_router.cpp D22 Sub-router delegating P50..P54 0TH2.BIN/TH2.LOW shards from `try_dispatch_standalone_0th2_batches()`
+    standalone_0th2_p50_54_s1..s33_dispatch.cpp D22 Sharded 0TH2.BIN P50..P54 dispatch tables (277 functions across 33 <=393-line files)
+    standalone_0th2_p50_54_low_dispatch.cpp D22 TH2.LOW P50..P54 dispatch table (7 functions across TH2.LOW, 321 lines)
+    standalone_0th2_p55_59_helpers_a.hpp D22 Shared P55..P57 dispatch helpers (11 helpers, 297 lines)
+    standalone_0th2_p55_59_helpers_b.hpp D22 Shared P58..P59 dispatch helpers (8 helpers, 249 lines)
+    standalone_0th2_p55_59_router.cpp D22 Sub-router delegating P55..P59 0TH2.BIN/TH2.LOW shards with implicit-RTS PC return guard (63 lines)
+    standalone_0th2_p55_59_s1..s27_dispatch.cpp D22 Sharded 0TH2.BIN P55..P59 dispatch tables (223 promoted functions across 27 <=395-line files)
+    standalone_0th2_p55_59_low_dispatch.cpp D22 TH2.LOW P55..P59 dispatch table (8 functions across TH2.LOW, 431 lines)
+    standalone_0th2_p60_64_helpers_a.hpp D22 Shared P60..P63_3 dispatch helpers (8 helpers, 289 lines)
+    standalone_0th2_p60_64_helpers_b.hpp D22 Shared P63_4..P64 dispatch helpers (11 helpers, 377 lines)
+    standalone_0th2_p60_64_router.cpp D22 Sub-router delegating P60..P64 0TH2.BIN/TH2.LOW shards with implicit-RTS PC return guard (67 lines)
+    standalone_0th2_p60_64_s1..s31_dispatch.cpp D22 Sharded 0TH2.BIN P60..P64 dispatch tables (266 functions across 31 <=395-line files)
+    standalone_0th2_p60_64_low_dispatch.cpp D22 TH2.LOW P60..P64 dispatch table (6 functions across TH2.LOW, 370 lines)
+    standalone_0th2_p65_69_helpers.hpp D22 Shared P65..P69 dispatch helpers (11 helpers, 265 lines)
+    standalone_0th2_p65_69_router.cpp D22 Sub-router delegating P65..P69 0TH2.BIN/TH2.LOW shards with implicit-RTS PC return guard (54 lines)
+    standalone_0th2_p65_69_s1..s18_dispatch.cpp D22 Sharded 0TH2.BIN P65..P69 dispatch tables (111 functions across 18 <=392-line files)
+    standalone_0th2_p65_69_low_dispatch.cpp D22 TH2.LOW P65..P69 dispatch table (1 function `0x002E554A`, 68 lines)
+    standalone_0th2_p70_74_router.cpp D22 Sub-router delegating P70..P74 0TH2.BIN/TH2.LOW shards with implicit-RTS PC return guard (65 lines)
+    standalone_0th2_p70_74_s1..s29_dispatch.cpp D22 Sharded 0TH2.BIN P70..P74 dispatch tables (132 active functions across 29 <=393-line files)
+    standalone_0th2_p70_74_low_dispatch.cpp D22 TH2.LOW P70..P74 dispatch table (6 active functions across TH2.LOW, 423 lines)
+    standalone_0th2_p75_79_router.cpp D22 Sub-router delegating P75..P79 0TH2.BIN/TH2.LOW shards with implicit-RTS PC return guard (52 lines)
+    standalone_0th2_p75_79_s1..s11_dispatch.cpp D22 Sharded 0TH2.BIN P75..P79 dispatch tables (35 active functions across 11 253..384-line files)
+    standalone_0th2_p75_79_low_s1..low_s5_dispatch.cpp D22 Sharded TH2.LOW P75..P79 dispatch tables (11 active functions across 5 265..373-line files)
+    standalone_0th2_p80_84_router.cpp D22 Sub-router delegating P80..P84 0TH2.BIN/TH2.LOW shards with implicit-RTS PC return guard (45 lines)
+    standalone_0th2_p80_84_s1..s9_dispatch.cpp D22 Sharded 0TH2.BIN P80..P84 dispatch tables (69 active functions across 9 74..395-line files)
+    standalone_0th2_p80_84_low_dispatch.cpp D22 TH2.LOW P80..P84 dispatch table (`0x002EB974`, 70 lines)
+    standalone_0th2_p85_89_router.cpp D22 Sub-router delegating P85..P89 0TH2.BIN/TH2.LOW shards with implicit-RTS PC return guard (46 lines)
+    standalone_0th2_p85_89_s1..s10_dispatch.cpp D22 Sharded 0TH2.BIN P85..P89 dispatch tables (73 active functions across 10 183..392-line files)
+    standalone_0th2_p85_89_low_dispatch.cpp D22 TH2.LOW P85..P89 dispatch table (`0x002EBE00`, `0x002EBE8C`, 122 lines)
+    standalone_0th2_p90_99_router.cpp D22 Sub-router delegating P90..P99 0TH2.BIN shards with implicit-RTS PC return guard (57 lines)
+    standalone_0th2_p90_99_s1..s27_dispatch.cpp D22 Sharded 0TH2.BIN P90..P99 dispatch tables (143 active functions across 27 120..392-line files)
+    standalone_0th2_p100_119_helpers_1..13.cpp D22 Shared internal helpers for P100..P119 (81 helpers across 13 318..394-line files)
+    standalone_0th2_p100_119_router.cpp D22 Sub-router delegating P100..P119 0TH2.BIN/TH2.LOW shards with implicit-RTS PC return guard (107 lines)
+    standalone_0th2_p100_119_s1..s71_dispatch.cpp D22 Sharded 0TH2.BIN P100..P119 dispatch tables (231 active functions across 71 160..410-line files)
+    standalone_0th2_p100_119_low_dispatch.cpp D22 TH2.LOW P100..P119 dispatch table (`0x002E2C68`, `0x002F804E`, 309 lines)
+    standalone_0th2_p120_147_router.cpp D22 Sub-router delegating P120..P147 0TH2.BIN/TH2.LOW shards with implicit-RTS & Pause/Selector BB bypass (226 lines)
+    standalone_0th2_p120_147_s1..s168_dispatch.cpp D22 Sharded 0TH2.BIN P120..P147 dispatch tables (364 net-new functions across 168 123..491-line files)
+    standalone_0th2_p120_147_low_s1..low_s18_dispatch.cpp D22 Sharded TH2.LOW P120..P147 dispatch tables (27 net-new functions across 18 165..450-line files)
 
 asm/
   schema/
@@ -133,6 +249,83 @@ asm/
     BGM.ld                        linker script for BGM.BIN sound container
 
 tools/
+  runtime/                        standalone `thor2_native` verification tooling
+    generate_bb_fallback_pack.py  SH-2 basic-block C++20 shard generator eliminating runtime `step_sh2` fallback (302 lines)
+    sweep_standalone_stages.py    automated `SET00..SET06` + `SET07 (6,15)` sweep, `GFS_Nw*`/VDP2 telemetry, auto-combat, and BUP round-trip verifier (484 lines)
+  aot_windows_smoke/              fresh Windows build and synthetic/boot-slice SaturnKit runtime verification
+    ace_explore.py                bounded native exploration, SQLite frontier, sampled room transitions and replay
+    ace_compare_mednafen.py       differential Mednafen (WSL) vs Windows AOT comparator for ACE-100 SQLite branches
+    ace_gfx_parity.py             frame-by-frame screenshot diffing and divergent-frame retention for ACE-100
+    gameplay_scenarios.py         default Windows AOT gameplay scenario definitions (routes 1..11)
+    gameplay_scenarios_ext.py     extended Windows AOT gameplay scenario definitions (routes 12..23)
+    run_0th2_boot_slice.ps1       legal-safe local runner for .private/rus/0TH2.BIN boot slice + coverage_map.py
+    run_0th2_mass_sweep.ps1       batch 3,093-function SaturnKit compile & mass shadow sweep runner
+    run_0th2_mmio_boot.ps1        Saturn CD-Block/VDP1/VDP2/SCU/SMPC MMIO boot calibration runner
+    run_0th2_disc_boot.ps1        ephemeral ISO9660 disc sector backing + PlayDisc/GetActSiz runner
+    run_0th2_vertical_slice.ps1   automated 0TH2 + TH2.LOW@0x002DA000 multi-module vertical slice & Win32 runner
+    run_gameplay_suite.py         seven Windows AOT routes with frame checks and repeatable module dispatch evidence
+    probes/oth2_module_execution.hpp  CRC-checked first-invocation telemetry for Master SH-2 modules
+    probes/oth2_probe_services.hpp    trap and nonlocal return handling for the Windows smoke probe
+    probes/oth2_gfs_hle_bridge.hpp    GFS (`0x06078*`) HLE bridge binding `GfsHostFs` into SH-2 guest RAM
+    probes/oth2_bup_hle_bridge.hpp    BUP (`0x06000354`/`0x06000358`) HLE bridge binding `BupHostStorage` into SH-2 guest RAM
+    compare_route1_mednafen.py    reproducible Mednafen (WSL) vs Windows AOT Route 1 event parity comparator
+    compare_all_routes_mednafen.py reproducible Mednafen (WSL) vs Windows AOT comparator for Routes 1, 2, 3
+    compare_courtyard_gfx_mednafen.py reproducible 5s-stepped Courtyard (0,10) Windows vs Mednafen graphics comparator
+    verify_shadow_render_parity.py reproducible VDP2 Type-6 Normal Shadow render parity check across 3 scenes
+    generate_coverage_map.py      dual-part Code + Game coverage map generator (coverage_map.json + docs/COVERAGE_MAP.md)
+    scan_unrecompiled_gaps.py     iterative fixed-point code gap, SHC pre-prologue, and vector-table seed scanner
+    verify_checkpoint_continuity.py cross-process SAVE_FILE/LOAD_FILE vs continuous Route 1 parity check
+    run_win32_viewer_smoke.ps1    Win32 GDI VDP1+VDP2 native frame viewer build & headless smoke runner
+    probes/
+      oth2_vertical_slice_hw.hpp  VerticalSliceHw state, CD-Block, Sound RAM, and HLE CHG_MAP helpers
+      oth2_vertical_slice_probe.cpp Mednafen-aligned 0TH2.BIN -> TH2.LOW -> VDP1/VDP2 vertical slice probe
+      win32_scsp_audio.hpp        Win32 waveOut SCSP stereo PCM16 audio output helper
+      win32_vdp_present.hpp       Win32 GDI framebuffer presenter and VDP1/VDP2 MMIO forwarder
+      win32_vdp_window_probe.cpp  Win32 GDI window presenter for NativeSaturnSystem 320x224 framebufferoth2_boot_slice_runtime.cpp  0TH2.BIN startup differential probe (0x06004000..0x060044FA)
+    probes/
+      oth2_vertical_slice_hw.hpp  VerticalSliceHw state, CD-Block, Sound RAM, and HLE CHG_MAP helpers
+      oth2_vertical_slice_probe.cpp Mednafen-aligned 0TH2.BIN -> TH2.LOW -> VDP1/VDP2 vertical slice probe
+      win32_scsp_audio.hpp        Win32 waveOut SCSP stereo PCM16 audio output helper
+      win32_vdp_present.hpp       Win32 GDI framebuffer presenter and VDP1/VDP2 MMIO forwarder
+      win32_vdp_window_probe.cpp  Win32 GDI window presenter for NativeSaturnSystem 320x224 framebufferoth2_mass_shadow_probe.cpp   3,093-function native boot + automated shadow sweep probe
+    probes/
+      oth2_vertical_slice_hw.hpp  VerticalSliceHw state, CD-Block, Sound RAM, and HLE CHG_MAP helpers
+      oth2_vertical_slice_probe.cpp Mednafen-aligned 0TH2.BIN -> TH2.LOW -> VDP1/VDP2 vertical slice probe
+      win32_scsp_audio.hpp        Win32 waveOut SCSP stereo PCM16 audio output helper
+      win32_vdp_present.hpp       Win32 GDI framebuffer presenter and VDP1/VDP2 MMIO forwarder
+      win32_vdp_window_probe.cpp  Win32 GDI window presenter for NativeSaturnSystem 320x224 framebufferoth2_mmio_boot_probe.cpp     calibrated MMIO bridge probe advancing 0TH2.BIN to GFS sector read
+    probes/
+      oth2_vertical_slice_hw.hpp  VerticalSliceHw state, CD-Block, Sound RAM, and HLE CHG_MAP helpers
+      oth2_vertical_slice_probe.cpp Mednafen-aligned 0TH2.BIN -> TH2.LOW -> VDP1/VDP2 vertical slice probe
+      win32_scsp_audio.hpp        Win32 waveOut SCSP stereo PCM16 audio output helper
+      win32_vdp_present.hpp       Win32 GDI framebuffer presenter and VDP1/VDP2 MMIO forwarder
+      win32_vdp_window_probe.cpp  Win32 GDI window presenter for NativeSaturnSystem 320x224 framebufferoth2_disc_boot_probe.cpp     CD-Block ISO9660 probe with BIOS telemetry and PVD transfer store watch
+    probes/
+      oth2_vertical_slice_hw.hpp  VerticalSliceHw state, CD-Block, Sound RAM, and HLE CHG_MAP helpers
+      oth2_vertical_slice_probe.cpp Mednafen-aligned 0TH2.BIN -> TH2.LOW -> VDP1/VDP2 vertical slice probe
+      win32_scsp_audio.hpp        Win32 waveOut SCSP stereo PCM16 audio output helper
+      win32_vdp_present.hpp       Win32 GDI framebuffer presenter and VDP1/VDP2 MMIO forwarder
+      win32_vdp_window_probe.cpp  Win32 GDI window presenter for NativeSaturnSystem 320x224 framebufferoth2_cd_block_response.hpp   probe-only CD-Block GetToc and EndDataTransfer response packing
+    probes/
+      oth2_vertical_slice_hw.hpp  VerticalSliceHw state, CD-Block, Sound RAM, and HLE CHG_MAP helpers
+      oth2_vertical_slice_probe.cpp Mednafen-aligned 0TH2.BIN -> TH2.LOW -> VDP1/VDP2 vertical slice probe
+      win32_scsp_audio.hpp        Win32 waveOut SCSP stereo PCM16 audio output helper
+      win32_vdp_present.hpp       Win32 GDI framebuffer presenter and VDP1/VDP2 MMIO forwarder
+      win32_vdp_window_probe.cpp  Win32 GDI window presenter for NativeSaturnSystem 320x224 framebufferoth2_bios_hle_telemetry.hpp  deterministic BIOS target, table-slot, register, and return telemetry
+    probes/
+      oth2_vertical_slice_hw.hpp  VerticalSliceHw state, CD-Block, Sound RAM, and HLE CHG_MAP helpers
+      oth2_vertical_slice_probe.cpp Mednafen-aligned 0TH2.BIN -> TH2.LOW -> VDP1/VDP2 vertical slice probe
+      win32_scsp_audio.hpp        Win32 waveOut SCSP stereo PCM16 audio output helper
+      win32_vdp_present.hpp       Win32 GDI framebuffer presenter and VDP1/VDP2 MMIO forwarder
+      win32_vdp_window_probe.cpp  Win32 GDI window presenter for NativeSaturnSystem 320x224 framebufferoth2_dtr_sector_watch.hpp    bounded WRAM store watch for the active PVD DTR transfer
+    probes/
+      oth2_vertical_slice_hw.hpp  VerticalSliceHw state, CD-Block, Sound RAM, and HLE CHG_MAP helpers
+      oth2_vertical_slice_probe.cpp Mednafen-aligned 0TH2.BIN -> TH2.LOW -> VDP1/VDP2 vertical slice probe
+      win32_scsp_audio.hpp        Win32 waveOut SCSP stereo PCM16 audio output helper
+      win32_vdp_present.hpp       Win32 GDI framebuffer presenter and VDP1/VDP2 MMIO forwarder
+      win32_vdp_window_probe.cpp  Win32 GDI window presenter for NativeSaturnSystem 320x224 framebufferthor2_win32_viewer.cpp       native Win32 GDI VDP1+VDP2 frame renderer & interactive viewer
+  audio_exporter/
+    thor2_audio_export.cpp        portable C++20 offline BGM/SFX to 44.1 kHz PCM16 WAV exporter
   disc/
     census_saturn_cd.py           CUE/raw-sector/Saturn-header/ISO9660 census
   recomp/
@@ -227,7 +420,17 @@ tools/
     map_metadata_parser.py        master MAP.BIN disc sector and room header parser
 
 tests/
+  game/
+    CMakeLists.txt              native-game packet test registration
+    aot_test_batches.cmake       modular AOT batch test includes
+    pNNN_aot_tests.cmake         per-batch native translation test targets
+    test_pNNN_0th2_K.cpp         deterministic guest-address / helper tests
   test_census_saturn_cd.py        synthetic tests for census parser
+  hw/
+    test_ogg_fixture.hpp          synthetic 440 Hz stereo Ogg Vorbis fixture for native audio tests
+    test_native_audio.cpp         WAV/streaming OGG, CDDA, and (when enabled) SCSP audio mixer tests
+    test_gfs_host_fs.cpp          GfsHostFs direct host file read, seek, Load, and NwFread tests
+    test_bup_and_input.cpp        BupHostStorage persistence and NativeInputState SMPC pad tests
   sh2/
     test_framework.hpp            THOR_ASSERT macro
     reference_decode_manifest.hpp multi-reference decode vector manifest
@@ -248,6 +451,10 @@ tests/
     test_native_dispatcher.cpp    authoritative native dispatcher and negative fallback test suite
     test_mutation_harness.cpp     12/12 single-byte and 6/6 NOP mutation unit tests
     test_block_exit.cpp           static exit descriptor & runtime resolution unit tests
+    test_wram_write_gate.cpp      bounded WRAM stack-push gate unit test suite (K=1,2,4 & negative controls)
+    test_wram_pop_gate.cpp        bounded WRAM stack-pop (epilogue) gate unit test suite (K=1,2,4, delay-slot & alias controls)
+    test_wram_general_gate.cpp    bounded general WRAM & multi-block function gate unit test suite
+    test_loader_generation_dispatch.cpp loader generation registry & runtime dispatch unit test suite
     test_block_memory.cpp         declarative memory dependency contract unit tests
     test_block_timing.cpp         D10 execution boundary and timing classification unit tests
     test_m07_reference.py         SaturnRecomp reference manifest validation & negative control tests
@@ -268,7 +475,15 @@ tests/
     test_scsp.cpp                 D15 SCSP sound command ring buffer, transitions, and slot tests
     test_native_subsystems.cpp    D16 native hardware subsystems and MMIO routing test suite
   runtime/
-    test_standalone_runtime.cpp   D17 standalone runtime boot, native execution, and metrics tests
+    test_standalone_runtime.cpp   D17 standalone runtime boot, SCU DMA, TVSTAT, resolution, VBlank cadence, and metrics tests (491 lines)
+    test_standalone_hle.cpp       D22 standalone GFS (`GFS_Nw*` CRC, `SET07 GFS_Init`), BUP, SMPC INTBACK, TH2.LOW thunk, and sddrv HLE tests (411 lines)
+    test_standalone_pipe.cpp      D22 standalone `--pipe` protocol (`STEP`/`PAD`/`WARP`/`READ`/`SAVE_FILE`), BUP round-trip & zero-fallback BB tests (161 lines)
+    test_standalone_cadence.cpp   D22 standalone console VBlank spin-wait (`816`-byte poll) & Pause/Selector BB bypass tests (73 lines)
+    test_standalone_game_dispatch.cpp D22 standalone SET06, SET07 (449/449), 0TH2 core & VBlank/SMPC IRQ loop tests
+    test_standalone_leaf_dispatch.cpp D22 standalone 18 named leaf modules & P29..P44 dispatch verification tests
+    test_standalone_batches_dispatch.cpp D22 standalone P45..P69 sharded batch dispatch verification tests (403 lines)
+    test_standalone_batches_dispatch_2.cpp D22 standalone P70..P99 sharded batch dispatch verification tests (356 lines)
+    test_standalone_batches_dispatch_3.cpp D22 standalone P100..P147 sharded batch dispatch verification tests (150 lines)
     test_guest_removal.cpp        D18 guest dependency removal and L5 observable equivalence tests
   asm/
     test_asm_roundtrip.py         CTest integration test for SH-2 ASM round-trip verification
@@ -549,6 +764,13 @@ workstreams/
     rts_v6_soundness_audit.json   independent soundness audit results for V6 certificates
     exception_return_universe_v2.json closed-world exception return verification (0 RTE, 0 TRAPA)
     closed_world_control_flow_v4.json closed-world control-flow metrics across all transfer categories
+  T2-ASM-12-3/
+    rts_completeness_v6_1.json      historical RTS v6.1 manifest
+    closed_world_control_flow_v4_1.json historical closed-world aggregate v4.1
+    rts_completeness_v6_2.json      conservative RTS v6.2 manifest with 18 secondary suspensions
+    closed_world_control_flow_v4_2.json conservative closed-world aggregate v4.2
+    rts_completeness_v6_3.json      active conservative RTS v6.3 manifest with 20 contradicted legacy suspensions
+    closed_world_control_flow_v4_3.json active conservative closed-world aggregate v4.3 (2057/2603 resolved)
 
 
 
@@ -579,3 +801,8 @@ external/
 Directories are created only when they gain a real tracked artifact. Do not add empty placeholder trees merely to make the repository look complete.
 
 Governance documents are not optional decoration: when their owned state changes, update the corresponding file in the same conceptual task/commit whenever practical.
+
+### Isolated conveyor gameplay check
+
+- `pipeline/tools/task_queue.py` handles GAMEPLAY claims, handoffs and verified submission.
+- `pipeline/tools/gameplay_gate.py` checks raw Mednafen capture pairs under `pipeline/artifacts/gameplay/<function>/`.

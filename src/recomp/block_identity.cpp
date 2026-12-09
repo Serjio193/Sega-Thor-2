@@ -83,6 +83,7 @@ BlockIdentityDescriptor make_bb_06004000_descriptor() {
         .module_name = "0TH2.BIN",
         .module_provenance_proven = true,
         .cpu = CpuTarget::MASTER_SH2,
+        .generation = 1,
         .start_pc = 0x06004000u,
         .end_pc = 0x0600400Au,
         .expected_bytes = {
@@ -103,6 +104,7 @@ BlockIdentityDescriptor make_bb_06004280_descriptor() {
         .module_name = "0TH2.BIN",
         .module_provenance_proven = true,
         .cpu = CpuTarget::MASTER_SH2,
+        .generation = 1,
         .start_pc = 0x06004280u,
         .end_pc = 0x06004288u,
         .expected_bytes = {

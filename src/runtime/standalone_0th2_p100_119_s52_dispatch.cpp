@@ -1,0 +1,289 @@
+/// @file standalone_0th2_p100_119_s52_dispatch.cpp
+/// @brief Standalone 0TH2.BIN dispatch for P100..P119, shard 52.
+
+#include "thor/runtime/standalone_0th2_p100_119_decls.hpp"
+#include "thor/runtime/standalone_0th2_p100_119_helpers.hpp"
+
+#include "thor/game/p114_0th2_2.hpp"
+
+namespace thor::runtime::detail {
+
+namespace {
+
+/// @brief Native override for `0x06068326`.
+/// @details Checks `@(30, r4)`: if 0, tail-jumps via `0x06086340[mode * 4]`.
+/// Otherwise clears `@(92, r4)`, dispatches states 1..5 into `@(10, r4 + 0x00D4)`
+/// (calling `0x060655F0(r4)` for state 1), checks `0x06018250(@(4, r13))`,
+/// calls `0x0601A920` and `0x0601BF98` on each branch, clears `@(30, r4)`, and returns.
+inline void native_06068326(
+    StandaloneSh2GuestContext& c,
+    StandaloneGuestMemory& m,
+    const StandaloneCallFn& call,
+    const StandaloneTailFn& tail,
+    const StandalonePollFn& poll) {
+    (void)c;
+    (void)m;
+    (void)call;
+    (void)tail;
+    (void)poll;
+    using namespace thor::game;
+
+    c.r[0] = P114_2_ENTITY_STATE_30_OFFSET;
+    c.r[15] -= 4u;
+    m.st32(c.r[15], c.r[14]);
+    c.r[14] = c.r[4];
+    c.r[15] -= 4u;
+    m.st32(c.r[15], c.r[13]);
+    c.r[15] -= 4u;
+    m.st32(c.r[15], c.r[12]);
+    c.r[15] -= 4u;
+    m.st32(c.r[15], c.r[11]);
+    c.r[15] -= 4u;
+    m.st32(c.r[15], c.pr);
+
+    c.r[13] = P114_2_SUB_OBJECT_OFFSET_00D4;
+    c.r[11] = P114_2_JUMPTABLE_06086340;
+    c.r[3] = static_cast<uint32_t>(p114_2_exts_b(m.ld8(c.r[14] + c.r[0])));
+    c.t = (c.r[3] == 0u) ? 1u : 0u;
+    c.r[13] += c.r[14]; // Delay slot of bt/s 0x60683e0
+
+    if (c.t != 0u) {
+        c.pr = m.ld32(c.r[15]);
+        c.r[15] += 4u;
+        c.r[0] = P114_2_ENTITY_MODE_126_OFFSET;
+        c.r[0] = static_cast<uint32_t>(p114_2_exts_w(m.ld16(c.r[14] + c.r[0])));
+        c.r[4] = c.r[14];
+        c.r[0] <<= 2;
+        c.r[3] = m.ld32(c.r[0] + c.r[11]);
+        c.r[11] = m.ld32(c.r[15]);
+        c.r[15] += 4u;
+        c.r[12] = m.ld32(c.r[15]);
+        c.r[15] += 4u;
+        c.r[13] = m.ld32(c.r[15]);
+        c.r[15] += 4u;
+        c.r[14] = m.ld32(c.r[15]);
+        c.r[15] += 4u;
+        tail(c, c.r[3]);
+        return;
+    }
+
+    c.r[12] = 0u;
+    c.r[0] = P114_2_ENTITY_STATE_92_OFFSET;
+    m.st8(c.r[14] + c.r[0], static_cast<uint8_t>(c.r[12]));
+    c.r[0] = P114_2_ENTITY_STATE_30_OFFSET;
+    c.r[0] = static_cast<uint32_t>(p114_2_exts_b(m.ld8(c.r[14] + c.r[0])));
+
+    const int8_t state_30 = static_cast<int8_t>(c.r[0]);
+    if (state_30 == 1) {
+        c.t = 1u;
+        c.r[3] = P114_2_SUB_060655F0_ADDR;
+        c.r[4] = c.r[14];
+        call(c, 0x06068366u, c.r[3]);
+        c.r[0] = c.r[12];
+        m.st16(c.r[13] + P114_2_SUB_OBJECT_FIELD_10_OFFSET, static_cast<uint16_t>(c.r[0]));
+    } else if (state_30 >= 2 && state_30 <= 5) {
+        c.t = 1u;
+        c.r[0] = static_cast<uint32_t>(p114_2_map_68326_state_30(state_30));
+        m.st16(c.r[13] + P114_2_SUB_OBJECT_FIELD_10_OFFSET, static_cast<uint16_t>(c.r[0]));
+    } else {
+        c.t = 0u;
+    }
+
+    c.r[0] = static_cast<uint32_t>(p114_2_exts_w(m.ld16(c.r[13] + P114_2_SUB_OBJECT_FIELD_4_OFFSET)));
+    c.r[3] = P114_2_SUB_06018250_ADDR;
+    c.r[4] = c.r[0];
+    call(c, 0x06068382u, c.r[3]);
+    c.t = (c.r[0] == 0u) ? 1u : 0u;
+
+    if (c.t == 0u) {
+        c.r[3] = P114_2_SUB_0601A920_ADDR;
+        c.r[0] = c.r[12];
+        m.st8(c.r[13] + P114_2_SUB_OBJECT_FIELD_6_OFFSET, static_cast<uint8_t>(c.r[0]));
+        c.r[5] = static_cast<uint32_t>(-12);
+        c.r[0] = P114_2_ENTITY_FIELD_120_OFFSET;
+        m.st16(c.r[14] + c.r[0], static_cast<uint16_t>(c.r[12]));
+        c.r[4] = c.r[14];
+        call(c, 0x06068396u, c.r[3]);
+
+        c.r[2] = P114_2_SUB_0601BF98_ADDR;
+        c.r[6] = c.r[11];
+        c.r[5] = 1u;
+        c.r[4] = c.r[14];
+        call(c, 0x060683A0u, c.r[2]);
+
+        c.r[0] = P114_2_ENTITY_FIELD_0080_OFFSET;
+        m.st16(c.r[14] + c.r[0], static_cast<uint16_t>(c.r[12]));
+    } else {
+        c.r[2] = P114_2_SUB_0601A920_ADDR;
+        c.r[5] = static_cast<uint32_t>(-4);
+        c.r[4] = c.r[14];
+        call(c, 0x060683CEu, c.r[2]);
+
+        c.r[3] = P114_2_SUB_0601BF98_ADDR;
+        c.r[6] = c.r[11];
+        c.r[5] = 0u;
+        c.r[4] = c.r[14];
+        call(c, 0x060683D8u, c.r[3]);
+    }
+
+    c.r[0] = P114_2_ENTITY_STATE_30_OFFSET;
+    m.st8(c.r[14] + c.r[0], static_cast<uint8_t>(c.r[12]));
+
+    c.pr = m.ld32(c.r[15]);
+    c.r[15] += 4u;
+    c.r[11] = m.ld32(c.r[15]);
+    c.r[15] += 4u;
+    c.r[12] = m.ld32(c.r[15]);
+    c.r[15] += 4u;
+    c.r[13] = m.ld32(c.r[15]);
+    c.r[15] += 4u;
+    c.r[14] = m.ld32(c.r[15]);
+    c.r[15] += 4u;
+}
+
+/// @brief Native override for `0x060492DA`.
+/// @details If `@(102, r4) != 0`, clears `@(102, r4)` and `@(48, r4)`, rebinds `@(164, r4)` to
+/// `0x002FD5FC` preserving `@(8, old)`, sets bit 4 of `@(7, r4)`, and clamps velocity `@64`/`@68`
+/// by direction `@(101, r4)`. Then checks `(@(8, r4) & 0x0180)` or `0x0600E380(r4, 0) == 1`:
+/// if set/true, sets mode `7` and timer `32`; else integrates `@56 += @64` and `@60 += @68`.
+inline void native_060492DA(
+    StandaloneSh2GuestContext& c,
+    StandaloneGuestMemory& m,
+    const StandaloneCallFn& call,
+    const StandaloneTailFn& tail,
+    const StandalonePollFn& poll) {
+    (void)c;
+    (void)m;
+    (void)call;
+    (void)tail;
+    (void)poll;
+    using namespace thor::game;
+
+    c.r[0] = P114_2_ENTITY_STATE_102_OFFSET;
+    c.r[15] -= 4u;
+    m.st32(c.r[15], c.r[14]);
+    c.r[14] = c.r[4];
+    c.r[15] -= 4u;
+    m.st32(c.r[15], c.pr);
+
+    c.r[0] = static_cast<uint32_t>(p114_2_exts_b(m.ld8(c.r[14] + c.r[0])));
+    c.t = (c.r[0] == 0u) ? 1u : 0u;
+
+    if (c.t == 0u) {
+        c.r[3] = P114_2_OBJ_TEMPLATE_002FD5FC;
+        c.r[4] = 0u;
+        c.r[5] = static_cast<uint32_t>(P114_2_VEL_CLAMP_POS);
+        c.r[0] = P114_2_ENTITY_STATE_102_OFFSET;
+        m.st8(c.r[14] + c.r[0], static_cast<uint8_t>(c.r[4]));
+        c.r[0] += 62u; // 164
+        m.st32(c.r[14] + P114_2_ENTITY_FIELD_48_OFFSET, c.r[4]);
+        c.r[4] = m.ld32(c.r[14] + c.r[0]);
+        c.r[4] = m.ld32(c.r[4] + 8u);
+        m.st32(c.r[14] + c.r[0], c.r[3]);
+        c.r[2] = m.ld32(c.r[14] + c.r[0]);
+        c.r[2] += 8u;
+        m.st32(c.r[2], c.r[4]);
+
+        c.r[0] = static_cast<uint32_t>(p114_2_exts_b(m.ld8(c.r[14] + P114_2_ENTITY_FLAGS_7_OFFSET)));
+        c.r[4] = static_cast<uint32_t>(P114_2_VEL_CLAMP_NEG);
+        c.r[0] |= P114_2_FLAG_BIT_16;
+        m.st8(c.r[14] + P114_2_ENTITY_FLAGS_7_OFFSET, static_cast<uint8_t>(c.r[0]));
+
+        c.r[0] = P114_2_ENTITY_DIR_101_OFFSET;
+        c.r[0] = static_cast<uint32_t>(p114_2_exts_b(m.ld8(c.r[14] + c.r[0])));
+        const int8_t dir = static_cast<int8_t>(c.r[0]);
+        if (dir == 0) {
+            c.r[0] = P114_2_ENTITY_VEL_Y_68_OFFSET;
+            c.r[3] = m.ld32(c.r[14] + c.r[0]);
+            c.t = (static_cast<int32_t>(c.r[3]) > P114_2_VEL_CLAMP_NEG) ? 1u : 0u;
+            if (c.t != 0u) {
+                m.st32(c.r[14] + c.r[0], c.r[4]);
+            }
+        } else if (dir == 1) {
+            c.r[0] = P114_2_ENTITY_VEL_X_64_OFFSET;
+            c.r[2] = m.ld32(c.r[14] + c.r[0]);
+            c.t = (static_cast<int32_t>(c.r[2]) >= P114_2_VEL_CLAMP_POS) ? 1u : 0u;
+            if (c.t == 0u) {
+                m.st32(c.r[14] + c.r[0], c.r[5]);
+            }
+        } else if (dir == 2) {
+            c.r[0] = P114_2_ENTITY_VEL_Y_68_OFFSET;
+            c.r[2] = m.ld32(c.r[14] + c.r[0]);
+            c.t = (static_cast<int32_t>(c.r[2]) >= P114_2_VEL_CLAMP_POS) ? 1u : 0u;
+            if (c.t == 0u) {
+                m.st32(c.r[14] + c.r[0], c.r[5]);
+            }
+        } else if (dir == 3) {
+            c.r[0] = P114_2_ENTITY_VEL_X_64_OFFSET;
+            c.r[2] = m.ld32(c.r[14] + c.r[0]);
+            c.t = (static_cast<int32_t>(c.r[2]) > P114_2_VEL_CLAMP_NEG) ? 1u : 0u;
+            if (c.t != 0u) {
+                m.st32(c.r[14] + c.r[0], c.r[4]);
+            }
+        } else {
+            c.t = 0u;
+        }
+    }
+
+    c.r[3] = P114_2_STATUS_MASK_0180;
+    c.r[2] = m.ld32(c.r[14] + P114_2_ENTITY_FLAGS_8_OFFSET);
+    c.t = ((c.r[3] & c.r[2]) == 0u) ? 1u : 0u;
+
+    bool enter_mode7 = (c.t == 0u);
+    if (!enter_mode7) {
+        c.r[2] = P114_2_SUB_0600E380_ADDR;
+        c.r[5] = 0u;
+        c.r[4] = c.r[14];
+        call(c, 0x0604938Eu, c.r[2]);
+        c.t = (c.r[0] == 1u) ? 1u : 0u;
+        enter_mode7 = (c.t != 0u);
+    }
+
+    if (enter_mode7) {
+        c.r[2] = static_cast<uint32_t>(P114_2_MODE_7);
+        c.r[0] = P114_2_ENTITY_MODE_126_OFFSET;
+        m.st16(c.r[14] + c.r[0], static_cast<uint16_t>(c.r[2]));
+        c.r[3] = static_cast<uint32_t>(P114_2_TIMER_32);
+        c.r[0] = P114_2_ENTITY_TIMER_76_OFFSET;
+        m.st16(c.r[14] + c.r[0], static_cast<uint16_t>(c.r[3]));
+    } else {
+        c.r[0] = P114_2_ENTITY_VEL_X_64_OFFSET;
+        c.r[2] = m.ld32(c.r[14] + P114_2_ENTITY_POS_X_56_OFFSET);
+        c.r[3] = m.ld32(c.r[14] + c.r[0]);
+        c.r[2] += c.r[3];
+        c.r[0] = P114_2_ENTITY_VEL_Y_68_OFFSET;
+        m.st32(c.r[14] + P114_2_ENTITY_POS_X_56_OFFSET, c.r[2]);
+        c.r[3] = m.ld32(c.r[14] + c.r[0]);
+        c.r[1] = m.ld32(c.r[14] + P114_2_ENTITY_POS_Y_60_OFFSET);
+        c.r[1] += c.r[3];
+        m.st32(c.r[14] + P114_2_ENTITY_POS_Y_60_OFFSET, c.r[1]);
+    }
+
+    c.pr = m.ld32(c.r[15]);
+    c.r[15] += 4u;
+    c.r[14] = m.ld32(c.r[15]);
+    c.r[15] += 4u;
+}
+
+} // namespace
+
+bool dispatch_0th2_p100_119_s52(
+    uint32_t addr,
+    StandaloneSh2GuestContext& c,
+    StandaloneGuestMemory& m,
+    const StandaloneCallFn& call,
+    const StandaloneTailFn& tail,
+    const StandalonePollFn& poll) {
+    (void)c;
+    (void)m;
+    (void)call;
+    (void)tail;
+    (void)poll;
+    switch (addr) {
+        case 0x06068326u: native_06068326(c, m, call, tail, poll); return true;
+        case 0x060492DAu: native_060492DA(c, m, call, tail, poll); return true;
+        default: return false;
+    }
+}
+
+} // namespace thor::runtime::detail

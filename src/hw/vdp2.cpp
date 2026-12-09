@@ -126,7 +126,7 @@ Vdp2Rgba Vdp2Engine::arbitrate_pixel(
         if (inputs[i].a == 0) continue;
 
         const int16_t p = planes_[i].priority;
-        if (p > top_prio) {
+        if (p > top_prio || (p == top_prio && i == static_cast<size_t>(Vdp2PlaneType::SPRITE_PLANE))) {
             top_prio = p;
             top_plane_idx = i;
         }
@@ -139,7 +139,7 @@ Vdp2Rgba Vdp2Engine::arbitrate_pixel(
     const Vdp2Rgba top_pixel = inputs[top_plane_idx];
     const Vdp2PlaneConfig& top_cfg = planes_[top_plane_idx];
 
-    if (!top_cfg.color_calc_enable) {
+    if (!top_cfg.color_calc_enable && top_pixel.a == 255) {
         return top_pixel;
     }
 

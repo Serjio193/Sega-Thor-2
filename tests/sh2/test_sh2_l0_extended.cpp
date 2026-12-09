@@ -195,16 +195,48 @@ static void test_extended_batch2_semantics() {
     THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x3123, 0), state, mem) == ExecutionResult::SUCCESS); // cmp/ge r2, r1 (signed r1 >= r2)
     THOR_ASSERT(state.get_t() == false);
 
-    // BT_S / BF_S
+    // BT_S / BF_S (SH-2 delayed branches: step 1 enters delay slot at PC+2 with delayed_pc=target, step 2 takes target)
     state.pc = 0x06001000;
+    state.clear_delayed_branch();
     state.set_t(true);
     THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x8D04, 0x06001000), state, mem) == ExecutionResult::SUCCESS);
+    THOR_ASSERT(state.pc == 0x06001002);
+    THOR_ASSERT(state.delayed_pc == 0x0600100C);
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x0009, 0x06001002), state, mem) == ExecutionResult::SUCCESS);
     THOR_ASSERT(state.pc == 0x0600100C);
+    THOR_ASSERT(!state.has_delayed_branch());
 
     state.pc = 0x06001000;
     state.set_t(false);
     THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x8F04, 0x06001000), state, mem) == ExecutionResult::SUCCESS);
+    THOR_ASSERT(state.pc == 0x06001002);
+    THOR_ASSERT(state.delayed_pc == 0x0600100C);
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x0009, 0x06001002), state, mem) == ExecutionResult::SUCCESS);
     THOR_ASSERT(state.pc == 0x0600100C);
+    THOR_ASSERT(!state.has_delayed_branch());
+
+    // SWAP.B / SWAP.W / NEG / OR #imm, R0 / XOR #imm, R0 / STC SR / LDC SR / DIV0U
+    state.r[1] = 0x12345678u;
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x6218, 0), state, mem) == ExecutionResult::SUCCESS); // swap.b r1, r2
+    THOR_ASSERT(state.r[2] == 0x12347856u);
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x6219, 0), state, mem) == ExecutionResult::SUCCESS); // swap.w r1, r2
+    THOR_ASSERT(state.r[2] == 0x56781234u);
+    state.r[1] = 5u;
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x621B, 0), state, mem) == ExecutionResult::SUCCESS); // neg r1, r2
+    THOR_ASSERT(state.r[2] == 0xFFFFFFFBu);
+    state.r[0] = 0x0Fu;
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0xCBF0, 0), state, mem) == ExecutionResult::SUCCESS); // or #0xF0, r0
+    THOR_ASSERT(state.r[0] == 0xFFu);
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0xCA0F, 0), state, mem) == ExecutionResult::SUCCESS); // xor #0x0F, r0
+    THOR_ASSERT(state.r[0] == 0xF0u);
+    state.r[0] = 0x000000F1u;
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x400E, 0), state, mem) == ExecutionResult::SUCCESS); // ldc r0, sr
+    THOR_ASSERT(state.sr == 0x000000F1u);
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x0302, 0), state, mem) == ExecutionResult::SUCCESS); // stc sr, r3
+    THOR_ASSERT(state.r[3] == 0x000000F1u);
+    state.sr = 0x00000301u;
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x0019, 0), state, mem) == ExecutionResult::SUCCESS); // div0u
+    THOR_ASSERT((state.sr & 0x301u) == 0u);
 }
 
 void test_extended_batch3_semantics() {
@@ -253,6 +285,61 @@ void test_extended_batch3_semantics() {
     THOR_ASSERT(state.r[1] == 0x1200);
 }
 
+void test_extended_batch4_ext2() {
+    Sh2FlatMemory mem;
+    Sh2CpuState state;
+
+    // NOT, XOR, XTRCT, CMP/STR
+    state.r[1] = 0x12345678u;
+    state.r[2] = 0xAABBCCDDu;
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x6317, 0), state, mem) == ExecutionResult::SUCCESS); // not r1, r3
+    THOR_ASSERT(state.r[3] == ~0x12345678u);
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x231A, 0), state, mem) == ExecutionResult::SUCCESS); // xor r1, r3
+    THOR_ASSERT(state.r[3] == 0xFFFFFFFFu);
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x221D, 0), state, mem) == ExecutionResult::SUCCESS); // xtrct r1, r2
+    THOR_ASSERT(state.r[2] == 0x5678AABBu);
+    state.r[1] = 0x11223344u;
+    state.r[2] = 0x55227788u;
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x221C, 0), state, mem) == ExecutionResult::SUCCESS); // cmp/str r1, r2
+    THOR_ASSERT(state.get_t() == true);
+
+    // ROTL, ROTR, ROTCR
+    state.r[1] = 0x80000001u;
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x4104, 0), state, mem) == ExecutionResult::SUCCESS); // rotl r1
+    THOR_ASSERT(state.r[1] == 0x00000003u && state.get_t() == true);
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x4105, 0), state, mem) == ExecutionResult::SUCCESS); // rotr r1
+    THOR_ASSERT(state.r[1] == 0x80000001u && state.get_t() == true);
+    state.set_t(false);
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x4125, 0), state, mem) == ExecutionResult::SUCCESS); // rotcr r1
+    THOR_ASSERT(state.r[1] == 0x40000000u && state.get_t() == true);
+
+    // MULU.W, DMULS.L, MOVA, BRAF
+    state.r[1] = 0x00030004u;
+    state.r[2] = 0x00050006u;
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x212E, 0), state, mem) == ExecutionResult::SUCCESS); // mulu.w r2, r1
+    THOR_ASSERT(state.macl == 24u);
+    state.r[1] = static_cast<uint32_t>(-2);
+    state.r[2] = 3u;
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x312D, 0), state, mem) == ExecutionResult::SUCCESS); // dmuls.l r2, r1
+    THOR_ASSERT(state.mach == 0xFFFFFFFFu && state.macl == static_cast<uint32_t>(-6));
+    state.pc = 0x06001002u;
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0xC701, 0x06001002u), state, mem) == ExecutionResult::SUCCESS); // mova @(4,pc), r0
+    THOR_ASSERT(state.r[0] == 0x06001008u);
+    state.r[3] = 0x00000010u;
+    state.pc = 0x06001000u;
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0x0323, 0x06001000u), state, mem) == ExecutionResult::SUCCESS); // braf r3
+    THOR_ASSERT(state.pc == 0x06001002u && state.delayed_pc == 0x06001014u);
+    state.clear_delayed_branch();
+
+    // GBR-relative MOV.L / OR.B
+    state.gbr = 0x06002000u;
+    state.r[0] = 0xCAFEBABEu;
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0xC201, 0), state, mem) == ExecutionResult::SUCCESS); // mov.l r0, @(4,gbr)
+    state.r[0] = 0u;
+    THOR_ASSERT(execute_sh2_instruction(decode_sh2(0xC601, 0), state, mem) == ExecutionResult::SUCCESS); // mov.l @(4,gbr), r0
+    THOR_ASSERT(state.r[0] == 0xCAFEBABEu);
+}
+
 int main() {
     std::cout << "[test_sh2_l0_extended] Testing extended SH-2 L0 execution semantics...\n";
     test_extended_alu_and_imm();
@@ -261,6 +348,7 @@ int main() {
     test_extended_memory_and_stack();
     test_extended_batch2_semantics();
     test_extended_batch3_semantics();
+    test_extended_batch4_ext2();
     std::cout << "[test_sh2_l0_extended] PASS: All extended L0 checks green.\n";
     return 0;
 }

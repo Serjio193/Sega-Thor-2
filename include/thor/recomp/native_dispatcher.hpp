@@ -12,6 +12,7 @@
 #include "thor/recomp/block_exit.hpp"
 #include "thor/recomp/block_identity.hpp"
 #include "thor/recomp/block_memory.hpp"
+#include "thor/recomp/module_identity_registry.hpp"
 #include "thor/recomp/native_bridge.h"
 #include "thor/recomp/shadow_checker.hpp"
 #include "thor/sh2/sh2_block.hpp"
@@ -66,6 +67,12 @@ public:
 
     void set_mode(ThorNativeMode mode) noexcept { m_mode = mode; }
     [[nodiscard]] ThorNativeMode get_mode() const noexcept { return m_mode; }
+
+    void set_module_registry(const ModuleIdentityRegistry* registry, bool enforce = true) noexcept {
+        m_module_registry = registry;
+        m_enforce_module_registry = (registry != nullptr) && enforce;
+    }
+    [[nodiscard]] bool is_module_registry_enforced() const noexcept { return m_enforce_module_registry; }
 
     [[nodiscard]] ThorNativeStats get_stats() const noexcept { return m_stats; }
     void reset_stats() noexcept {
@@ -139,6 +146,8 @@ private:
     bool m_inject_divergence = false;
     bool m_inject_ineligible_rev = false;
     bool m_inject_ineligible_content = false;
+    const ModuleIdentityRegistry* m_module_registry = nullptr;
+    bool m_enforce_module_registry = false;
 };
 
 } // namespace thor::recomp

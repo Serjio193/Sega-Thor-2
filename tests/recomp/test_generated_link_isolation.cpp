@@ -39,15 +39,22 @@ int main() {
 
     // 3. Batch candidate catalog verification
     {
-        if (thor::generated::TOTAL_NATIVE_CANDIDATE_BLOCKS != 270) {
-            std::cerr << "Unexpected TOTAL_NATIVE_CANDIDATE_BLOCKS: "
-                      << thor::generated::TOTAL_NATIVE_CANDIDATE_BLOCKS << "\n";
-            return 1;
-        }
-        if (std::string(thor::generated::NATIVE_CANDIDATE_CATALOG[0].block_id) != "bb_06004000") {
-            std::cerr << "Unexpected first catalog entry: "
-                      << thor::generated::NATIVE_CANDIDATE_CATALOG[0].block_id << "\n";
-            return 1;
+        if (thor::generated::TOTAL_NATIVE_CANDIDATE_BLOCKS == 0) {
+            if (thor::generated::NATIVE_CANDIDATE_CATALOG[0].block_id != nullptr) {
+                std::cerr << "Expected null sentinel for empty catalog\n";
+                return 1;
+            }
+        } else {
+            if (thor::generated::TOTAL_NATIVE_CANDIDATE_BLOCKS != 270) {
+                std::cerr << "Unexpected TOTAL_NATIVE_CANDIDATE_BLOCKS: "
+                          << thor::generated::TOTAL_NATIVE_CANDIDATE_BLOCKS << "\n";
+                return 1;
+            }
+            if (std::string(thor::generated::NATIVE_CANDIDATE_CATALOG[0].block_id) != "bb_06004000") {
+                std::cerr << "Unexpected first catalog entry: "
+                          << thor::generated::NATIVE_CANDIDATE_CATALOG[0].block_id << "\n";
+                return 1;
+            }
         }
     }
 

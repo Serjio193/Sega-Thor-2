@@ -1,0 +1,293 @@
+#pragma once
+/**
+ * @file oth2_native_game_p121_3.hpp
+ * @brief Direct-call native overrides for Batch P121 Packet 3 (`0x0602FC64`, `0x06041F38`, `0x06079E8C`).
+ *
+ * Scope: Master SH-2, patched NTSC `thor2_ntsc_patched_fe11d2fb` (`0TH2.BIN`).
+ * Covers: `0x0602FC64`, `0x06041F38`, `0x06079E8C`.
+ */
+
+#include <cstdint>
+
+#include "oth2_native_call_helper.hpp"
+#include "thor/game/p121_0th2_3.hpp"
+
+namespace thor::probe {
+
+/// @brief Native override for `0x0602FC64`.
+/// @details
+/// Saves `r14`, `r13`, `r12`, `pr`, computes `r13 = r4 + 0xD4`, calls `0x0602FED8` and
+/// `0x0602FF58(r4)`. If `r0 == 0`, decrements `*(int16_t*)(r14 + 0x80)` and, when it
+/// reaches `0`, calls `0x06009F44` to re-arm the timer/direction and tail-calls `0x0601980E`.
+inline void native_0602FC64(SH2Context& c) {
+    using namespace thor::game;
+
+    c.r[15] -= 4u;
+    st32(c.r[15], c.r[14]);
+    c.r[14] = c.r[4];
+    c.r[15] -= 4u;
+    st32(c.r[15], c.r[13]);
+    c.r[15] -= 4u;
+    st32(c.r[15], c.r[12]);
+    c.r[15] -= 4u;
+    st32(c.r[15], c.pr);
+
+    c.r[13] = P121_3_2FC64_STATE_OFF;
+    c.r[13] += c.r[14]; // Delay slot of bsr 0x0602FED8
+    SH2_POLL(c);
+    native_jsr(c, 0x0602FC74u, P121_3_SUB_0602FED8_ADDR);
+
+    c.r[4] = c.r[14]; // Delay slot of bsr 0x0602FF58
+    SH2_POLL(c);
+    native_jsr(c, 0x0602FC78u, P121_3_SUB_0602FF58_ADDR);
+
+    c.t = p121_3_is_zero(c.r[0]) ? 1u : 0u;
+    if (c.t != 0u) {
+        c.r[0] = P121_3_2FC64_TIMER_OFF;
+        c.r[3] = p121_3_exts_w(ld16(c.r[0] + c.r[14]));
+        c.r[3] -= 1u;
+        st16(c.r[0] + c.r[14], static_cast<uint16_t>(c.r[3]));
+        c.r[3] = p121_3_exts_w(c.r[3]);
+        c.t = p121_3_is_zero(c.r[3]) ? 1u : 0u;
+        if (c.t != 0u) {
+            c.r[12] = P121_3_SUB_06009F44_ADDR;
+            {
+                const uint32_t target = c.r[12];
+                SH2_POLL(c);
+                native_jsr(c, 0x0602FC90u, target);
+            }
+            c.r[1] = P121_3_2FC64_TIMER_OFF;
+            c.r[3] = 1u;
+            c.r[0] &= P121_3_2FC64_RAND_MASK_63;
+            c.r[0] += P121_3_2FC64_TIMER_BASE;
+            c.r[1] += c.r[14];
+            c.r[2] = 2u;
+            st16(c.r[1], static_cast<uint16_t>(c.r[0]));
+            c.r[0] = P121_3_2FC64_FLAG7E_OFF;
+            st16(c.r[0] + c.r[14], static_cast<uint16_t>(c.r[3]));
+            c.r[0] = P121_3_2FC64_MODE4C_OFF;
+            st16(c.r[0] + c.r[14], static_cast<uint16_t>(c.r[2]));
+
+            for (;;) {
+                const uint32_t target = c.r[12];
+                SH2_POLL(c);
+                native_jsr(c, 0x0602FCAAu, target);
+                c.r[0] &= P121_3_2FC64_DIR_MASK_3;
+                c.r[1] = P121_3_2FC64_DIR5C_OFF;
+                c.r[1] += c.r[14];
+                st8(c.r[1], static_cast<uint8_t>(c.r[0]));
+                c.r[3] = P121_3_2FC64_DIR5C_OFF;
+                c.r[0] = p121_3_exts_b(ld8(c.r[13] + 12u));
+                c.r[3] += c.r[14];
+                c.r[3] = p121_3_exts_b(ld8(c.r[3]));
+                c.t = (c.r[0] == c.r[3]) ? 1u : 0u;
+                if (c.t != 0u) {
+                    SH2_POLL(c);
+                    continue;
+                }
+                break;
+            }
+
+            c.r[0] = P121_3_2FC64_MINUS_1;
+            c.r[3] = P121_3_SUB_0601980E_ADDR;
+            c.r[4] = c.r[14];
+            st8(c.r[13] + 12u, static_cast<uint8_t>(c.r[0]));
+            c.r[5] = ld32(c.r[13]);
+            c.pr = ld32(c.r[15]);
+            c.r[15] += 4u;
+            c.r[12] = ld32(c.r[15]);
+            c.r[15] += 4u;
+            c.r[13] = ld32(c.r[15]);
+            c.r[15] += 4u;
+            const uint32_t target = c.r[3];
+            c.r[14] = ld32(c.r[15]); // Delay slot of jmp @r3
+            c.r[15] += 4u;
+            native_tail_jmp(c, target);
+            return;
+        }
+    }
+
+    c.pr = ld32(c.r[15]);
+    c.r[15] += 4u;
+    c.r[12] = ld32(c.r[15]);
+    c.r[15] += 4u;
+    c.r[13] = ld32(c.r[15]);
+    c.r[15] += 4u;
+    c.r[14] = ld32(c.r[15]); // Delay slot of rts
+    c.r[15] += 4u;
+    c.pc = c.pr;
+}
+
+/// @brief Native override for `0x06041F38`.
+/// @details
+/// Saves `r14` and `pr`, sets `r14 = r4`, reads `*(int16_t*)(r14 + 0x52) >> 2` and
+/// dispatches via `braf` table at `0x06041F5C` (`0x06041F74`, `0x06041F8A`, `0x06041FB2`).
+inline void native_06041F38(SH2Context& c) {
+    using namespace thor::game;
+
+    c.r[15] -= 4u;
+    st32(c.r[15], c.r[14]);
+    c.r[0] = P121_3_41F38_ACTION_OFF;
+    c.r[15] -= 4u;
+    st32(c.r[15], c.pr);
+    c.r[14] = c.r[4];
+    c.r[0] = p121_3_exts_w(ld16(c.r[0] + c.r[14]));
+    c.r[4] = P121_3_41F38_FLAG_BIT4;
+    c.r[0] = p121_3_shar(c.r[0], c.t);
+    c.r[0] = p121_3_shar(c.r[0], c.t);
+    c.r[1] = P121_3_41F38_MAX_CASES;
+    c.t = p121_3_is_hs(c.r[0], c.r[1]) ? 1u : 0u;
+    if (c.t == 0u) {
+        c.r[0] = p121_3_shll(c.r[0], c.t);
+        c.r[1] = c.r[0];
+        c.r[0] = P121_3_41F38_JUMPTABLE_BASE;
+        c.r[0] = p121_3_exts_w(ld16(c.r[0] + c.r[1]));
+        const uint32_t target = P121_3_41F38_BRAF_BASE + c.r[0];
+        switch (target) {
+            case P121_3_41F38_CASE_06041F74: {
+                c.r[2] = ld32(c.r[14] + 56u);
+                c.r[0] = 64u;
+                c.r[3] = ld32(c.r[0] + c.r[14]);
+                c.r[0] = 68u;
+                c.r[2] += c.r[3];
+                st32(c.r[14] + 56u, c.r[2]);
+                c.r[3] = ld32(c.r[0] + c.r[14]);
+                c.r[1] = ld32(c.r[14] + 60u);
+                c.r[1] += c.r[3];
+                st32(c.r[14] + 60u, c.r[1]);
+                break;
+            }
+            case P121_3_41F38_CASE_06041F8A: {
+                c.r[0] = p121_3_exts_b(ld8(c.r[14] + 5u));
+                c.t = p121_3_is_tst_zero(c.r[0], c.r[4]) ? 1u : 0u;
+                if (c.t != 0u) {
+                    break;
+                }
+                c.r[0] = p121_3_exts_w(ld16(c.r[14] + 12u));
+                c.t = p121_3_is_zero(c.r[0]) ? 1u : 0u;
+                if (c.t == 0u) {
+                    break;
+                }
+                c.r[3] = P121_3_41F38_BIT_29;
+                c.r[0] = P121_3_41F38_FLAGS_BC_OFF;
+                c.r[5] = ld32(c.r[0] + c.r[14]);
+                c.t = p121_3_is_tst_zero(c.r[5], c.r[3]) ? 1u : 0u;
+                const bool is_bit_clear = (c.t != 0u);
+                c.r[6] = 30u; // Delay slot of bt/s 0x06041FA6
+                c.r[5] = is_bit_clear ? 84u : 25u;
+                c.pr = ld32(c.r[15]);
+                c.r[15] += 4u;
+                c.r[4] = c.r[14];
+                c.r[2] = P121_3_SUB_06013924_ADDR;
+                const uint32_t jmp_target = c.r[2];
+                c.r[14] = ld32(c.r[15]); // Delay slot of jmp @r2
+                c.r[15] += 4u;
+                native_tail_jmp(c, jmp_target);
+                return;
+            }
+            case P121_3_41F38_CASE_06041FB2: {
+                c.r[0] = p121_3_exts_b(ld8(c.r[14] + 5u));
+                c.t = p121_3_is_tst_zero(c.r[0], c.r[4]) ? 1u : 0u;
+                if (c.t != 0u) {
+                    break;
+                }
+                c.r[4] = c.r[14]; // Delay slot of bsr 0x06041E74
+                SH2_POLL(c);
+                native_jsr(c, 0x06041FBCu, P121_3_SUB_06041E74_ADDR);
+                c.t = p121_3_is_zero(c.r[0]) ? 1u : 0u;
+                break;
+            }
+            default:
+                sh2_call(c, target);
+                return;
+        }
+    }
+
+    c.pr = ld32(c.r[15]);
+    c.r[15] += 4u;
+    c.r[14] = ld32(c.r[15]); // Delay slot of rts
+    c.r[15] += 4u;
+    c.pc = c.pr;
+}
+
+/// @brief Native override for `0x06079E8C`.
+/// @details
+/// Saves `r14`, `r13`, `pr` and allocates a 16-byte frame for byte arguments `r4..r7`.
+/// Checks lock `*0x06088520`; if busy returns `1`. Otherwise sets lock to `1`, calls
+/// `0x0607A70A`, and if `(r0 & 0xFF) != 0` writes the 4 byte args and `0x100` header
+/// into `*0x06088544`, clears the lock, and returns `0` (else clears lock and returns `1`).
+inline void native_06079E8C(SH2Context& c) {
+    using namespace thor::game;
+
+    c.r[15] -= 4u;
+    st32(c.r[15], c.r[14]);
+    c.r[0] = c.r[4];
+    c.r[15] -= 4u;
+    st32(c.r[15], c.r[13]);
+    c.r[15] -= 4u;
+    st32(c.r[15], c.pr);
+    c.r[15] -= P121_3_79E8C_FRAME_SIZE_16;
+    c.r[13] = P121_3_79E8C_LOCK_ADDR;
+    st8(c.r[15] + 12u, static_cast<uint8_t>(c.r[0]));
+    c.r[0] = c.r[6];
+    st8(c.r[15], static_cast<uint8_t>(c.r[5]));
+    st8(c.r[15] + 4u, static_cast<uint8_t>(c.r[0]));
+    c.r[0] = c.r[7];
+    st8(c.r[15] + 8u, static_cast<uint8_t>(c.r[0]));
+
+    c.r[0] = ld32(c.r[13]);
+    c.t = p121_3_is_zero(c.r[0]) ? 1u : 0u;
+    const bool lock_free = (c.t != 0u);
+    c.r[14] = 0u; // Delay slot of bt/s 0x06079EBC
+    if (!lock_free) {
+        c.r[0] = 1u;
+    } else {
+        c.r[3] = 1u;
+        st32(c.r[13], c.r[3]);
+        SH2_POLL(c);
+        native_jsr(c, 0x06079EC4u, P121_3_SUB_0607A70A_ADDR);
+        c.r[0] &= 0xFFu;
+        c.t = p121_3_is_zero(c.r[0]) ? 1u : 0u;
+        if (c.t != 0u) {
+            st32(c.r[13], c.r[14]);
+            c.r[0] = 1u;
+        } else {
+            c.r[4] = P121_3_79E8C_BUF_PTR_ADDR;
+            c.r[3] = ld32(c.r[4]);
+            c.r[3] += 2u;
+            c.r[0] = p121_3_exts_b(ld8(c.r[15] + 12u));
+            c.r[2] = c.r[0];
+            st8(c.r[3], static_cast<uint8_t>(c.r[2]));
+            c.r[3] = ld32(c.r[4]);
+            c.r[3] += 3u;
+            c.r[2] = p121_3_exts_b(ld8(c.r[15]));
+            st8(c.r[3], static_cast<uint8_t>(c.r[2]));
+            c.r[3] = ld32(c.r[4]);
+            c.r[3] += 4u;
+            c.r[0] = p121_3_exts_b(ld8(c.r[15] + 4u));
+            c.r[2] = c.r[0];
+            st8(c.r[3], static_cast<uint8_t>(c.r[2]));
+            c.r[3] = ld32(c.r[4]);
+            c.r[3] += 5u;
+            c.r[0] = p121_3_exts_b(ld8(c.r[15] + 8u));
+            c.r[2] = c.r[0];
+            st8(c.r[3], static_cast<uint8_t>(c.r[2]));
+            c.r[3] = ld32(c.r[4]);
+            c.r[2] = P121_3_79E8C_CMD_HEADER;
+            st16(c.r[3], static_cast<uint16_t>(c.r[2]));
+            st32(c.r[13], c.r[14]);
+            c.r[0] = 0u;
+        }
+    }
+
+    c.r[15] += P121_3_79E8C_FRAME_SIZE_16;
+    c.pr = ld32(c.r[15]);
+    c.r[15] += 4u;
+    c.r[13] = ld32(c.r[15]);
+    c.r[15] += 4u;
+    c.r[14] = ld32(c.r[15]); // Delay slot of rts
+    c.r[15] += 4u;
+    c.pc = c.pr;
+}
+
+} // namespace thor::probe

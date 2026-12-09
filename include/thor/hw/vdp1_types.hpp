@@ -64,6 +64,8 @@ struct Vdp1Command {
     uint16_t char_height = 0;
     Vdp1Vertex vertices[4]{};
     uint32_t gouraud_address = 0;
+    bool h_flip = false; // CMDCTRL bit 4: horizontal character flip
+    bool v_flip = false; // CMDCTRL bit 5: vertical character flip
     bool is_end = false;
 };
 

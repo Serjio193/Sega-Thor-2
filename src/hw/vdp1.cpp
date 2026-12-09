@@ -85,6 +85,8 @@ Vdp1Command Vdp1Engine::parse_command(
     const uint16_t cmdsize = read_u16_be(p + 10);
 
     cmd.is_end = (cmdctrl & 0x8000u) != 0;
+    cmd.h_flip = (cmdctrl & 0x0010u) != 0;
+    cmd.v_flip = (cmdctrl & 0x0020u) != 0;
     const uint8_t raw_type = static_cast<uint8_t>(cmdctrl & 0x000Fu);
     switch (raw_type) {
     case 0x0: cmd.command_type = Vdp1CommandType::NORMAL_SPRITE; break;
@@ -111,11 +113,11 @@ Vdp1Command Vdp1Engine::parse_command(
 
     cmd.next_link_offset = static_cast<uint32_t>((cmdlink << 3) & (VDP1_VRAM_SIZE - 1));
 
+    cmd.draw_mode.color_calculation = static_cast<uint8_t>(cmdpmod & 0x07u);
+    cmd.draw_mode.gouraud_shading = (cmdpmod & 0x0004u) != 0;
+    cmd.draw_mode.transparent_disable = (cmdpmod & 0x0040u) != 0;
     cmd.draw_mode.end_code_disable = (cmdpmod & 0x0080u) != 0;
-    cmd.draw_mode.transparent_disable = (cmdpmod & 0x0100u) != 0;
-    cmd.draw_mode.gouraud_shading = (cmdpmod & 0x0400u) != 0;
-    cmd.draw_mode.mesh = (cmdpmod & 0x0001u) != 0;
-    cmd.draw_mode.color_calculation = static_cast<uint8_t>((cmdpmod >> 6) & 0x07u);
+    cmd.draw_mode.mesh = (cmdpmod & 0x0100u) != 0;
 
     const uint8_t raw_col_mode = static_cast<uint8_t>((cmdpmod >> 3) & 0x07u);
     switch (raw_col_mode) {

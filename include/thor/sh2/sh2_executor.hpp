@@ -32,6 +32,12 @@ struct StepResult {
     Sh2CpuState& state,
     ISh2Memory& mem) noexcept;
 
+/// Executes remaining extended SH-2 arithmetic, GBR, MAC, and system instructions.
+[[nodiscard]] ExecutionResult execute_sh2_instruction_ext2(
+    const Sh2Instruction& instr,
+    Sh2CpuState& state,
+    ISh2Memory& mem) noexcept;
+
 /// Fetches, decodes, and executes the instruction at state.pc.
 [[nodiscard]] StepResult step_sh2(
     Sh2CpuState& state,

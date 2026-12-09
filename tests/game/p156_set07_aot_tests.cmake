@@ -1,0 +1,6 @@
+set(P156_SET07_TESTS test_p156_set07_1)
+foreach(test_name IN LISTS P156_SET07_TESTS)
+    add_executable(${test_name} ${test_name}.cpp)
+    target_link_libraries(${test_name} PRIVATE thor_game)
+    add_test(NAME ${test_name} COMMAND ${test_name})
+endforeach()

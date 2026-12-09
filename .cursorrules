@@ -1,0 +1,12 @@
+Read AGENTS.md and pipeline/README.md first.
+When the user says "продолжай", "продолжай работу", or "continue":
+1. Pick a unique session agent ID: cursor_<4hex>.
+2. Run the infinite loop in pipeline/README.md:
+   python pipeline/tools/task_queue.py claim AUTO --agent <YOUR_AGENT_ID>
+3. For TRANSLATE tasks, run:
+   python pipeline/tools/verify_block.py <function> --sheet
+   Write pipeline/artifacts/translate/<function>/native.cpp implementing all bb_XXXXXXXX basic blocks, then run:
+   python pipeline/tools/verify_block.py <function>
+4. Submit with:
+   python pipeline/tools/task_queue.py submit <task_id> --agent <YOUR_AGENT_ID> --verified
+5. Never design new frameworks, never ask "what next?", and never stop until claim AUTO returns NO_TASKS_AVAILABLE.

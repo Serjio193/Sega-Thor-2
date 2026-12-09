@@ -6,16 +6,15 @@ This repository contains only legal-safe source, tooling, configuration, documen
 
 ## Current status
 
-**T2-M0 — Canonical Disc + Executable/Module Census: COMPLETE**
+**Active path: direct SH-2 to C++ AOT, verified on Windows first.** A synthetic Saturnkit build has passed its upstream vectors. Independent comparison and the PC runtime milestone remain open. [Current task](TASK.md) · [ADR D-021](docs/DECISIONS.md)
 
-Confirmed substrate revision: `thor2_ntsc_patched_fe11d2fb`.
+## Autonomous Recompilation Conveyor ("продолжай работу")
 
-**Next queued experiment:** `T2-M1 — SaturnAutoRE dynamic-oracle validation` (`PROPOSED`).
-
-No decompiler/recompiler architecture is considered final. External techniques are introduced one at a time, tested on a bounded Thor 2 slice, and retained only after evidence-backed validation.
+Start from `TASK.md`. The coordinator uses the existing [conveyor](pipeline/README.md) for active AOT packets, dispatches Gemini directly through PowerShell, independently verifies submissions and records a checkpoint before shutdown or account changes. The old ASM-first backlog remains an evidence archive.
 
 ## Start here
 
+- `pipeline/README.md` — **autonomous multi-agent recompilation conveyor loop (start here on "продолжай работу")**
 - `AGENTS.md` — mandatory project rules
 - `docs/PROJECT_STATE.md` — current verified state
 - `docs/PIPELINE_VALIDATION_PLAN.md` — sequential experiment plan

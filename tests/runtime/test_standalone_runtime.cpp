@@ -1,4 +1,5 @@
 #include "thor/runtime/standalone_runtime.hpp"
+#include "thor/runtime/standalone_frame_cadence.hpp"
 #include "tests/sh2/test_framework.hpp"
 
 #include <iostream>
@@ -245,6 +246,229 @@ static void test_scalable_pc_gating() {
     THOR_ASSERT(dispatcher.is_pc_enabled(0x06004280u));
 }
 
+static void test_poll_vblank_cadence_and_root_budget_with_irq() {
+    thor::runtime::StandaloneRuntime rt;
+    rt.boot();
+
+    // Register a synthetic VBlank-Out SH-2 handler at 0x06006000:
+    // increments 0x06086500 (int32), executes RTS; NOP.
+    // D102 (MOV.L @(8,PC),R1 -> 0x06086500), 6212 (MOV.L @R1,R2), 7201 (ADD #1,R2),
+    // 2122 (MOV.L R2,@R1), 000B (RTS), 0009 (NOP), literal 0x06086500 @ 0x0600600C.
+    rt.write16(0x06006000u, 0xD102u);
+    rt.write16(0x06006002u, 0x6212u);
+    rt.write16(0x06006004u, 0x7201u);
+    rt.write16(0x06006006u, 0x2122u);
+    rt.write16(0x06006008u, 0x000Bu);
+    rt.write16(0x0600600Au, 0x0009u);
+    rt.write32(0x0600600Cu, 0x06086500u);
+
+    // Wire VBlank-Out (0x41) via seeded *0x06000300 and unmask SCU via *0x06000320.
+    rt.master_cpu().pc = rt.read32(0x06000300u);
+    rt.master_cpu().pr = 0x06005000u;
+    rt.master_cpu().r[4] = 0x41u;
+    rt.master_cpu().r[5] = 0x06006000u;
+    THOR_ASSERT(rt.step());
+
+    rt.master_cpu().pc = rt.read32(0x06000320u);
+    rt.master_cpu().pr = 0x06005000u;
+    rt.master_cpu().r[4] = 0u;
+    THOR_ASSERT(rt.step());
+
+    // Execute a fallback tight loop (BRA -2; NOP) and verify run_frame fires VBlank-Out cleanly.
+    rt.write16(0x06005000u, 0xAFFEu);
+    rt.write16(0x06005002u, 0x0009u);
+    rt.master_cpu().pc = 0x06005000u;
+    rt.run_frame();
+    THOR_ASSERT(rt.bios_state().vblank_out_fires == 1u);
+    THOR_ASSERT(rt.read32(0x06086500u) == 1u);
+    THOR_ASSERT(rt.metrics().total_cycles >= 40000u);
+}
+
+static void test_scu_dma_vdp1_vdp2_and_irq_handler() {
+    thor::runtime::StandaloneRuntime rt;
+    rt.boot();
+
+    // Seed TVMD=0x8011 and verify VDP2 VRAM DMA to 0x05E00000 does not clobber TVMD alias.
+    rt.write16(0x25F80000u, 0x8011u);
+    rt.write32(0x06040000u, 0x12345678u);
+    rt.write32(0x06040004u, 0x9ABCDEF0u);
+
+    // Wire DMA ch0 end IRQ (0x4B) to a small guest incrementer at 0x06006020 -> 0x06086504.
+    rt.write16(0x06006020u, 0xD102u); // MOV.L @(8,PC),R1 -> 0x06086504
+    rt.write16(0x06006022u, 0x6212u); // MOV.L @R1,R2
+    rt.write16(0x06006024u, 0x7201u); // ADD #1,R2
+    rt.write16(0x06006026u, 0x2122u); // MOV.L R2,@R1
+    rt.write16(0x06006028u, 0x000Bu); // RTS
+    rt.write16(0x0600602Au, 0x0009u); // NOP
+    rt.write32(0x0600602Cu, 0x06086504u);
+
+    rt.master_cpu().pc = rt.read32(0x06000300u);
+    rt.master_cpu().pr = 0x06005000u;
+    rt.master_cpu().r[4] = 0x4Bu;
+    rt.master_cpu().r[5] = 0x06006020u;
+    THOR_ASSERT(rt.step());
+
+    // SCU DMA ch0 -> VDP1 VRAM (0x05C00000, 8 bytes) with SR=0 allowing ch0 IRQ.
+    rt.master_cpu().sr = 0x00000000u;
+    rt.write32(0x05FE0000u, 0x06040000u);
+    rt.write32(0x05FE0004u, 0x05C00000u);
+    rt.write32(0x05FE0008u, 8u);
+    rt.write32(0x05FE0010u, 0x101u);
+    THOR_ASSERT((rt.read32(0x05FE0010u) & 1u) == 0u);
+    THOR_ASSERT(rt.bios_state().scu_dma_xfers == 1u);
+    THOR_ASSERT(rt.native_system().read_mmio_u32(0x25C00000u) == 0x12345678u);
+    THOR_ASSERT(rt.native_system().read_mmio_u32(0x25C00004u) == 0x9ABCDEF0u);
+
+    // SCU DMA ch1 -> VDP2 VRAM (0x05E00000, 8 bytes); verify TVMD stays 0x8011.
+    rt.write32(0x05FE0020u, 0x06040000u);
+    rt.write32(0x05FE0024u, 0x05E00000u);
+    rt.write32(0x05FE0028u, 8u);
+    rt.write32(0x05FE0030u, 0x101u);
+    THOR_ASSERT(rt.bios_state().scu_dma_xfers == 2u);
+    THOR_ASSERT(rt.native_system().vdp2_vram()[0] == 0x12u);
+    THOR_ASSERT(rt.native_system().vdp2_vram()[7] == 0xF0u);
+    THOR_ASSERT(rt.native_system().read_mmio_u16(0x25F80000u) == 0x8011u);
+
+    // Step fallback NOP to dispatch pending ch0 DMA IRQ.
+    rt.write16(0x06005000u, 0x0009u);
+    rt.master_cpu().pc = 0x06005000u;
+    THOR_ASSERT(rt.step());
+    THOR_ASSERT(rt.read32(0x06086504u) == 1u);
+}
+
+static void test_dynamic_screen_resolution_and_pad_preservation() {
+    thor::runtime::StandaloneRuntime rt;
+    rt.boot();
+    THOR_ASSERT(!rt.host_input_polling());
+    THOR_ASSERT(rt.framebuffer().size() == 320u * 224u);
+
+    rt.write16(0x25F80000u, 0x8011u); // TVMD 352x240
+    rt.native_system().input().set_buttons(0u, thor::hw::PadButton::START);
+    rt.write16(0x06005000u, 0xAFFEu); // BRA -2; NOP
+    rt.write16(0x06005002u, 0x0009u);
+    rt.master_cpu().pc = 0x06005000u;
+
+    rt.run_frame();
+    THOR_ASSERT(rt.framebuffer().size() == 352u * 240u);
+    THOR_ASSERT(rt.native_system().input().buttons(0u) == thor::hw::PadButton::START);
+    THOR_ASSERT((rt.native_system().read_mmio_u16(0x25F80004u) & 0x0008u) == 0u);
+}
+
+static void test_sh2_cache_purge_does_not_alias_physical_bus() {
+    thor::runtime::StandaloneRuntime rt;
+    rt.boot();
+
+    // Seed physical bus targets through normal A[31:29] <= 1 accesses.
+    rt.write32(0x25E60000u, 0xCAFEBABEu);
+    rt.write32(0x25C00000u, 0x11223344u);
+    rt.write32(0x06040000u, 0x55667788u);
+    rt.write32(0x00200000u, 0x99AABBCCu);
+
+    // SH-2 cache-purge/unmapped area writes (A[31:29] >= 2) must not clobber VRAM/WRAM/MMIO.
+    rt.write32(0x45E60000u, 0u);
+    rt.write32(0x45C00000u, 0u);
+    rt.write32(0x46040000u, 0u);
+    rt.write32(0x40200000u, 0u);
+    rt.write32(0x45FE0010u, 0x101u);
+    rt.write8(0x4010001Fu, 0x10u);
+    rt.write32(0x60000000u, 0xDEAD0001u);
+
+    THOR_ASSERT(rt.read32(0x25E60000u) == 0xCAFEBABEu);
+    THOR_ASSERT(rt.read32(0x25C00000u) == 0x11223344u);
+    THOR_ASSERT(rt.read32(0x06040000u) == 0x55667788u);
+    THOR_ASSERT(rt.read32(0x00200000u) == 0x99AABBCCu);
+    THOR_ASSERT(rt.bios_state().scu_dma_xfers == 0u);
+    THOR_ASSERT(!rt.bios_state().smpc_intback_active);
+    THOR_ASSERT(rt.read32(0x45E60000u) == 0u);
+    THOR_ASSERT(rt.read32(0x46040000u) == 0u);
+}
+
+static void test_irq_unwind_resets_inside_irq_handler() {
+    thor::runtime::StandaloneRuntime rt;
+    rt.boot();
+
+    // Install VBlank-Out vector (0x41) pointing to an infinite fallback loop so IRQ hits StepBudgetExceeded.
+    rt.write16(0x06006040u, 0xAFFEu); // BRA -2
+    rt.write16(0x06006042u, 0x0009u); // NOP
+    rt.master_cpu().pc = rt.read32(0x06000300u);
+    rt.master_cpu().pr = 0x06005000u;
+    rt.master_cpu().r[4] = 0x41u;
+    rt.master_cpu().r[5] = 0x06006040u;
+    THOR_ASSERT(rt.step());
+
+    // Unmask SCU IMS via *0x06000320 so VBlank-Out fires during run_frame().
+    rt.master_cpu().pc = rt.read32(0x06000320u);
+    rt.master_cpu().pr = 0x06005000u;
+    rt.master_cpu().r[4] = 0u;
+    THOR_ASSERT(rt.step());
+
+    // Run one frame from a tight root loop with interrupts enabled; RAII IrqScope must clear inside_irq_handler.
+    rt.write16(0x06005000u, 0xAFFEu);
+    rt.write16(0x06005002u, 0x0009u);
+    rt.master_cpu().sr = 0x00000000u;
+    rt.master_cpu().pc = 0x06005000u;
+    rt.run_frame();
+    THOR_ASSERT(rt.bios_state().vblank_out_fires >= 1u);
+    THOR_ASSERT(!rt.bios_state().inside_irq_handler);
+}
+
+static void test_console_vblank_cadence_and_spin_yield() {
+    // Verify SpinWaitDetector rejects counting loops (changing R2) and yields on stable VBlank-wait loops.
+    thor::runtime::SpinWaitDetector spin;
+    thor::sh2::Sh2CpuState cpu{};
+    cpu.pc = 0x0600AB72u;
+    for (uint32_t i = 0; i < 4u; ++i) {
+        cpu.r[2] = i;
+        THOR_ASSERT(!spin.observe(0x0600AB78u, cpu, i * 4u + 4u));
+    }
+    cpu.r[2] = 99u;
+    THOR_ASSERT(!spin.observe(0x0600AB78u, cpu, 20u));
+    THOR_ASSERT(spin.observe(0x0600AB78u, cpu, 24u));
+
+    // Verify run_frame() with vblank_yield_enabled fires 1 VBlank-In + 1 VBlank-Out and yields early.
+    thor::runtime::StandaloneRuntime rt;
+    rt.boot();
+    rt.set_vblank_yield_enabled(true);
+    auto emit_inc_handler = [&](uint32_t code_addr, uint32_t counter_addr) {
+        rt.write16(code_addr + 0u, 0xD102u);
+        rt.write16(code_addr + 2u, 0x6212u);
+        rt.write16(code_addr + 4u, 0x7201u);
+        rt.write16(code_addr + 6u, 0x2122u);
+        rt.write16(code_addr + 8u, 0x000Bu);
+        rt.write16(code_addr + 10u, 0x0009u);
+        rt.write32(code_addr + 12u, counter_addr);
+    };
+    emit_inc_handler(0x06006000u, 0x06086520u);
+    emit_inc_handler(0x06006020u, 0x06086524u);
+
+    rt.master_cpu().pc = rt.read32(0x06000300u);
+    rt.master_cpu().pr = 0x06005000u;
+    rt.master_cpu().r[4] = 0x40u;
+    rt.master_cpu().r[5] = 0x06006000u;
+    THOR_ASSERT(rt.step());
+
+    rt.master_cpu().pc = rt.read32(0x06000300u);
+    rt.master_cpu().r[4] = 0x41u;
+    rt.master_cpu().r[5] = 0x06006020u;
+    THOR_ASSERT(rt.step());
+
+    rt.master_cpu().pc = rt.read32(0x06000320u);
+    rt.master_cpu().r[4] = 0u;
+    THOR_ASSERT(rt.step());
+
+    rt.write16(0x06005000u, 0xAFFEu);
+    rt.write16(0x06005002u, 0x0009u);
+    rt.master_cpu().sr = 0x00000000u;
+    rt.master_cpu().pc = 0x06005000u;
+    rt.run_frame();
+    THOR_ASSERT(rt.bios_state().vblank_in_fires == 1u);
+    THOR_ASSERT(rt.bios_state().vblank_out_fires == 1u);
+    THOR_ASSERT(rt.metrics().frames_rendered == 1u);
+    THOR_ASSERT(rt.read32(0x06086520u) == 1u);
+    THOR_ASSERT(rt.read32(0x06086524u) == 1u);
+    THOR_ASSERT(rt.metrics().total_cycles < 1000u);
+}
+
 int main() {
     std::cout << "[TEST] Running D17 Standalone Runtime test suite...\n";
     test_runtime_init();
@@ -256,6 +480,12 @@ int main() {
     test_runtime_frame_and_audio();
     test_timing_integrity_reconciliation();
     test_scalable_pc_gating();
+    test_poll_vblank_cadence_and_root_budget_with_irq();
+    test_scu_dma_vdp1_vdp2_and_irq_handler();
+    test_dynamic_screen_resolution_and_pad_preservation();
+    test_sh2_cache_purge_does_not_alias_physical_bus();
+    test_irq_unwind_resets_inside_irq_handler();
+    test_console_vblank_cadence_and_spin_yield();
     std::cout << "[TEST] D17 Standalone Runtime Tests PASSED.\n";
     return 0;
 }

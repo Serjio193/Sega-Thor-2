@@ -1,0 +1,77 @@
+{
+  "version": "4.3",
+  "milestone": "T2-ASM-12.3",
+  "theorems": [
+    {
+      "name": "CLOSED_WORLD_OVER_CONFIRMED_CODE",
+      "domain": "CONFIRMED_CODE (156,664 SH-2 bytes + 30 M68K bytes = 156,694 bytes)",
+      "verdict": "HELD_OPEN_FAIL_CLOSED",
+      "evidence": "V6.3 checkpoint explicitly suspends 20 contradicted legacy RTS (one compulsory earlier RTS chain, 19 invalid call-PC source encodings). The conservative RTS denominator is 1015, with 469 retained legacy claims and 546 open unresolved records. 65 unsupported sites remain explicitly reported and held open. Separately, 899 missing indirect transfer sites identified in transfer census reconciliation remain documented without denominator expansion. Closed-world verdicts remain open."
+    },
+    {
+      "name": "CLOSED_WORLD_OVER_CALLER_THREAT_FRONTIER",
+      "domain": "ACTIVE_CALLER_FRONTIER (103,970 bytes)",
+      "verdict": "HELD_OPEN_FAIL_CLOSED",
+      "evidence": "V6.3 checkpoint explicitly suspends 20 contradicted legacy RTS (one compulsory earlier RTS chain, 19 invalid call-PC source encodings). The conservative RTS denominator is 1015, with 469 retained legacy claims and 546 open unresolved records. 65 unsupported sites remain explicitly reported and held open. Separately, 899 missing indirect transfer sites identified in transfer census reconciliation remain documented without denominator expansion. Closed-world verdicts remain open."
+    },
+    {
+      "name": "CLOSED_WORLD_OVER_ALL_POTENTIALLY_EXECUTABLE_SH2_BYTES",
+      "domain": "ALL_POTENTIAL_SH2_BYTES (655,056 bytes)",
+      "verdict": "HELD_OPEN_FAIL_CLOSED",
+      "evidence": "V6.3 checkpoint explicitly suspends 20 contradicted legacy RTS (one compulsory earlier RTS chain, 19 invalid call-PC source encodings). The conservative RTS denominator is 1015, with 469 retained legacy claims and 546 open unresolved records. 65 unsupported sites remain explicitly reported and held open. Separately, 899 missing indirect transfer sites identified in transfer census reconciliation remain documented without denominator expansion. Closed-world verdicts remain open."
+    }
+  ],
+  "metrics": {
+    "total_control_transfer_sites": 12378,
+    "confirmed_code_bytes": 156694,
+    "sh2_confirmed_code_bytes": 156664,
+    "m68k_confirmed_code_bytes": 30,
+    "caller_threat_frontier_bytes": 103970,
+    "reachability_excluded_unknown_bytes": 394422,
+    "all_potential_sh2_bytes": 655056,
+    "canonical_indirect_call_jump_sites": 1588,
+    "canonical_indirect_call_jump_resolved": 1588,
+    "canonical_indirect_call_jump_unresolved": 0,
+    "physical_rts_opcode_sites": 1017,
+    "proven_unreachable_dead_rts": 2,
+    "active_normal_rts": 929,
+    "unresolved_reachability_rts": 86,
+    "conservative_active_rts_denominator": 1015,
+    "resolved_rts_sites": 469,
+    "unresolved_rts_sites": 546,
+    "unresolved_breakdown": {
+      "UNRESOLVED_CALLER_DOMAIN": 304,
+      "UNRESOLVED_EXTERNAL_ENTRY": 45,
+      "UNRESOLVED_LEGACY_CONTRADICTED_BAD_SOURCE_PC": 19,
+      "UNRESOLVED_LEGACY_CONTRADICTED_EARLIER_RTS_CHAIN": 1,
+      "UNRESOLVED_PR_PATH": 73,
+      "UNRESOLVED_REACHABILITY": 86,
+      "UNRESOLVED_SECONDARY_REVALIDATION_CONTRADICTED": 3,
+      "UNRESOLVED_SECONDARY_REVALIDATION_UNSUPPORTED": 15
+    },
+    "canonical_indirect_universe_denominator": 2603,
+    "canonical_indirect_universe_resolved": 2057,
+    "canonical_indirect_universe_unresolved": 546,
+    "canonical_indirect_resolution_ratio": 0.790242028428736,
+    "exception_return_rte_sites_in_confirmed_code": 0,
+    "exception_return_trapa_sites_in_confirmed_code": 0
+  },
+  "supersedes": {
+    "path": "workstreams/T2-ASM-12-3/closed_world_control_flow_v4_2.json",
+    "sha256": "2e372628ff69b64ccf20084582920cce67f70d46c646df19c29d16d7192ef5b4"
+  },
+  "active_rts_certificate": {
+    "path": "workstreams/T2-ASM-12-3/rts_completeness_v6_3.json",
+    "version": "6.3",
+    "sha256": "a4ff70152e0c996e64526f0eb98d668ef8dbefe60bfccda0f94e37aff6e459d1"
+  },
+  "evidence_scope": {
+    "explicit_contradicted_legacy_suspensions": 20,
+    "contradicted_earlier_rts_chains": 1,
+    "contradicted_bad_source_pc_rows": 19,
+    "unsupported_retained_claims_reported": 65,
+    "retained_legacy_rts_certification_claims": 469,
+    "retained_indirect_call_jump_claims": 1588,
+    "retained_claims_independently_revalidated_by_this_tranche": false
+  }
+}

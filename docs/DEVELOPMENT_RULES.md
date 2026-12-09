@@ -33,6 +33,15 @@ This document adapts the general development discipline from `Serjio193/Sega-Tho
 - Hardware constants retain documented Saturn addresses/bit meanings where useful.
 - Toolchain/library matches do not automatically justify gameplay-semantic names.
 
+## Code commenting (mandatory for AI recompilation)
+
+All human-maintained source and header files must be documented in **English** so downstream AI recompilation agents can reason about hardware contracts and recovered semantics without guessing:
+
+- **File / class header:** state the module's responsibility, target subsystem/CPU, and portability boundary.
+- **Public APIs & structs:** give every public class, struct, enum, and function a concise English `///` docstring describing its purpose, parameters, units, and hardware/memory side effects.
+- **Hardware & non-obvious logic:** comment Saturn MMIO addresses, register bitfields, endianness/sign-extension rules, timing/IRQ dependencies, and non-obvious invariants inline.
+- **Line-limit discipline:** keep comments concise and high-signal so files remain within the 500-line limit.
+
 ## Reverse-engineering discipline
 
 For translated/recovered objects, record as applicable:

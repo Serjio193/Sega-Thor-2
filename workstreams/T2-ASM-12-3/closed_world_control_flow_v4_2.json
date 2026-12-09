@@ -1,0 +1,74 @@
+{
+  "version": "4.2",
+  "milestone": "T2-ASM-12.3",
+  "theorems": [
+    {
+      "name": "CLOSED_WORLD_OVER_CONFIRMED_CODE",
+      "domain": "CONFIRMED_CODE (156,664 SH-2 bytes + 30 M68K bytes = 156,694 bytes)",
+      "verdict": "HELD_OPEN_FAIL_CLOSED",
+      "evidence": "V6.2 explicitly suspends 18 secondary certifications after independent review. The conservative RTS denominator is 1015, with 489 retained legacy claims and 526 unresolved records. Incoming-domain and PR path proofs remain open. Historical CFG, call/jump and exclusion claims are preserved by the V4.1 source hash and were not independently re-proven in this tranche."
+    },
+    {
+      "name": "CLOSED_WORLD_OVER_CALLER_THREAT_FRONTIER",
+      "domain": "ACTIVE_CALLER_FRONTIER (103,970 bytes)",
+      "verdict": "HELD_OPEN_FAIL_CLOSED",
+      "evidence": "V6.2 explicitly suspends 18 secondary certifications after independent review. The conservative RTS denominator is 1015, with 489 retained legacy claims and 526 unresolved records. Incoming-domain and PR path proofs remain open. Historical CFG, call/jump and exclusion claims are preserved by the V4.1 source hash and were not independently re-proven in this tranche."
+    },
+    {
+      "name": "CLOSED_WORLD_OVER_ALL_POTENTIALLY_EXECUTABLE_SH2_BYTES",
+      "domain": "ALL_POTENTIAL_SH2_BYTES (655,056 bytes)",
+      "verdict": "HELD_OPEN_FAIL_CLOSED",
+      "evidence": "V6.2 explicitly suspends 18 secondary certifications after independent review. The conservative RTS denominator is 1015, with 489 retained legacy claims and 526 unresolved records. Incoming-domain and PR path proofs remain open. Historical CFG, call/jump and exclusion claims are preserved by the V4.1 source hash and were not independently re-proven in this tranche."
+    }
+  ],
+  "metrics": {
+    "total_control_transfer_sites": 12378,
+    "confirmed_code_bytes": 156694,
+    "sh2_confirmed_code_bytes": 156664,
+    "m68k_confirmed_code_bytes": 30,
+    "caller_threat_frontier_bytes": 103970,
+    "reachability_excluded_unknown_bytes": 394422,
+    "all_potential_sh2_bytes": 655056,
+    "canonical_indirect_call_jump_sites": 1588,
+    "canonical_indirect_call_jump_resolved": 1588,
+    "canonical_indirect_call_jump_unresolved": 0,
+    "physical_rts_opcode_sites": 1017,
+    "proven_unreachable_dead_rts": 2,
+    "active_normal_rts": 929,
+    "unresolved_reachability_rts": 86,
+    "conservative_active_rts_denominator": 1015,
+    "resolved_rts_sites": 489,
+    "unresolved_rts_sites": 526,
+    "unresolved_breakdown": {
+      "UNRESOLVED_CALLER_DOMAIN": 304,
+      "UNRESOLVED_EXTERNAL_ENTRY": 45,
+      "UNRESOLVED_PR_PATH": 73,
+      "UNRESOLVED_REACHABILITY": 86,
+      "UNRESOLVED_SECONDARY_REVALIDATION_CONTRADICTED": 3,
+      "UNRESOLVED_SECONDARY_REVALIDATION_UNSUPPORTED": 15
+    },
+    "canonical_indirect_universe_denominator": 2603,
+    "canonical_indirect_universe_resolved": 2077,
+    "canonical_indirect_universe_unresolved": 526,
+    "canonical_indirect_resolution_ratio": 0.7979254706108336,
+    "exception_return_rte_sites_in_confirmed_code": 0,
+    "exception_return_trapa_sites_in_confirmed_code": 0
+  },
+  "supersedes": {
+    "path": "workstreams/T2-ASM-12-3/closed_world_control_flow_v4_1.json",
+    "sha256": "99153a14bd26dc3a99d2e95e2068a634ffc44423e0c437773937239d0c1ac1b4"
+  },
+  "active_rts_certificate": {
+    "path": "workstreams/T2-ASM-12-3/rts_completeness_v6_2.json",
+    "version": "6.2",
+    "sha256": "a9d2e1407a5ff8a08945acb8693f2ae401ef0492c344d54348144319957fe226"
+  },
+  "evidence_scope": {
+    "explicit_secondary_certification_suspensions": 18,
+    "contradicted_decoded_call_chains": 3,
+    "insufficient_independent_secondary_proofs": 15,
+    "retained_legacy_rts_certification_claims": 489,
+    "retained_indirect_call_jump_claims": 1588,
+    "retained_claims_independently_revalidated_by_this_tranche": false
+  }
+}

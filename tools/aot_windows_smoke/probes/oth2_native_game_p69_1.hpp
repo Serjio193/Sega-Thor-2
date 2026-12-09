@@ -1,0 +1,223 @@
+#pragma once
+/**
+ * @file oth2_native_game_p69_1.hpp
+ * @brief Direct-call native overrides for P69 game functions (5 wired funcs).
+ *
+ * Scope: Master SH-2, patched NTSC `thor2_ntsc_patched_fe11d2fb` (`0TH2.BIN`).
+ * Covers: `0x0600B22C`, `0x06044D0A`, `0x060731EE`, `0x0607CE1C`, `0x0607DA62`.
+ * Excluded: `0x002F9506` (misclassified data table with illegal `bsrf r0` delay slots).
+ */
+
+#include <cstdint>
+
+#include "oth2_native_call_helper.hpp"
+#include "thor/game/p69_0th2_1.hpp"
+
+namespace thor::probe {
+
+/// @brief Native override for `0x0600B22C` (8-entry animation sequence step).
+inline void p69_1_f_0600B22C(SH2Context& c) {
+    uint32_t entry = thor::game::P69_1_ARR_06091746;
+    for (int32_t i = 0; i < 8; ++i) {
+        // Original unrolls 4 entries per outer iteration (1 backward branch at i==4).
+        if (i == 4) {
+            SH2_POLL(c);
+        }
+        const int16_t id = static_cast<int16_t>(ld16(entry));
+        if (id != 0) {
+            const int8_t timer = static_cast<int8_t>(static_cast<int8_t>(ld8(entry + 10u)) - 1);
+            st8(entry + 10u, static_cast<uint8_t>(timer));
+            if (timer == 0) {
+                const int8_t idx = static_cast<int8_t>(static_cast<int8_t>(ld8(entry + 11u)) + 2);
+                st8(entry + 11u, static_cast<uint8_t>(idx));
+                const int32_t seq_idx = static_cast<int16_t>(ld16(entry)) - 1;
+                const uint32_t seq_ptr = ld32(
+                    thor::game::P69_1_TBL_06082E2C + static_cast<uint32_t>(seq_idx << 2));
+                const uint32_t seq_off = static_cast<uint32_t>(static_cast<int32_t>(idx));
+                const uint8_t val = ld8(seq_ptr + seq_off);
+                st16(entry + 8u, static_cast<uint16_t>(val));
+                if (val == thor::game::P69_1_ANIM_SEQ_END) {
+                    st16(entry, 0u);
+                }
+                st8(entry + 10u, ld8(seq_ptr + seq_off + 1u));
+            }
+        }
+        entry += 12u;
+    }
+}
+
+/// @brief Native override for `0x06044D0A` (actor periodic Z-flip and proximity check).
+inline void p69_1_f_06044D0A(SH2Context& c) {
+    const uint32_t obj = c.r[4];
+    const uint32_t sub = obj + thor::game::P69_1_OFF_OBJ_SUBD4;
+    const int16_t cnt = static_cast<int16_t>(ld16(sub + 8u)) + 1;
+    st16(sub + 8u, static_cast<uint16_t>(cnt));
+    if (cnt > 60) {
+        st16(sub + 8u, 0u);
+        const int16_t vz = static_cast<int16_t>(ld16(obj + thor::game::P69_1_OFF_OBJ_VEL_Z));
+        st16(obj + thor::game::P69_1_OFF_OBJ_VEL_Z, thor::game::p69_1_flip_z_dir(vz));
+    }
+
+    c.r[5] = 2u;
+    c.r[4] = obj;
+    native_jsr(c, 0x06044D48u, thor::game::P69_1_FUNC_0601A4C6);
+    const uint32_t target = c.r[0];
+    if (target != 0u) {
+        c.r[7] = static_cast<uint32_t>(static_cast<int16_t>(ld16(target + thor::game::P69_1_OFF_OBJ_POS_Y)));
+        c.r[6] = static_cast<uint32_t>(static_cast<int16_t>(ld16(target + thor::game::P69_1_OFF_OBJ_POS_X)));
+        c.r[5] = static_cast<uint32_t>(static_cast<int16_t>(ld16(obj + thor::game::P69_1_OFF_OBJ_POS_Y)));
+        c.r[4] = static_cast<uint32_t>(static_cast<int16_t>(ld16(obj + thor::game::P69_1_OFF_OBJ_POS_X)));
+        native_jsr(c, 0x06044D62u, thor::game::P69_1_FUNC_0606BEAC);
+        if (static_cast<int32_t>(c.r[0]) < 95) {
+            st16(obj + thor::game::P69_1_OFF_OBJ_WORD7E, 1u);
+            st16(obj + thor::game::P69_1_OFF_OBJ_WORD4C, 2u);
+        }
+    }
+
+    if (static_cast<int16_t>(ld16(sub + 8u)) < 40) {
+        const uint32_t v48 = ld32(obj + thor::game::P69_1_OFF_OBJ_VEL_Z);
+        const uint32_t v52 = ld32(obj + thor::game::P69_1_OFF_OBJ_VEL_Z2);
+        st32(obj + thor::game::P69_1_OFF_OBJ_VEL_Z2, v52 + v48);
+    }
+}
+
+/// @brief Native override for `0x060731EE` (aligned/unaligned chunked transfer loop).
+inline void p69_1_f_060731EE(SH2Context& c) {
+    uint32_t dst = c.r[4];
+    uint32_t arg1 = c.r[5];
+    const uint32_t arg2 = c.r[6];
+    const uint32_t arg3 = c.r[7];
+    // 5th argument resides at caller's SP+0 on entry.
+    int32_t len = static_cast<int32_t>(ld32(c.r[15]));
+
+    if ((dst & 3u) != 0u) {
+        dst = thor::game::p69_1_align_up4(dst);
+        arg1 -= 4u;
+    }
+    arg1 = thor::game::p69_1_align_down4(arg1);
+    const uint32_t arg3_div4 = static_cast<uint32_t>(static_cast<int32_t>(arg3) >> 2);
+
+    while (len > 0) {
+        const uint32_t chunk = thor::game::p69_1_clamp_chunk(static_cast<int32_t>(arg1), len);
+        if ((chunk & 3u) != 0u) {
+            c.r[7] = chunk;
+            c.r[6] = arg3;
+            c.r[5] = arg2;
+            c.r[4] = dst;
+            native_jsr(c, 0x0607324Cu, thor::game::P69_1_FUNC_0607342E);
+        } else {
+            c.r[7] = static_cast<uint32_t>(static_cast<int32_t>(chunk) >> 2);
+            c.r[6] = arg3_div4;
+            c.r[5] = arg2;
+            c.r[4] = dst;
+            native_jsr(c, 0x06073260u, thor::game::P69_1_FUNC_0607346C);
+        }
+        len -= static_cast<int32_t>(chunk);
+        if (len > 0) {
+            SH2_POLL(c);
+        }
+    }
+}
+
+/// @brief Native override for `0x0607CE1C` (stack packet builder & command sender).
+inline void p69_1_f_0607CE1C(SH2Context& c) {
+    // Allocate 28-byte guest stack frame so callees receive a valid guest ptr (sp + 20).
+    c.r[15] -= 28u;
+    const uint32_t sp = c.r[15];
+    st32(sp + 4u, c.r[4]);
+    st32(sp + 12u, c.r[5]);
+    st32(sp + 16u, c.r[6]);
+    st32(sp + 8u, c.r[7]);
+
+    const uint32_t pkt = sp + 20u;
+    c.r[4] = pkt;
+    native_jsr(c, 0x0607CE32u, thor::game::P69_1_FUNC_06081898);
+
+    st8(pkt, 4u);
+    st8(pkt + 1u, static_cast<uint8_t>(ld32(sp + 4u)));
+    st16(pkt + 2u, static_cast<uint16_t>(ld32(sp + 12u)));
+    st8(pkt + 6u, static_cast<uint8_t>(ld32(sp + 16u)));
+    st8(pkt + 7u, static_cast<uint8_t>(ld32(sp + 8u)));
+
+    uint32_t res = 0u;
+    if (thor::game::p69_1_should_delay_send(ld32(sp + 4u))) {
+        st32(sp, thor::game::P69_1_CMD_DELAY_ITERS);
+        while (static_cast<int32_t>(ld32(sp)) > 0) {
+            SH2_POLL(c);
+            st32(sp, ld32(sp) - 1u);
+        }
+        c.r[4] = 65u;
+        native_jsr(c, 0x0607CE86u, thor::game::P69_1_FUNC_06077F82);
+        c.r[5] = pkt;
+        c.r[4] = 64u;
+        native_jsr(c, 0x0607CE90u, thor::game::P69_1_FUNC_060818AE);
+        res = c.r[0];
+        if (res == 0u) {
+            native_jsr(c, 0x0607CE9Au, thor::game::P69_1_FUNC_06077F70);
+        }
+    } else {
+        c.r[5] = pkt;
+        c.r[4] = 0u;
+        native_jsr(c, 0x0607CEAAu, thor::game::P69_1_FUNC_060818AE);
+        res = c.r[0];
+    }
+
+    c.r[0] = res;
+    c.r[15] += 28u;
+}
+
+/// @brief Native override for `0x0607DA62` (sub-struct `+0x6C` state machine step).
+inline void p69_1_f_0607DA62(SH2Context& c) {
+    const uint32_t obj = c.r[4];
+    const uint32_t sub = obj + thor::game::P69_1_OFF_OBJ_SUB6C;
+    const int32_t total = static_cast<int32_t>(ld32(sub + 24u));
+    if (total <= 0) {
+        c.r[0] = 6u;
+        return;
+    }
+    if (ld32(sub + 48u) == 0u) {
+        c.r[0] = ld32(sub + 52u);
+        return;
+    }
+
+    uint32_t state = ld32(sub + 52u);
+    if (state == 0u) {
+        c.r[4] = obj;
+        native_jsr(c, 0x0607DA8Au, thor::game::P69_1_FUNC_0607DBD4);
+        if (ld32(sub + 12u) == 0u) {
+            c.r[0] = ld32(sub + 52u);
+            return;
+        }
+        st32(sub + 52u, 5u);
+        state = 5u;
+    }
+
+    if (state == 5u) {
+        c.r[6] = 0xFFFFFFFFu;
+        c.r[5] = ld32(sub + 12u);
+        c.r[4] = obj;
+        native_jsr(c, 0x0607DAA2u, thor::game::P69_1_FUNC_0607D878);
+        const uint32_t node = ld32(sub + 12u);
+        const int32_t accum = static_cast<int32_t>(ld32(sub + 28u)) + static_cast<int32_t>(ld32(node + 12u));
+        st32(sub + 28u, static_cast<uint32_t>(accum));
+        st32(sub + 12u, 0u);
+        const int32_t limit = static_cast<int32_t>(ld32(sub + 24u));
+        st32(sub + 52u, (accum >= limit) ? 6u : 0u);
+    }
+
+    c.r[0] = ld32(sub + 52u);
+}
+
+/// @brief Dispatch P69 native overrides (`3` wired functions; `0x002F9506`, `0x0600B22C`, `0x0607DA62` excluded).
+inline bool handle_p69_1_game_func(SH2Context& c, uint32_t addr) {
+    switch (addr) {
+        // case 0x0600B22Cu: p69_1_f_0600B22C(c); return true; // excluded: route11 parity
+        case 0x06044D0Au: p69_1_f_06044D0A(c); return true;
+        case 0x060731EEu: p69_1_f_060731EE(c); return true;
+        case 0x0607CE1Cu: p69_1_f_0607CE1C(c); return true;
+        // case 0x0607DA62u: p69_1_f_0607DA62(c); return true; // excluded: route11 hash
+        default: return false;
+    }
+}
+
+} // namespace thor::probe

@@ -65,6 +65,9 @@ bool validate_runtime_memory_dependency(
     }
 
     // For REGISTER_AT_EXECUTION:
+    if (dep.access_kind == thor::sh2::MemoryAccessKind::WRITE) {
+        return (start_reg == MemoryRegionClass::RAM);
+    }
     return (start_reg == MemoryRegionClass::RAM || start_reg == MemoryRegionClass::ROM);
 }
 
@@ -126,10 +129,175 @@ std::optional<BlockMemoryContract> derive_block_memory_contract(
 
         case thor::sh2::OpcodeId::MOV_REG:
         case thor::sh2::OpcodeId::BRA:
+        case thor::sh2::OpcodeId::BSR:
+        case thor::sh2::OpcodeId::BT:
+        case thor::sh2::OpcodeId::BF:
+        case thor::sh2::OpcodeId::BT_S:
+        case thor::sh2::OpcodeId::BF_S:
+        case thor::sh2::OpcodeId::JMP:
         case thor::sh2::OpcodeId::NOP:
         case thor::sh2::OpcodeId::JSR:
+        case thor::sh2::OpcodeId::ADD_REG:
+        case thor::sh2::OpcodeId::ADD_IMM:
+        case thor::sh2::OpcodeId::SUB_REG:
+        case thor::sh2::OpcodeId::MOV_IMM:
+        case thor::sh2::OpcodeId::RTS:
+        case thor::sh2::OpcodeId::TST_REG:
+        case thor::sh2::OpcodeId::TST_IMM:
+        case thor::sh2::OpcodeId::CMP_EQ_IMM:
+        case thor::sh2::OpcodeId::CMP_EQ_REG:
+        case thor::sh2::OpcodeId::CMP_PZ:
+        case thor::sh2::OpcodeId::CMP_PL:
+        case thor::sh2::OpcodeId::CMP_HS:
+        case thor::sh2::OpcodeId::CMP_GE:
+        case thor::sh2::OpcodeId::CMP_HI:
+        case thor::sh2::OpcodeId::CMP_GT:
+        case thor::sh2::OpcodeId::AND_REG:
+        case thor::sh2::OpcodeId::AND_IMM:
+        case thor::sh2::OpcodeId::OR_REG:
+        case thor::sh2::OpcodeId::XOR_REG:
+        case thor::sh2::OpcodeId::DT:
+        case thor::sh2::OpcodeId::CLRT:
+        case thor::sh2::OpcodeId::SETT:
+        case thor::sh2::OpcodeId::EXTU_B:
+        case thor::sh2::OpcodeId::EXTU_W:
+        case thor::sh2::OpcodeId::EXTS_B:
+        case thor::sh2::OpcodeId::EXTS_W:
+        case thor::sh2::OpcodeId::SHLL:
+        case thor::sh2::OpcodeId::SHLR:
+        case thor::sh2::OpcodeId::SHLL2:
+        case thor::sh2::OpcodeId::SHLR2:
+        case thor::sh2::OpcodeId::SHAR:
+        case thor::sh2::OpcodeId::STS_PR:
+        case thor::sh2::OpcodeId::LDS_PR:
             // These instructions have NO architectural data memory dependencies.
             break;
+
+        case thor::sh2::OpcodeId::MOV_B_READ_MEM:
+        case thor::sh2::OpcodeId::MOV_B_DISP_READ:
+        case thor::sh2::OpcodeId::MOV_W_DISP_READ:
+        case thor::sh2::OpcodeId::MOV_L_DISP_READ: {
+            MemoryDependencyDescriptor dep{};
+            dep.instruction_pc = ins.pc;
+            dep.access_kind = thor::sh2::MemoryAccessKind::READ;
+            if (ins.id == thor::sh2::OpcodeId::MOV_B_READ_MEM || ins.id == thor::sh2::OpcodeId::MOV_B_DISP_READ) {
+                dep.width = MemoryAccessWidth::S8;
+            } else if (ins.id == thor::sh2::OpcodeId::MOV_W_DISP_READ) {
+                dep.width = MemoryAccessWidth::S16;
+            } else {
+                dep.width = MemoryAccessWidth::U32;
+            }
+            dep.address_source = AddressSourceKind::REGISTER_AT_EXECUTION;
+            dep.source_register = ins.rm;
+            if (ins.id == thor::sh2::OpcodeId::MOV_L_DISP_READ) {
+                dep.address_offset = static_cast<int32_t>(ins.disp * 4u);
+            } else if (ins.id == thor::sh2::OpcodeId::MOV_W_DISP_READ) {
+                dep.address_offset = static_cast<int32_t>(ins.disp * 2u);
+            } else if (ins.id == thor::sh2::OpcodeId::MOV_B_DISP_READ) {
+                dep.address_offset = static_cast<int32_t>(ins.disp);
+            }
+            dep.region_class = MemoryRegionClass::RUNTIME_CLASSIFICATION_REQUIRED;
+            contract.dependencies.push_back(dep);
+            break;
+        }
+
+        case thor::sh2::OpcodeId::MOV_B_WRITE_MEM:
+        case thor::sh2::OpcodeId::MOV_W_WRITE_MEM:
+        case thor::sh2::OpcodeId::MOV_L_WRITE_MEM:
+        case thor::sh2::OpcodeId::MOV_B_DISP_WRITE:
+        case thor::sh2::OpcodeId::MOV_W_DISP_WRITE:
+        case thor::sh2::OpcodeId::MOV_L_DISP_WRITE: {
+            MemoryDependencyDescriptor dep{};
+            dep.instruction_pc = ins.pc;
+            dep.access_kind = thor::sh2::MemoryAccessKind::WRITE;
+            if (ins.id == thor::sh2::OpcodeId::MOV_B_WRITE_MEM || ins.id == thor::sh2::OpcodeId::MOV_B_DISP_WRITE) {
+                dep.width = MemoryAccessWidth::U8;
+            } else if (ins.id == thor::sh2::OpcodeId::MOV_W_WRITE_MEM || ins.id == thor::sh2::OpcodeId::MOV_W_DISP_WRITE) {
+                dep.width = MemoryAccessWidth::U16;
+            } else {
+                dep.width = MemoryAccessWidth::U32;
+            }
+            dep.address_source = AddressSourceKind::REGISTER_AT_EXECUTION;
+            dep.source_register = ins.rn;
+            if (ins.id == thor::sh2::OpcodeId::MOV_L_DISP_WRITE) {
+                dep.address_offset = static_cast<int32_t>(ins.disp * 4u);
+            } else if (ins.id == thor::sh2::OpcodeId::MOV_W_DISP_WRITE) {
+                dep.address_offset = static_cast<int32_t>(ins.disp * 2u);
+            } else if (ins.id == thor::sh2::OpcodeId::MOV_B_DISP_WRITE) {
+                dep.address_offset = static_cast<int32_t>(ins.disp);
+            }
+            dep.region_class = MemoryRegionClass::RUNTIME_CLASSIFICATION_REQUIRED;
+            contract.dependencies.push_back(dep);
+            break;
+        }
+
+        case thor::sh2::OpcodeId::STS_L_PR_PREDEC: {
+            if (ins.rn != 15) {
+                // Non-stack predecrement cases fail closed
+                return std::nullopt;
+            }
+            MemoryDependencyDescriptor dep{};
+            dep.instruction_pc = ins.pc;
+            dep.access_kind = thor::sh2::MemoryAccessKind::WRITE;
+            dep.width = MemoryAccessWidth::U32;
+            dep.address_source = AddressSourceKind::REGISTER_AT_EXECUTION;
+            dep.source_register = ins.rn;
+            dep.static_address = std::nullopt;
+            dep.region_class = MemoryRegionClass::RUNTIME_CLASSIFICATION_REQUIRED;
+            contract.dependencies.push_back(dep);
+            break;
+        }
+
+        case thor::sh2::OpcodeId::MOV_L_WRITE_PREDEC: {
+            if (ins.rn != 15) {
+                // Non-stack MOV_L_WRITE_PREDEC cases fail closed
+                return std::nullopt;
+            }
+            MemoryDependencyDescriptor dep{};
+            dep.instruction_pc = ins.pc;
+            dep.access_kind = thor::sh2::MemoryAccessKind::WRITE;
+            dep.width = MemoryAccessWidth::U32;
+            dep.address_source = AddressSourceKind::REGISTER_AT_EXECUTION;
+            dep.source_register = ins.rn;
+            dep.static_address = std::nullopt;
+            dep.region_class = MemoryRegionClass::RUNTIME_CLASSIFICATION_REQUIRED;
+            contract.dependencies.push_back(dep);
+            break;
+        }
+
+        case thor::sh2::OpcodeId::LDS_L_PR_POSTINC: {
+            if (ins.rm != 15) {
+                // Non-stack LDS.L @Rm+, PR cases fail closed
+                return std::nullopt;
+            }
+            MemoryDependencyDescriptor dep{};
+            dep.instruction_pc = ins.pc;
+            dep.access_kind = thor::sh2::MemoryAccessKind::READ;
+            dep.width = MemoryAccessWidth::U32;
+            dep.address_source = AddressSourceKind::REGISTER_AT_EXECUTION;
+            dep.source_register = ins.rm;
+            dep.static_address = std::nullopt;
+            dep.region_class = MemoryRegionClass::RUNTIME_CLASSIFICATION_REQUIRED;
+            contract.dependencies.push_back(dep);
+            break;
+        }
+
+        case thor::sh2::OpcodeId::MOV_L_READ_POSTINC: {
+            if (ins.rm != 15) {
+                // Non-stack MOV.L @Rm+, Rn cases fail closed
+                return std::nullopt;
+            }
+            MemoryDependencyDescriptor dep{};
+            dep.instruction_pc = ins.pc;
+            dep.access_kind = thor::sh2::MemoryAccessKind::READ;
+            dep.width = MemoryAccessWidth::U32;
+            dep.address_source = AddressSourceKind::REGISTER_AT_EXECUTION;
+            dep.source_register = ins.rm;
+            dep.static_address = std::nullopt;
+            dep.region_class = MemoryRegionClass::RUNTIME_CLASSIFICATION_REQUIRED;
+            contract.dependencies.push_back(dep);
+            break;
+        }
 
         default:
             // Unsupported instruction memory behavior fails closed

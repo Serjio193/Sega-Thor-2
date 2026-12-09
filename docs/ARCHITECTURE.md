@@ -2,6 +2,25 @@
 
 ## Current architectural stance
 
+The active route under [ADR D-021](DECISIONS.md) is a direct, proof-gated AOT path:
+
+```text
+Pinned input and executable identity
+  → exact SH-2 decode and scope discovery
+  → generated C++ with explicit guest state
+  → independent differential tests
+  → bounded Windows runtime scenarios
+  → expanded PC coverage and platform-specific backends
+```
+
+Preserve explicit fallback and coverage telemetry for unqualified paths. Retain the original reference and recorded comparisons. Evaluate external tools independently on small scopes before adopting them. REA is optional analysis tooling.
+
+The [ACE-100 pilot](ACE100.md) is a caller of the Windows gameplay probe. Its coordinator owns the SQLite frontier and publishes results from independent subprocesses. Native input journals can be reproduced from a pinned boot checkpoint and are the handoff to an original-game validator once its timing contract is established.
+
+## Historical ASM-first architecture (superseded where it conflicts with D-021)
+
+### Prior architectural stance
+
 The architecture is intentionally **not locked**. It evolves only through experiments in `docs/PIPELINE_VALIDATION_PLAN.md`.
 
 The currently favored target shape is:

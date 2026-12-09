@@ -1,5 +1,7 @@
 # Development Plan
 
+> The active roadmap is direct AOT under [ADR D-021](DECISIONS.md). ASM-first prerequisites and next-action wording below record the historical plan. Follow [TASK.md](../TASK.md) for current work.
+
 Status: `ADOPTED`
 
 This document defines the capability-oriented development sequence for The Story of Thor 2 native recovery. Each milestone describes what the project gains, not which external tool it imitates.

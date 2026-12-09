@@ -32,13 +32,19 @@ Sh2BasicBlock discover_basic_block(
                 block.delay_slot = slot_ins;
             }
 
-            if (ins.id == OpcodeId::BRA) {
+            if (ins.id == OpcodeId::BRA || ins.id == OpcodeId::BSR) {
                 const uint32_t target = ins.compute_branch_target();
                 block.direct_exits.push_back(target);
-                block.fallthrough = std::nullopt; // Unconditional branch has no fallthrough
+                block.fallthrough = std::nullopt; // Unconditional branch/bsr has no fallthrough
                 block.dynamic_taken_exit = target;
-            } else if (ins.id == OpcodeId::JSR) {
-                // Indirect call: direct exits empty, fallthrough nullopt, dynamic taken unresolved statically
+            } else if (ins.id == OpcodeId::BT || ins.id == OpcodeId::BF ||
+                       ins.id == OpcodeId::BT_S || ins.id == OpcodeId::BF_S) {
+                const uint32_t target = ins.compute_branch_target();
+                block.direct_exits.push_back(target);
+                block.fallthrough = curr_pc + 2u;
+                block.dynamic_taken_exit = std::nullopt;
+            } else if (ins.id == OpcodeId::JSR || ins.id == OpcodeId::JMP || ins.id == OpcodeId::RTS) {
+                // Indirect call/jump/return: direct exits empty, fallthrough nullopt, dynamic taken unresolved statically
                 block.direct_exits.clear();
                 block.fallthrough = std::nullopt;
                 block.dynamic_taken_exit = std::nullopt;

@@ -1,0 +1,40 @@
+{
+  "pipeline_version": "2.0",
+  "project": "Thor 2 / Legend of Oasis",
+  "stages": ["DECODE", "DECOMPILE", "TRANSLATE", "TEST", "VERIFY", "REVIEW"],
+  "backends": {
+    "gemini": {
+      "model": "gemini-2.5-flash",
+      "env_var": "GEMINI_API_KEY",
+      "max_tokens": 16384,
+      "rpm_limit": 15
+    },
+    "openai": {
+      "model": "gpt-4o",
+      "env_var": "OPENAI_API_KEY",
+      "max_tokens": 16384,
+      "rpm_limit": 60
+    },
+    "anthropic": {
+      "model": "claude-sonnet-4-20250514",
+      "env_var": "ANTHROPIC_API_KEY",
+      "max_tokens": 16384,
+      "rpm_limit": 60
+    }
+  },
+  "agents": {
+    "gemini_01": {"backend": "gemini", "stages": ["ALL"]},
+    "gemini_02": {"backend": "gemini", "stages": ["ALL"]},
+    "openai_01": {"backend": "openai", "stages": ["ALL"]},
+    "claude_01": {"backend": "anthropic", "stages": ["ALL"]},
+    "codex_01":  {"backend": "cli", "stages": ["DECODE", "TRANSLATE"]}
+  },
+  "quality_gates": {
+    "DECODE": {"require_json_valid": true, "require_instructions": true},
+    "DECOMPILE": {"require_compiles": false},
+    "TRANSLATE": {"require_compiles": true, "require_shadow_match": true},
+    "TEST": {"require_compiles": true, "require_pass": true}
+  },
+  "heartbeat_timeout_seconds": 1800,
+  "stale_cleanup_interval_seconds": 300
+}

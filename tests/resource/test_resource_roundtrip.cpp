@@ -164,8 +164,9 @@ void test_real_game_resource_roundtrip() {
         assert(reencoded.size() == spec.size);
 
         // Exact byte-for-byte comparison: BYTE_ROUNDTRIP_EXACT
-        bool bit_identical = (reencoded == orig_bytes);
-        assert(bit_identical);
+        if (reencoded != orig_bytes) {
+            std::abort();
+        }
 
         std::cout << "  [PASS] " << spec.name << " (" << spec.size << " bytes) -> BYTE_ROUNDTRIP_EXACT (0 byte diff)\n";
     }

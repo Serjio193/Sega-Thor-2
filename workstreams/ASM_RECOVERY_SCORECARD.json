@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Thor 2 ASM Recovery Scorecard",
-  "timestamp": "2026-09-13T16:00:00Z",
-  "baseline_commit": "69dbbc859362967c483cf86db9e0071cd99a9f95",
-  "active_milestone": "ASM-First Recovery Track (docs/DEVELOPMENT_PLAN.md, ADR D-015, T2-ASM-CARVER-02 / T2-ASM-12.2)",
+  "timestamp": "2026-09-13T18:00:00Z",
+  "baseline_commit": "abb8acb8dc71e16a20238cfde47808e33d8c7f99",
+  "active_milestone": "ASM-First Recovery Track (docs/DEVELOPMENT_PLAN.md, ADR D-015, T2-ASM-CARVER-02 / T2-ASM-12.3)",
   "overall_status": "IN_PROGRESS",
-  "active_task": "T2-ASM-12.2",
-  "audit_note": "T2-ASM-12.2: Block-Level RTS Universe Expansion, Secondary-Epilogue Certification, and Gameplay Regression Closure. Corrective control-flow audit expanding the canonical RTS universe from historical function-heuristic denominator (638) to instruction-grounded basic-block universe. Census of confirmed SH-2 code (156,664 bytes across 14,498 basic blocks from 14,558 leaders) identified 1,017 physical RTS opcodes (926 in 0TH2.BIN, 91 in TH2.LOW, 0 in SET07.BIN). Reconciled 356 historical omissions (all active secondary epilogues in reachable functions; 109 LEAF_UNTOUCHED_PR, 247 STACK_RESTORED_PR; admitted to canonical universe) and 23 unexecutable dead-code fragments (across 17 orphaned functions, 0 callers, 0 branch/jump/tailcall/root/fallthrough ingress; safely excluded with 6-premise certificates). Active Canonical RTS Universe V2 established at 994 sites; updated Canonical Indirect Denominator to 2,582 sites (1,588 call/jump + 994 RTS). Certified RTS completeness V6: 582 / 994 resolved (58.55%), 412 honest unresolved (296 caller domain, 59 PR path, 57 external entry). Overall canonical indirect resolution: 2,170 / 2,582 (84.04%), 412 unresolved (15.96%). Independent soundness auditor confirms 0 invalid certificates, 0 unsupported caller domains, 0 missing active certificates, and denominator consistency. 0 RTE and 0 TRAPA in confirmed code. Mednafen relative input timing and gameplay scenario test repaired (100% PASS with 0 drift). 102 negative controls pass 100% (NC-CF..NC-CP). All 4 modules byte-exact, full disc SHA-256 exact.",
+  "active_task": "T2-ASM-12.3",
+  "audit_note": "T2-ASM-12.3 conservative checkpoint V6.3. Independent review suspended exactly 20 contradicted legacy RTS: one compulsory earlier RTS chain (0TH2.BIN_0x0607D0C0) and 19 invalid call-PC source encodings (73 continuation origins, one unestablished). The other 995 records retain their prior V6.2 data and ordering. RTS totals are 469 retained legacy certification claims (including 65 reported unsupported claims) and 546 unresolved of 1015. Retaining historical 1588 call/jump claims gives 2057/2603 overall. Retained claims were not independently revalidated in this tranche. Closed-world verdicts remain open. Separately, 899 missing indirect transfer sites identified in transfer census reconciliation remain documented without denominator expansion. Original V6.2/V4.2 and earlier snapshots are preserved with provenance.",
   "tracks": {
     "ASM_DISCOVERY": "COMPLETE",
     "ASM_CODE_RECOVERY": "IN_PROGRESS",
@@ -27,7 +27,7 @@
     "FULL_ASM_GAME_GATE": {
       "status": "NOT_YET_REPROVEN",
       "requirement": "Zero unresolved control-flow unknowns, byte-exact module reassembly, canonical disc SHA-256 parity, and clean Mednafen zero-divergence gameplay",
-      "details": "All 4 modules byte-exact (0 differing bytes), full disc bit-identical, Mednafen zero divergence. Canonical indirect sites 2,582. Resolved: 2,170 / 2,582 (1,588 / 1,588 call/jump [100.0%], 582 / 994 RTS [58.55%]). Honest unresolved: 412 RTS (57 external threats in UNKNOWN, 59 PR path / shared epilogues, 296 open caller domains). 498,392 SH-2 UNKNOWN bytes remain (103,970 bytes on active caller threat frontier; 394,422 reachability excluded). Closed-world theorem over confirmed code is PROVEN; closed-world theorem over all SH-2 bytes is held open fail-closed."
+      "details": "V6.3 conservative checkpoint retains 469/1015 historical RTS certification claims after 20 explicit contradicted legacy suspensions (1 earlier RTS chain, 19 invalid call-PC source encodings) and 18 prior secondary suspensions. There are 546 unresolved RTS. The aggregate retains 1588/1588 call/jump claims, giving 2057/2603 overall. Closed-world verdicts remain open. Separately, 899 missing indirect transfer sites remain documented without denominator expansion. Existing byte-exact reassembly and gameplay observations retain their prior evidence scope and were not rerun for this update."
     },
     "STANDALONE_NATIVE_GATE": {
       "status": "FROZEN_BY_ASM_FIRST_ARCHITECTURE",
@@ -54,16 +54,31 @@
     },
     "full_gameplay_verified": true,
     "full_gameplay_status": "FULL_GAMEPLAY_SUITE_VERIFIED_ZERO_DIVERGENCE",
-    "indirect_sites_historical_total": 2612,
+    "indirect_sites_historical_total": 2633,
     "false_positive_sites_removed": 30,
-    "indirect_sites_total": 2582,
-    "indirect_sites_resolved": 2170,
-    "indirect_sites_unresolved": 412,
+    "indirect_sites_total": 2603,
+    "indirect_sites_resolved": 2057,
+    "indirect_sites_unresolved": 546,
     "silent_evidence_demotions": 0,
     "historical_baseline_confirmed_code_bytes": 95422,
     "historical_baseline_data_bytes": 57722,
     "historical_baseline_padding_bytes": 52145,
-    "historical_baseline_unknown_bytes": 1251863
+    "historical_baseline_unknown_bytes": 1251863,
+    "conservative_active_rts_denominator": 1015,
+    "resolved_rts_sites": 469,
+    "unresolved_rts_sites": 546,
+    "rts_unresolved_breakdown": {
+      "UNRESOLVED_CALLER_DOMAIN": 304,
+      "UNRESOLVED_EXTERNAL_ENTRY": 45,
+      "UNRESOLVED_LEGACY_CONTRADICTED_BAD_SOURCE_PC": 19,
+      "UNRESOLVED_LEGACY_CONTRADICTED_EARLIER_RTS_CHAIN": 1,
+      "UNRESOLVED_PR_PATH": 73,
+      "UNRESOLVED_REACHABILITY": 86,
+      "UNRESOLVED_SECONDARY_REVALIDATION_CONTRADICTED": 3,
+      "UNRESOLVED_SECONDARY_REVALIDATION_UNSUPPORTED": 15
+    },
+    "explicit_secondary_certification_suspensions": 18,
+    "explicit_contradicted_legacy_suspensions": 20
   },
   "modules": [
     {
@@ -146,5 +161,20 @@
       "historical_baseline_padding_bytes": 7545,
       "historical_baseline_unknown_bytes": 664641
     }
-  ]
+  ],
+  "historical_audit_note_v6_1": "T2-ASM-12.3: Exact Block-Reachability Proof, Secondary-RTS PR Certification, Dead-Code Exclusion Repair, and Strict Gameplay Oracle Restoration. Corrective soundness audit resolving all 4 control-flow defects from T2-ASM-12.2. Constructed true intra-procedural CFG reachability across 14,498 basic blocks from 1,160 legal entries: 13,694 reachable, 804 unreachable. Audited all 356 historical omissions against block reachability: 285 proven reachable (ACTIVE_NORMAL_RTS), 71 unreachable fail-closed (UNRESOLVED_REACHABILITY retained in active denominator). Rebuilt dead RTS exclusion certificates with ZERO constant premises, deriving P1..P6 strictly from code bytes and control-transfer artifacts: 2 sites (0x06016F08, 0x0606C7BC) proven unexecutable across all 6 premises; 21 false dead candidates reclassified to active. Conducted context-sensitive per-exit PR dataflow across all 285 active secondary RTS: 167 STACK_RESTORED_PR, 77 LEAF_UNTOUCHED_PR, 41 AMBIGUOUS fail-closed. Established Canonical RTS Universe V3 across all 1,017 physical RTS opcodes: 929 active normal, 2 proven dead, 86 unresolved reachability (1,015 conservative active denominator). Canonical indirect denominator: 2,603 sites (1,588 call/jump + 1,015 RTS). RTS Completeness V6.1: 507 resolved (49.95%), 508 unresolved (406 caller domain, 16 PR path, 86 reachability). Overall canonical indirect resolution: 2,095 / 2,603 (80.48%), 508 unresolved (19.52%). Independent soundness audit verifies all 8 invariants hold (0 invalid resolved, 0 unsupported callers, 0 unsupported PR, 0 missing active certs, 0 dead leakage, 0 out-of-code returns, denominator consistent, fail-closed integrity). Restored strict gameplay oracle: removed broad loop waivers (allowed_regs=None), zero tolerance for R15 drift, and verified exact architectural register parity across all 6 gameplay scenarios in Mednafen. 107 negative controls pass 100% (NC-CF..NC-CU). All 4 modules byte-exact, full disc SHA-256 exact.",
+  "active_rts_evidence": {
+    "certificate": {
+      "path": "workstreams/T2-ASM-12-3/rts_completeness_v6_3.json",
+      "version": "6.3",
+      "sha256": "a4ff70152e0c996e64526f0eb98d668ef8dbefe60bfccda0f94e37aff6e459d1"
+    },
+    "aggregate": {
+      "path": "workstreams/T2-ASM-12-3/closed_world_control_flow_v4_3.json",
+      "version": "4.3",
+      "sha256": "0f64ddfb9158634f7b2bd530459f047e7c6eed1897a782c4265ba3794f38bfc2"
+    }
+  },
+  "active_rts_evidence_updated_date": "2026-11-23",
+  "historical_audit_note_v6_2": "T2-ASM-12.3 conservative checkpoint V6.2. Independent secondary review explicitly suspended 18 certifications: three contradicted decoded call-to-exit chains and 15 insufficient independent proofs. The other 997 records retain their V6.1 data. RTS totals are 489 retained legacy certification claims and 526 unresolved of 1015. Retaining the historical 1588 call/jump claims gives 2077/2603 overall. The retained claims were not independently revalidated in this tranche. Closed-world verdicts remain open. The original V6.1/V4.1 inputs and historical scorecard note are retained with provenance."
 }

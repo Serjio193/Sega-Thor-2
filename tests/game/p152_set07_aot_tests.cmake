@@ -1,0 +1,3 @@
+add_executable(test_p152_set07_1 test_p152_set07_1.cpp)
+target_link_libraries(test_p152_set07_1 PRIVATE thor_game)
+add_test(NAME test_p152_set07_1 COMMAND test_p152_set07_1)

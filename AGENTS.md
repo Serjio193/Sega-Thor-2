@@ -43,6 +43,7 @@ When priorities conflict, use this order:
 18. Historical SDK/toolchain material is evidence, not authority. Any task using historical assemblers, linkers, compilers, Sega libraries/SDKs, preserved source trees, or fingerprints must follow `docs/RE_TOOLCHAIN_GUIDE.md`. Never claim Ancient used a candidate toolchain/library without project-specific evidence.
 19. If a previous implementation, test, classification, or claim is wrong, say so directly, preserve the negative evidence when useful, and record the reason/fix.
 20. Do not optimize without measurement.
+21. **Mandatory English code comments for AI recompilation:** Every source and header file must document in clear English: (a) a file/class-level summary of responsibility and hardware/guest scope, (b) concise docstrings on all public types, structs, and functions (purpose, inputs/outputs, units, and side effects), and (c) inline comments on non-obvious hardware register bitfields, MMIO addresses, Saturn memory/endianness contracts, timing/IRQ assumptions, and invariants so future AI recompilation agents can understand the code without guessing. Keep comments concise to stay within the 500-line file limit.
 
 ## Evidence and confidence model
 
@@ -307,3 +308,11 @@ Before every change ask:
 **What exactly does this change prove, reproduce, or make testable relative to original Thor 2 behavior?**
 
 If there is no clear answer, the change is not yet needed.
+
+## Autonomous Conveyor Mode ("продолжай работу" / "continue")
+
+Read the current section of `TASK.md` and [ADR D-021](docs/DECISIONS.md) first. The active technical path is direct SH-2 to C++ AOT with Windows-first verification. Historical sections are evidence and do not supply continuation instructions.
+
+For an authorized shift, coordinate Gemini through direct PowerShell launches in hidden, isolated processes. Give independent packets unique session IDs. Continue a specific agent session when its context helps the same task. Watch jobs to completion, verify the results independently, and preserve a checkpoint on provider quota or shutdown. Keep source implementation with the delegated worker. Keep agent outputs in their assigned artifact directories unless the active task explicitly authorizes an integration.
+
+Use the existing queue and `pipeline/README.md` for tasks matching the current AOT scope. The coordinator adds the next bounded packet from `TASK.md` when needed. Do not revive historical backlog based on an empty queue.

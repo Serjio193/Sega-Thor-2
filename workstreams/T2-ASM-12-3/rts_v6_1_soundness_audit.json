@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "milestone": "T2-ASM-12.3",
+  "total_certificates_audited": 1015,
+  "invalid_resolved_certificates": 0,
+  "unsupported_caller_domains": 0,
+  "unsupported_pr_proofs": 0,
+  "missing_active_certificates": 0,
+  "dead_fragment_leakage": 0,
+  "return_pcs_out_of_code": 0,
+  "denominator_consistency": true,
+  "fail_closed_integrity": true,
+  "all_soundness_invariants_hold": true
+}

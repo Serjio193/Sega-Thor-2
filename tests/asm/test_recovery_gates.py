@@ -33,6 +33,7 @@ from negative_controls_p10 import run_all_p10_negative_controls
 from negative_controls_p11 import run_all_p11_negative_controls
 from negative_controls_p12 import run_all_p12_controls
 from negative_controls_p12_1 import run_all_p12_1_controls
+from negative_controls_p12_3 import run_all_p12_3_controls
 
 
 def test_honest_scorecard_passes():
@@ -330,6 +331,7 @@ def test_all_negative_controls_suite():
     run_all_p11_negative_controls(repo_root)
     run_all_p12_controls()
     run_all_p12_1_controls(repo_root)
+    run_all_p12_3_controls(repo_root)
     assert run_full_validation(repo_root) is True
 
 
@@ -400,8 +402,9 @@ def main():
     run_all_p11_negative_controls(repo_root)
     run_all_p12_controls()
     run_all_p12_1_controls(repo_root)
+    run_all_p12_3_controls(repo_root)
     assert run_full_validation(repo_root) is True
-    print("All 102 negative controls (8 base + 8 P3 + 8 P4 + 8 P5 + 8 P6 + 10 P7 + 8 P8 + 8 P9 + 8 P10 + 8 P11 + 9 P12 + 11 P12.1 NC-CF..NC-CP) and gate validator tests passed 100%.")
+    print("All 107 negative controls (8 base + 8 P3 + 8 P4 + 8 P5 + 8 P6 + 10 P7 + 8 P8 + 8 P9 + 8 P10 + 8 P11 + 9 P12 + 11 P12.1 NC-CF..NC-CP + 5 P12.3 NC-CQ..NC-CU) and gate validator tests passed 100%.")
 
 
 if __name__ == "__main__":
