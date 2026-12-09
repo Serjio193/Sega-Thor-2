@@ -449,16 +449,17 @@ void StandaloneRuntime::pump_irq_phase(bool vblank_out) {
         bios_state_.smpc_irq_pending = false;
         invoke_irq_handler(bios_state_.smpc_handler, &bios_state_.smpc_irq_fires);
     }
+    if (vblank_out && call_depth_ > 0u && nested_vblank_callback_ &&
+        ((bios_state_.poll_calls - poll_budget_start_) >= 40000u ||
+         (metrics_.total_cycles - call_budget_start_) >= 40000u)) {
+        render_present_buffers();
+        if (!nested_vblank_callback_()) throw StepBudgetExceeded{};
+        call_budget_start_ = metrics_.total_cycles;
+        poll_budget_start_ = bios_state_.poll_calls;
+    }
 }
 
-void StandaloneRuntime::pump_frame_interrupts() {
-    pump_irq_phase(false);
-    pump_irq_phase(true);
-}
-
-void StandaloneRuntime::run_frame() {
-    if (host_input_polling_) native_system_.input().poll_host_keyboard();
-    run_console_frame(*this, vblank_yield_enabled_);
+void StandaloneRuntime::render_present_buffers() {
     native_system_.step_sound_frame();
     const uint32_t sw = native_system_.active_screen_width();
     const uint32_t sh = native_system_.active_screen_height();
@@ -469,6 +470,17 @@ void StandaloneRuntime::run_frame() {
     native_system_.render_audio(audio_buffer_, 735);
     metrics_.frames_rendered++;
     metrics_.audio_buffers_rendered++;
+}
+
+void StandaloneRuntime::pump_frame_interrupts() {
+    pump_irq_phase(false);
+    pump_irq_phase(true);
+}
+
+void StandaloneRuntime::run_frame() {
+    if (host_input_polling_) native_system_.input().poll_host_keyboard();
+    run_console_frame(*this, vblank_yield_enabled_);
+    render_present_buffers();
 }
 
 } // namespace thor::runtime

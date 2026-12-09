@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <cstddef>
 #include <array>
+#include <functional>
 #include <map>
 #include <vector>
 #include <string>
@@ -112,6 +113,11 @@ public:
     void set_sh2_fallback_enabled(bool enabled) noexcept { sh2_fallback_enabled_ = enabled; }
     void set_vblank_yield_enabled(bool enabled) noexcept { vblank_yield_enabled_ = enabled; }
     [[nodiscard]] bool vblank_yield_enabled() const noexcept { return vblank_yield_enabled_; }
+    /// Register an interactive host callback invoked on VBlank-Out inside nested `call_depth_ > 0` loops.
+    /// Returning `false` requests an immediate unwind/exit (e.g. window closed).
+    void set_nested_vblank_callback(std::function<bool()> cb) { nested_vblank_callback_ = std::move(cb); }
+    /// Render active VDP1/VDP2 framebuffer and one 60 Hz audio buffer from current hardware state.
+    void render_present_buffers();
     [[nodiscard]] const std::map<uint32_t, uint64_t>& fallback_pc_counts() const noexcept { return fallback_pc_counts_; }
 
 private:
@@ -136,6 +142,7 @@ private:
     bool fallback_profile_enabled_ = false;
     bool sh2_fallback_enabled_ = true;
     bool vblank_yield_enabled_ = false;
+    std::function<bool()> nested_vblank_callback_{};
     std::map<uint32_t, uint64_t> fallback_pc_counts_{};
     RuntimeMetrics metrics_{};
     std::vector<uint32_t> framebuffer_;

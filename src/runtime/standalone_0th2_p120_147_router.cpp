@@ -16,8 +16,8 @@ bool dispatch_0th2_p120_147(
     const StandaloneCallFn& call,
     const StandaloneTailFn& tail,
     const StandalonePollFn& poll) {
-    // Multi-frame Pause/Inventory/Debug-Selector loops must yield per VBlank via BB dispatch (call_depth_ == 0).
-    if (addr == 0x002E23BEu || addr == 0x002E3B38u) {
+    // Multi-frame Pause/Inventory/Debug-Selector/Event-Script loops must yield per VBlank via BB dispatch (call_depth_ == 0).
+    if (addr == 0x002E23BEu || addr == 0x002E3B38u || addr == 0x0600EE24u) {
         return false;
     }
     if (th2_crc32 == thor::game::k0Th2Crc32 && thor::game::is_0th2_addr(addr)) {

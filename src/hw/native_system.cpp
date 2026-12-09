@@ -402,6 +402,10 @@ void NativeSaturnSystem::process_sddrv_mailbox_hle() noexcept {
             if ((w & 0x80000000u) != 0u) break;
         }
     }
+    // Clear consumed SDDRV mailbox command bytes (matching M68K sddrv ack) so old SFX slots never re-trigger.
+    for (size_t off = 0x700u; off <= 0x770u; off += 0x10u) {
+        sound_ram_[off] = 0x00u;
+    }
     sound_ram_[0x4E0u] &= 0x7Fu;
     sound_ram_[0x4E1u] &= 0x7Fu;
 }

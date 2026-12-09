@@ -406,8 +406,11 @@ target_link_libraries(test_standalone_batches_dispatch_3 PRIVATE thor_runtime)
 add_test(NAME test_standalone_batches_dispatch_3 COMMAND test_standalone_batches_dispatch_3)
 
 # D18 Standalone Native Game Executable Target
-add_executable(thor2_native src/main_native.cpp)
+add_executable(thor2_native src/main_native.cpp src/runtime/standalone_win32_window.cpp)
 target_link_libraries(thor2_native PRIVATE thor_runtime)
+if (WIN32)
+    target_link_libraries(thor2_native PRIVATE user32 gdi32 winmm)
+endif()
 
 # D18 Guest Dependency Removal & L5 Observable Equivalence Test Suite
 add_executable(test_guest_removal tests/runtime/test_guest_removal.cpp)

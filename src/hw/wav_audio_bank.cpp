@@ -147,8 +147,26 @@ bool WavAudioBank::load_directory(const std::string& root_dir) {
             std::snprintf(wav_name, sizeof(wav_name), "sfx/sfx_b%u_%02X.wav", bank, sid);
             std::vector<int16_t> pcm;
             if (load_pcm16_wav(root / wav_name, pcm)) {
-                // Tracks >= 9.5s (10s cap) are looped BGM/ambience stored in bank 1/2.
-                const bool is_loop = (pcm.size() / 2u) >= (44100u * 9u);
+                // Only mark a >=9s bank 1/2 track as looping if audio is still active in the final 0.25s;
+                // otherwise it is a one-shot SFX padded with trailing silence by the 10s exporter cap.
+                const size_t nframes = pcm.size() / 2u;
+                bool tail_audible = false;
+                if (nframes >= (44100u * 9u)) {
+                    const size_t tail_start = (nframes > 11025u) ? (nframes - 11025u) : 0u;
+                    for (size_t i = tail_start * 2u; i < pcm.size(); ++i) {
+                        if (std::abs(int(pcm[i])) > 128) { tail_audible = true; break; }
+                    }
+                }
+                const bool is_loop = tail_audible;
+                if (!is_loop && nframes > 2205u) {
+                    size_t last_audible = nframes;
+                    while (last_audible > 2205u &&
+                           std::abs(int(pcm[(last_audible - 1u) * 2u])) <= 64 &&
+                           std::abs(int(pcm[(last_audible - 1u) * 2u + 1u])) <= 64) {
+                        --last_audible;
+                    }
+                    pcm.resize(last_audible * 2u);
+                }
                 tracks_[make_key(0u, bank, static_cast<uint8_t>(sid))] =
                     TrackData{std::move(pcm), {}, 0u, is_loop, false};
             }

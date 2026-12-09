@@ -3,6 +3,7 @@
 
 #include "thor/runtime/standalone_runtime.hpp"
 #include "thor/runtime/standalone_pipe_agent.hpp"
+#include "thor/runtime/standalone_win32_window.hpp"
 
 #include <cctype>
 #include <cstring>
@@ -23,6 +24,8 @@ static void print_usage(const char* prog) {
               << "  --audio-dir <dir>  Load streaming OGG BGM + WAV SFX audio bank directory\n"
               << "  --boot-bin <file>  Load primary binary (e.g. 0TH2.BIN) into High WRAM @ 0x06004000\n"
               << "  --frames <N>       Execute N frames of the native game loop (default: 1)\n"
+              << "  --window           Open interactive desktop window with live audio & keyboard\n"
+              << "  --scale <N>        Initial window scale factor 1..6 (default: 3)\n"
               << "  --pipe [N]         Enter interactive --pipe mode at frame N (default: 0)\n"
               << "  --press-start <N>  Hold Start (0xF7) for 16 frames starting at frame N\n"
               << "  --press-any <N>    Hold all buttons (0x00) for 16 frames starting at frame N\n"
@@ -45,7 +48,9 @@ int main(int argc, char* argv[]) {
     bool do_boot = false;
     bool do_metrics = false;
     bool do_selftest = false;
+    bool do_window = false;
     uint32_t frame_count = 0;
+    thor::runtime::WindowOptions win_opts{};
     std::string data_dir;
     std::string save_dir;
     std::string audio_dir;
@@ -71,6 +76,10 @@ int main(int argc, char* argv[]) {
             boot_bin = argv[++i];
         } else if (arg == "--frames" && i + 1 < argc) {
             frame_count = static_cast<uint32_t>(std::stoul(argv[++i]));
+        } else if (arg == "--window") {
+            do_window = true;
+        } else if (arg == "--scale" && i + 1 < argc) {
+            win_opts.scale = static_cast<uint32_t>(std::stoul(argv[++i]));
         } else if (arg == "--pipe") {
             pipe_opts.pipe_mode = true;
             if (i + 1 < argc && is_unsigned_number(argv[i + 1])) {
@@ -132,7 +141,7 @@ int main(int argc, char* argv[]) {
         std::cerr << "Warning: failed to load audio bank directory: " << audio_dir << "\n";
     }
 
-    if (do_boot || frame_count > 0 || !boot_bin.empty() || pipe_opts.pipe_mode) {
+    if (do_boot || frame_count > 0 || !boot_bin.empty() || pipe_opts.pipe_mode || do_window) {
         runtime.boot();
         if (!boot_bin.empty()) {
             std::ifstream f(boot_bin, std::ios::binary);
@@ -151,7 +160,10 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    if (pipe_opts.pipe_mode) {
+    int exit_code = 0;
+    if (do_window) {
+        exit_code = thor::runtime::run_standalone_window_loop(runtime, win_opts);
+    } else if (pipe_opts.pipe_mode) {
         thor::runtime::run_pipe_loop(runtime, pipe_opts, std::cin, std::cout);
     } else {
         for (uint32_t f = 0; f < frame_count; ++f) {
@@ -185,5 +197,5 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    return 0;
+    return exit_code;
 }
