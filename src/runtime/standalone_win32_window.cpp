@@ -1,8 +1,10 @@
 /// @file standalone_win32_window.cpp
-/// @brief Interactive Win32 GDI video + WinMM waveOut audio + keyboard loop for `thor2_native`.
+/// @brief Interactive Win32 GDI video + WinMM waveOut audio + settings menu loop for `thor2_native`.
 
 #include "thor/runtime/standalone_win32_window.hpp"
+#include "thor/runtime/standalone_host_settings.hpp"
 #include "thor/runtime/standalone_runtime.hpp"
+#include "thor/runtime/standalone_win32_settings_ui.hpp"
 
 #include <algorithm>
 #include <array>
@@ -13,6 +15,9 @@
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
 #endif
 #include <windows.h>
 #include <mmsystem.h>
@@ -30,6 +35,8 @@ int run_standalone_window_loop(StandaloneRuntime&, const WindowOptions&) {
 #else
 
 namespace {
+
+constexpr const char* kConfigFilePath = "thor2_config.ini";
 
 /// Minimal WinMM waveOut stereo 44.1 kHz ring-buffer streamer (735 samples per 60 Hz frame).
 class Win32WaveOutAudio {
@@ -96,8 +103,27 @@ private:
 struct WindowState {
     bool running = true;
     bool fullscreen = false;
+    bool open_settings = false;
+    bool settings_dirty = false;
+    bool resize_requested = false;
+    uint8_t saved_bgm_before_mute = 100u;
+    uint8_t saved_sfx_before_mute = 100u;
+    HostSettings settings{};
     WINDOWPLACEMENT saved_placement{sizeof(WINDOWPLACEMENT)};
 };
+
+void resize_window_to_scale(HWND hwnd, uint32_t scale, bool has_menu) {
+    RECT wr{0, 0, static_cast<LONG>(352u * scale), static_cast<LONG>(240u * scale)};
+    AdjustWindowRect(&wr, WS_OVERLAPPEDWINDOW, has_menu ? TRUE : FALSE);
+    RECT wa{};
+    SystemParametersInfoA(SPI_GETWORKAREA, 0, &wa, 0);
+    const int max_w = std::max<int>(352, wa.right - wa.left);
+    const int max_h = std::max<int>(240, wa.bottom - wa.top);
+    const int target_w = std::min<int>(wr.right - wr.left, max_w);
+    const int target_h = std::min<int>(wr.bottom - wr.top, max_h);
+    SetWindowPos(hwnd, nullptr, 0, 0, target_w, target_h,
+                 SWP_NOMOVE | SWP_NOZORDER | SWP_NOOWNERZORDER);
+}
 
 void toggle_fullscreen(HWND hwnd, WindowState& st) {
     DWORD style = static_cast<DWORD>(GetWindowLongPtrA(hwnd, GWL_STYLE));
@@ -121,6 +147,67 @@ void toggle_fullscreen(HWND hwnd, WindowState& st) {
     }
 }
 
+void handle_menu_command(HWND hwnd, WindowState& st, unsigned int cmd) {
+    switch (cmd) {
+        case Win32MenuId::kOpenSettings:
+            st.open_settings = true;
+            return;
+        case Win32MenuId::kToggleFullscreen:
+            toggle_fullscreen(hwnd, st);
+            return;
+        case Win32MenuId::kExitGame:
+            st.running = false;
+            PostQuitMessage(0);
+            return;
+        case Win32MenuId::kScale2x: st.settings.scale = 2u; st.resize_requested = true; st.settings_dirty = true; return;
+        case Win32MenuId::kScale3x: st.settings.scale = 3u; st.resize_requested = true; st.settings_dirty = true; return;
+        case Win32MenuId::kScale4x: st.settings.scale = 4u; st.resize_requested = true; st.settings_dirty = true; return;
+        case Win32MenuId::kScale6x: st.settings.scale = 6u; st.resize_requested = true; st.settings_dirty = true; return;
+        case Win32MenuId::kScale8x: st.settings.scale = 8u; st.resize_requested = true; st.settings_dirty = true; return;
+        case Win32MenuId::kFilterSharp: st.settings.filter = VideoFilter::Sharp; st.settings_dirty = true; return;
+        case Win32MenuId::kFilterSmooth: st.settings.filter = VideoFilter::Smooth; st.settings_dirty = true; return;
+        case Win32MenuId::kFilterScale2x: st.settings.filter = VideoFilter::Scale2x; st.settings_dirty = true; return;
+        case Win32MenuId::kFilterScale4x: st.settings.filter = VideoFilter::Scale4x; st.settings_dirty = true; return;
+        case Win32MenuId::kFilterCrt: st.settings.filter = VideoFilter::CrtScanlines; st.settings_dirty = true; return;
+        case Win32MenuId::kBgmUp:
+            st.settings.bgm_volume_pct = static_cast<uint8_t>(std::min<int>(100, st.settings.bgm_volume_pct + 10));
+            st.settings_dirty = true;
+            return;
+        case Win32MenuId::kBgmDown:
+            st.settings.bgm_volume_pct = static_cast<uint8_t>(std::max<int>(0, static_cast<int>(st.settings.bgm_volume_pct) - 10));
+            st.settings_dirty = true;
+            return;
+        case Win32MenuId::kBgmMute:
+            if (st.settings.bgm_volume_pct > 0u) {
+                st.saved_bgm_before_mute = st.settings.bgm_volume_pct;
+                st.settings.bgm_volume_pct = 0u;
+            } else {
+                st.settings.bgm_volume_pct = (st.saved_bgm_before_mute > 0u) ? st.saved_bgm_before_mute : 100u;
+            }
+            st.settings_dirty = true;
+            return;
+        case Win32MenuId::kSfxUp:
+            st.settings.sfx_volume_pct = static_cast<uint8_t>(std::min<int>(100, st.settings.sfx_volume_pct + 10));
+            st.settings_dirty = true;
+            return;
+        case Win32MenuId::kSfxDown:
+            st.settings.sfx_volume_pct = static_cast<uint8_t>(std::max<int>(0, static_cast<int>(st.settings.sfx_volume_pct) - 10));
+            st.settings_dirty = true;
+            return;
+        case Win32MenuId::kSfxMute:
+            if (st.settings.sfx_volume_pct > 0u) {
+                st.saved_sfx_before_mute = st.settings.sfx_volume_pct;
+                st.settings.sfx_volume_pct = 0u;
+            } else {
+                st.settings.sfx_volume_pct = (st.saved_sfx_before_mute > 0u) ? st.saved_sfx_before_mute : 100u;
+            }
+            st.settings_dirty = true;
+            return;
+        default:
+            return;
+    }
+}
+
 LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     auto* st = reinterpret_cast<WindowState*>(GetWindowLongPtrA(hwnd, GWLP_USERDATA));
     switch (msg) {
@@ -129,10 +216,17 @@ LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             if (st) st->running = false;
             PostQuitMessage(0);
             return 0;
+        case WM_COMMAND:
+            if (st) handle_menu_command(hwnd, *st, LOWORD(wp));
+            return 0;
         case WM_KEYDOWN:
             if (wp == VK_ESCAPE && st) {
                 st->running = false;
                 PostQuitMessage(0);
+                return 0;
+            }
+            if (wp == VK_F1 && st) {
+                st->open_settings = true;
                 return 0;
             }
             if (wp == VK_F11 && st) {
@@ -147,23 +241,19 @@ LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     }
 }
 
-/// Convert `Vdp2Rgba::to_u32()` (`0xAABBGGRR`) into Win32 32-bpp DIB `0x00RRGGBB` and blit.
+/// Apply selected filter/upscaler and blit aspect-preserving DIB into the Win32 client area.
 void present_framebuffer(HWND hwnd, const std::vector<uint32_t>& fb, uint32_t sw, uint32_t sh,
-                         std::vector<uint32_t>& bgra_scratch) {
-    if (sw == 0u || sh == 0u || fb.size() < static_cast<size_t>(sw) * sh) return;
-    const size_t count = static_cast<size_t>(sw) * sh;
-    if (bgra_scratch.size() != count) bgra_scratch.resize(count);
-    for (size_t i = 0; i < count; ++i) {
-        const uint32_t px = fb[i];
-        bgra_scratch[i] = ((px & 0x000000FFu) << 16) | (px & 0x0000FF00u) | ((px & 0x00FF0000u) >> 16);
-    }
+                         VideoFilter filter, std::vector<uint32_t>& bgra_scratch) {
+    uint32_t bw = 0u;
+    uint32_t bh = 0u;
+    convert_and_filter_frame(fb, sw, sh, filter, bgra_scratch, bw, bh);
+    if (bw == 0u || bh == 0u) return;
 
     RECT rc{};
     GetClientRect(hwnd, &rc);
     const int cw = std::max<int>(1, rc.right - rc.left);
     const int ch = std::max<int>(1, rc.bottom - rc.top);
 
-    // Aspect-preserving letterboxed rectangle inside client area.
     const double src_aspect = static_cast<double>(sw) / static_cast<double>(sh);
     const double dst_aspect = static_cast<double>(cw) / static_cast<double>(ch);
     int dw = cw;
@@ -192,14 +282,19 @@ void present_framebuffer(HWND hwnd, const std::vector<uint32_t>& fb, uint32_t sw
 
     BITMAPINFO bmi{};
     bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
-    bmi.bmiHeader.biWidth = static_cast<LONG>(sw);
-    bmi.bmiHeader.biHeight = -static_cast<LONG>(sh); // Top-down DIB
+    bmi.bmiHeader.biWidth = static_cast<LONG>(bw);
+    bmi.bmiHeader.biHeight = -static_cast<LONG>(bh); // Top-down DIB
     bmi.bmiHeader.biPlanes = 1;
     bmi.bmiHeader.biBitCount = 32;
     bmi.bmiHeader.biCompression = BI_RGB;
 
-    SetStretchBltMode(hdc, COLORONCOLOR);
-    StretchDIBits(hdc, dx, dy, dw, dh, 0, 0, static_cast<int>(sw), static_cast<int>(sh),
+    if (filter == VideoFilter::Smooth) {
+        SetStretchBltMode(hdc, HALFTONE);
+        SetBrushOrgEx(hdc, 0, 0, nullptr);
+    } else {
+        SetStretchBltMode(hdc, COLORONCOLOR);
+    }
+    StretchDIBits(hdc, dx, dy, dw, dh, 0, 0, static_cast<int>(bw), static_cast<int>(bh),
                   bgra_scratch.data(), &bmi, DIB_RGB_COLORS, SRCCOPY);
     ReleaseDC(hwnd, hdc);
 }
@@ -207,7 +302,11 @@ void present_framebuffer(HWND hwnd, const std::vector<uint32_t>& fb, uint32_t sw
 } // namespace
 
 int run_standalone_window_loop(StandaloneRuntime& runtime, const WindowOptions& opts) {
-    const uint32_t scale = std::clamp<uint32_t>(opts.scale, 1u, 6u);
+    WindowState st{};
+    st.settings = load_host_settings(kConfigFilePath);
+    if (opts.scale > 0u && st.settings.scale == 3u && opts.scale != 3u) {
+        st.settings.scale = std::clamp<uint32_t>(opts.scale, 2u, 8u);
+    }
     const uint32_t target_fps = std::clamp<uint32_t>(opts.target_fps, 15u, 120u);
 
     HINSTANCE hinst = GetModuleHandleA(nullptr);
@@ -219,23 +318,42 @@ int run_standalone_window_loop(StandaloneRuntime& runtime, const WindowOptions& 
     wc.lpszClassName = "Thor2NativeWindowClass";
     RegisterClassA(&wc);
 
-    RECT wr{0, 0, static_cast<LONG>(352u * scale), static_cast<LONG>(240u * scale)};
-    AdjustWindowRect(&wr, WS_OVERLAPPEDWINDOW, FALSE);
+    RECT wr{0, 0, static_cast<LONG>(352u * st.settings.scale), static_cast<LONG>(240u * st.settings.scale)};
+    AdjustWindowRect(&wr, WS_OVERLAPPEDWINDOW, TRUE);
 
-    WindowState st{};
+    RECT wa{};
+    SystemParametersInfoA(SPI_GETWORKAREA, 0, &wa, 0);
+    const int max_w = std::max<int>(352, wa.right - wa.left);
+    const int max_h = std::max<int>(240, wa.bottom - wa.top);
     HWND hwnd = CreateWindowExA(
         0, wc.lpszClassName, "The Story of Thor 2 — Native C++20",
         WS_OVERLAPPEDWINDOW | WS_VISIBLE,
         CW_USEDEFAULT, CW_USEDEFAULT,
-        wr.right - wr.left, wr.bottom - wr.top,
+        std::min<int>(wr.right - wr.left, max_w),
+        std::min<int>(wr.bottom - wr.top, max_h),
         nullptr, nullptr, hinst, nullptr);
     if (!hwnd) {
         std::cerr << "Error: failed to create Win32 window.\n";
         return 1;
     }
     SetWindowLongPtrA(hwnd, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(&st));
+    attach_win32_menu_bar(hwnd, st.settings);
     ShowWindow(hwnd, SW_SHOW);
     SetForegroundWindow(hwnd);
+
+    auto apply_settings = [&](const HostSettings& cfg, bool resize_win) {
+        runtime.native_system().wav_bank().set_bgm_volume_pct(cfg.bgm_volume_pct);
+        runtime.native_system().wav_bank().set_sfx_volume_pct(cfg.sfx_volume_pct);
+        runtime.native_system().input().set_key_bindings(cfg.keys);
+        runtime.native_system().input().set_gamepad_bindings(cfg.pad);
+        runtime.native_system().input().set_gamepad_enabled(cfg.gamepad_enabled);
+        runtime.native_system().input().set_dash_assist_enabled(cfg.dash_assist);
+        sync_win32_menu_checks(hwnd, cfg);
+        if (resize_win && !st.fullscreen) {
+            resize_window_to_scale(hwnd, cfg.scale, true);
+        }
+    };
+    apply_settings(st.settings, false);
 
     Win32WaveOutAudio audio;
     (void)audio.open();
@@ -246,19 +364,18 @@ int run_standalone_window_loop(StandaloneRuntime& runtime, const WindowOptions& 
     LARGE_INTEGER fps_start{};
     QueryPerformanceFrequency(&freq);
     QueryPerformanceCounter(&fps_start);
+    QueryPerformanceCounter(&frame_start);
     const double frame_period = static_cast<double>(freq.QuadPart) / static_cast<double>(target_fps);
 
     std::vector<uint32_t> bgra_scratch;
     uint32_t fps_frames = 0u;
-    QueryPerformanceCounter(&frame_start);
 
-    // Shared per-frame host pump (used both by the outer loop and by nested VBlank-Out inside multi-frame native routines).
     auto present_and_pace = [&]() -> bool {
         audio.submit(runtime.audio_buffer());
 
         const uint32_t sw = runtime.native_system().active_screen_width();
         const uint32_t sh = runtime.native_system().active_screen_height();
-        present_framebuffer(hwnd, runtime.framebuffer(), sw, sh, bgra_scratch);
+        present_framebuffer(hwnd, runtime.framebuffer(), sw, sh, st.settings.filter, bgra_scratch);
 
         ++fps_frames;
         LARGE_INTEGER now{};
@@ -266,7 +383,8 @@ int run_standalone_window_loop(StandaloneRuntime& runtime, const WindowOptions& 
         const double fps_elapsed = static_cast<double>(now.QuadPart - fps_start.QuadPart) / static_cast<double>(freq.QuadPart);
         if (fps_elapsed >= 0.5) {
             const double fps = static_cast<double>(fps_frames) / fps_elapsed;
-            const uint32_t cur_pc = runtime.master_cpu().pc;
+            static constexpr const char* kFilterNames[5] = {"Sharp", "Smooth", "Scale2x", "Scale4x", "CRT"};
+            const char* fn = kFilterNames[static_cast<size_t>(st.settings.filter) % 5u];
             char title[240];
             const uint32_t err_pc = runtime.bios_state().last_error_pc;
             if (err_pc != 0u) {
@@ -275,15 +393,16 @@ int run_standalone_window_loop(StandaloneRuntime& runtime, const WindowOptions& 
                               err_pc, sw, sh, fps);
             } else {
                 std::snprintf(title, sizeof(title),
-                              "The Story of Thor 2 — Native C++20 | %ux%u | %.1f FPS | PC=0x%08X | Fallback: %llu",
-                              sw, sh, fps, cur_pc, static_cast<unsigned long long>(runtime.metrics().fallback_instructions));
+                              "The Story of Thor 2 — Native C++20 | %ux%u | %.1f FPS | %s x%u | BGM:%u%% SFX:%u%% | F1 Settings",
+                              sw, sh, fps, fn, st.settings.scale,
+                              static_cast<unsigned>(st.settings.bgm_volume_pct),
+                              static_cast<unsigned>(st.settings.sfx_volume_pct));
             }
             SetWindowTextA(hwnd, title);
             fps_frames = 0u;
             fps_start = now;
         }
 
-        // Frame pacing to target_fps.
         for (;;) {
             QueryPerformanceCounter(&now);
             const double elapsed_ticks = static_cast<double>(now.QuadPart - frame_start.QuadPart);
@@ -304,7 +423,26 @@ int run_standalone_window_loop(StandaloneRuntime& runtime, const WindowOptions& 
         }
         if (!st.running) return false;
 
-        // Only poll keyboard when this window is active so background typing does not steer the game.
+        if (st.open_settings) {
+            st.open_settings = false;
+            runtime.native_system().input().set_smpc_bytes(0u, 0xFFu, 0xFFu);
+            const uint32_t prev_scale = st.settings.scale;
+            if (show_win32_settings_dialog(hwnd, st.settings, [&](const HostSettings& live) {
+                    apply_settings(live, live.scale != prev_scale);
+                })) {
+                apply_settings(st.settings, st.settings.scale != prev_scale);
+                (void)save_host_settings(kConfigFilePath, st.settings);
+            }
+            QueryPerformanceCounter(&frame_start);
+        }
+        if (st.settings_dirty) {
+            st.settings_dirty = false;
+            const bool do_resize = st.resize_requested;
+            st.resize_requested = false;
+            apply_settings(st.settings, do_resize);
+            (void)save_host_settings(kConfigFilePath, st.settings);
+        }
+
         const bool focused = (GetForegroundWindow() == hwnd);
         runtime.set_host_input_polling(focused);
         if (focused) {
@@ -328,7 +466,6 @@ int run_standalone_window_loop(StandaloneRuntime& runtime, const WindowOptions& 
     }
 
     runtime.set_nested_vblank_callback({});
-
     timeEndPeriod(1);
     audio.close();
     DestroyWindow(hwnd);

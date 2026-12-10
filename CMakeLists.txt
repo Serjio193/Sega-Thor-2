@@ -56,6 +56,7 @@ set(THOR_HW_SOURCES
     src/hw/gfs_host_fs.cpp
     src/hw/bup_host_storage.cpp
     src/hw/native_input.cpp
+    src/hw/win32_hid_gamepad.cpp
 )
 if (THOR_ENABLE_SATURN_AUDIO)
     list(APPEND THOR_HW_SOURCES
@@ -70,6 +71,9 @@ add_library(thor_hw STATIC ${THOR_HW_SOURCES})
 target_compile_definitions(thor_hw PUBLIC
     THOR_ENABLE_SATURN_AUDIO=$<IF:$<BOOL:${THOR_ENABLE_SATURN_AUDIO}>,1,0>
 )
+if (WIN32)
+    target_link_libraries(thor_hw PUBLIC winmm hid)
+endif()
 
 # Tool to mechanically compile a basic block to C++20
 add_executable(generate_sh2_block tools/recomp/generate_sh2_block.cpp)
@@ -406,10 +410,15 @@ target_link_libraries(test_standalone_batches_dispatch_3 PRIVATE thor_runtime)
 add_test(NAME test_standalone_batches_dispatch_3 COMMAND test_standalone_batches_dispatch_3)
 
 # D18 Standalone Native Game Executable Target
-add_executable(thor2_native src/main_native.cpp src/runtime/standalone_win32_window.cpp)
+add_executable(thor2_native
+    src/main_native.cpp
+    src/runtime/standalone_host_settings.cpp
+    src/runtime/standalone_win32_settings_ui.cpp
+    src/runtime/standalone_win32_window.cpp
+)
 target_link_libraries(thor2_native PRIVATE thor_runtime)
 if (WIN32)
-    target_link_libraries(thor2_native PRIVATE user32 gdi32 winmm)
+    target_link_libraries(thor2_native PRIVATE user32 gdi32 winmm comctl32)
 endif()
 
 # D18 Guest Dependency Removal & L5 Observable Equivalence Test Suite

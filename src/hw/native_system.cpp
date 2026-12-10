@@ -18,6 +18,12 @@ void NativeSaturnSystem::reset() noexcept {
     vdp1_.reset();
     vdp2_.reset();
     vdp2_regs_.fill(0);
+    vdp1_front_plane_.clear();
+    vdp1_front_prio_.clear();
+    vdp1_front_w_ = 0u;
+    vdp1_front_h_ = 0u;
+    prev_nbg_scroll_.fill({0, 0});
+    has_prev_nbg_scroll_ = false;
     vdp2_tvmd_ = 0;
 #if THOR_ENABLE_SATURN_AUDIO
     scsp_.reset();

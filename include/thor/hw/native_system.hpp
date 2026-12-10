@@ -131,6 +131,9 @@ public:
     /// Portable host controller/keyboard pad state adapter.
     [[nodiscard]] NativeInputState& input() noexcept { return input_; }
     [[nodiscard]] const NativeInputState& input() const noexcept { return input_; }
+    /// Set VDP1/VDP2 frame pipeline sync mode: 0=Direct, 1=VDP1 1-frame double-buffer (Saturn HW default), 2=VDP2 1-frame scroll latch.
+    void set_vdp_sync_mode(uint8_t mode) noexcept { vdp_sync_mode_ = mode % 3u; }
+    [[nodiscard]] uint8_t vdp_sync_mode() const noexcept { return vdp_sync_mode_; }
 
     /// Serialize VDP1/VDP2/SCSP/M68K state and VRAM/CRAM/SoundRAM to a binary stream.
     [[nodiscard]] bool save_state(std::ostream& out) const;
@@ -165,6 +168,13 @@ private:
     std::vector<uint8_t> vdp2_cram_{};
     std::vector<uint8_t> sound_ram_{};
     std::array<uint16_t, 0x100> vdp2_regs_{};
+    std::vector<Vdp2Rgba> vdp1_front_plane_{};
+    std::vector<uint8_t> vdp1_front_prio_{};
+    uint32_t vdp1_front_w_ = 0u;
+    uint32_t vdp1_front_h_ = 0u;
+    std::array<std::pair<int32_t, int32_t>, 3> prev_nbg_scroll_{};
+    bool has_prev_nbg_scroll_ = false;
+    uint8_t vdp_sync_mode_ = 1u;
 #if THOR_ENABLE_SATURN_AUDIO
     std::array<uint16_t, 0x800> scsp_regs_{};
     std::array<double, SCSP_NUM_SLOTS> slot_phase_{};

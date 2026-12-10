@@ -55,6 +55,14 @@ public:
     void set_player_volume(uint8_t player, uint8_t vol) noexcept;
     /// Set master volume (0..15, SCSP MVOL 3 dB/step scale).
     void set_master_volume(uint8_t mvol_0_15) noexcept;
+    /// Set host user BGM volume percentage (0..100).
+    void set_bgm_volume_pct(uint8_t pct) noexcept { bgm_vol_pct_ = (pct > 100u) ? 100u : pct; }
+    /// Return current host user BGM volume percentage (0..100).
+    [[nodiscard]] uint8_t bgm_volume_pct() const noexcept { return bgm_vol_pct_; }
+    /// Set host user SFX volume percentage (0..100).
+    void set_sfx_volume_pct(uint8_t pct) noexcept { sfx_vol_pct_ = (pct > 100u) ? 100u : pct; }
+    /// Return current host user SFX volume percentage (0..100).
+    [[nodiscard]] uint8_t sfx_volume_pct() const noexcept { return sfx_vol_pct_; }
 
     /// Inspect SDDRV 16-byte command slots (`sound_ram[0x700..0x77F]`) and dispatch BGM/SFX playback.
     void on_sddrv_command(std::span<const uint8_t> sound_ram) noexcept;
@@ -94,6 +102,8 @@ private:
     std::array<OggStream, kMaxVoices> voice_streams_{};
     std::array<uint8_t, kMaxPlayers> player_vol_{127, 127, 127, 127, 127, 127, 127, 127};
     uint8_t master_vol_ = 15u;
+    uint8_t bgm_vol_pct_ = 100u;
+    uint8_t sfx_vol_pct_ = 100u;
     bool enabled_ = false;
 };
 

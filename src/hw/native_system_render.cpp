@@ -12,8 +12,9 @@ void NativeSaturnSystem::render_frame(
         return;
     }
 
-    // Step 1: Trace VDP1 Display List
+    // Step 1: Trace and rasterize current VDP1 Display List into the back sprite framebuffer.
     auto vdp1_cmds = vdp1_.trace_display_list(vdp1_vram_, 0);
+    const bool hw_auto_dbuf = (vdp_sync_mode_ == 1u) && ((vdp1_.fbcr() & 0x0003u) == 0u) && ((vdp1_.ptmr() & 0x0003u) == 2u);
     vdp1_.set_user_clipping({0, 0, static_cast<int16_t>(width - 1u), static_cast<int16_t>(height - 1u)});
 
     // Rasterize sprites into temporary sprite buffer
@@ -272,8 +273,11 @@ void NativeSaturnSystem::render_frame(
                           uint16_t pncn, uint16_t mpab, uint16_t mpcd, uint32_t plsz_bits, bool is_256col) -> Vdp2Rgba {
         const auto& cfg = vdp2_.plane_config(plane);
         if (!cfg.enabled || cfg.priority == 0u) return Vdp2Rgba{0, 0, 0, 0};
-        const uint32_t raw_wx = static_cast<uint32_t>(static_cast<int32_t>(sx) + cfg.scroll_x);
-        const uint32_t raw_wy = static_cast<uint32_t>(static_cast<int32_t>(sy) + cfg.scroll_y);
+        const size_t pidx = static_cast<size_t>(plane);
+        const int32_t scx = (vdp_sync_mode_ == 2u && has_prev_nbg_scroll_ && pidx < 3u) ? prev_nbg_scroll_[pidx].first : cfg.scroll_x;
+        const int32_t scy = (vdp_sync_mode_ == 2u && has_prev_nbg_scroll_ && pidx < 3u) ? prev_nbg_scroll_[pidx].second : cfg.scroll_y;
+        const uint32_t raw_wx = static_cast<uint32_t>(static_cast<int32_t>(sx) + scx);
+        const uint32_t raw_wy = static_cast<uint32_t>(static_cast<int32_t>(sy) + scy);
         const uint32_t map_idx = ((raw_wx >> (9u + (plsz_bits & 1u))) & 1u) |
                                  (((raw_wy >> (9u + ((plsz_bits >> 1) & 1u))) & 1u) << 1);
         const uint32_t plane_idx = ((raw_wx >> 9) & plsz_bits & 1u) |
@@ -337,17 +341,24 @@ void NativeSaturnSystem::render_frame(
         n0_cfg.color_calc_ratio = static_cast<uint8_t>(32u - (ccrna & 0x1Fu));
         vdp2_.set_plane_config(Vdp2PlaneType::NBG0, n0_cfg);
     }
+    // In Saturn 1-cycle auto-draw mode (FBCR=0, PTMR=2), VDP2 composites against the previous frame's
+    // already-rasterized VDP1 front framebuffer so dynamically-streamed sprite textures never tear.
+    const bool use_front = hw_auto_dbuf && (vdp1_front_w_ == width) && (vdp1_front_h_ == height) &&
+                           (vdp1_front_plane_.size() == width * height) && (vdp1_front_prio_.size() == width * height);
+    const auto& active_sprite_plane = use_front ? vdp1_front_plane_ : sprite_plane;
+    const auto& active_sprite_prio = use_front ? vdp1_front_prio_ : sprite_prio;
+
     for (uint32_t y = 0; y < height; ++y) {
         for (uint32_t x = 0; x < width; ++x) {
             const size_t idx = y * width + x;
-            const uint8_t px_sp_prio = sprite_prio[idx];
+            const uint8_t px_sp_prio = active_sprite_prio[idx];
             if (px_sp_prio != 0u && px_sp_prio != sp_cfg.priority) {
                 sp_cfg.priority = px_sp_prio;
                 sp_cfg.enabled = true;
                 vdp2_.set_plane_config(Vdp2PlaneType::SPRITE_PLANE, sp_cfg);
             }
             std::array<Vdp2Rgba, static_cast<size_t>(Vdp2PlaneType::COUNT)> inputs{};
-            inputs[static_cast<size_t>(Vdp2PlaneType::SPRITE_PLANE)] = sprite_plane[idx];
+            inputs[static_cast<size_t>(Vdp2PlaneType::SPRITE_PLANE)] = active_sprite_plane[idx];
             inputs[static_cast<size_t>(Vdp2PlaneType::NBG0)] = nbg0_bmp
                 ? sample_nbg_bitmap(Vdp2PlaneType::NBG0, x, y, (chctla >> 2) & 0x3u, (chctla >> 4) & 0x7u, mpofn & 0x7u, bmpna & 0x7u)
                 : sample_nbg(Vdp2PlaneType::NBG0, x, y, pncn0, mpabn0, mpcdn0, plsz & 0x3u, ((chctla >> 4) & 0x7u) != 0u);
@@ -377,6 +388,14 @@ void NativeSaturnSystem::render_frame(
         sp_cfg.enabled = saved_sp_prio != 0u;
         vdp2_.set_plane_config(Vdp2PlaneType::SPRITE_PLANE, sp_cfg);
     }
+    prev_nbg_scroll_[0] = {vdp2_.plane_config(Vdp2PlaneType::NBG0).scroll_x, vdp2_.plane_config(Vdp2PlaneType::NBG0).scroll_y};
+    prev_nbg_scroll_[1] = {vdp2_.plane_config(Vdp2PlaneType::NBG1).scroll_x, vdp2_.plane_config(Vdp2PlaneType::NBG1).scroll_y};
+    prev_nbg_scroll_[2] = {vdp2_.plane_config(Vdp2PlaneType::NBG2).scroll_x, vdp2_.plane_config(Vdp2PlaneType::NBG2).scroll_y};
+    has_prev_nbg_scroll_ = true;
+    vdp1_front_plane_ = std::move(sprite_plane);
+    vdp1_front_prio_ = std::move(sprite_prio);
+    vdp1_front_w_ = width;
+    vdp1_front_h_ = height;
 }
 
 } // namespace thor::hw

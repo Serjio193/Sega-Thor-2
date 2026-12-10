@@ -72,6 +72,8 @@ WavAudioBank::WavAudioBank(const WavAudioBank& other)
       bgm_hashes_(other.bgm_hashes_),
       player_vol_(other.player_vol_),
       master_vol_(other.master_vol_),
+      bgm_vol_pct_(other.bgm_vol_pct_),
+      sfx_vol_pct_(other.sfx_vol_pct_),
       enabled_(other.enabled_) {}
 
 WavAudioBank& WavAudioBank::operator=(const WavAudioBank& other) {
@@ -81,6 +83,8 @@ WavAudioBank& WavAudioBank::operator=(const WavAudioBank& other) {
     bgm_hashes_ = other.bgm_hashes_;
     player_vol_ = other.player_vol_;
     master_vol_ = other.master_vol_;
+    bgm_vol_pct_ = other.bgm_vol_pct_;
+    sfx_vol_pct_ = other.sfx_vol_pct_;
     enabled_ = other.enabled_;
     return *this;
 }
@@ -285,7 +289,8 @@ void WavAudioBank::mix_audio(std::span<int16_t> pcm_out, size_t sample_frames) n
         Voice& v = voices_[vi];
         if (!v.active || !v.track) continue;
         const double p_gain = static_cast<double>(player_vol_[v.player]) / 127.0;
-        const double g = m_gain * p_gain;
+        const double user_gain = static_cast<double>(v.player == 0u ? bgm_vol_pct_ : sfx_vol_pct_) / 100.0;
+        const double g = m_gain * p_gain * user_gain;
 
         if (v.track->is_stream) {
             std::array<int16_t, 512u * 2u> chunk{};
